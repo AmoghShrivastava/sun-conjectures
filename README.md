@@ -13,7 +13,8 @@ Write-ups, certificates and verification scripts for proofs of conjectural serie
 ## Status and caveats (please read)
 
 * The proofs were **found by AI** (Claude, Anthropic) agents directed by the author and **checked by separate AI agents** and computer algebra.
-* They have **not yet been reviewed by a human expert** and are **not formalised** in a proof assistant.
+* **Lean 4:** Conjectures 4.23, 4.21, 4.19 and 4.3(i) are fully formalised in Lean 4 + Mathlib in [`lean/`](lean/) (no `sorry`, no hypotheses; axioms `propext`, `Classical.choice`, `Quot.sound` only). See [`lean/STATUS.txt`](lean/STATUS.txt) for the exact formal statements. The three type X series are **not** formalised; their proofs are computer-assisted (certificates + ball arithmetic).
+* None of this has yet been **reviewed by a human expert**. For the Lean results, what remains to check by eye is only that the formal statements match Sun's.
 * Novelty: no prior proofs were found as of 8 December 2026 (papers citing Sun's articles on Google Scholar, arXiv searches, Sun's homepage). That search may have missed something.
 
 Corrections are very welcome: please open an issue.
