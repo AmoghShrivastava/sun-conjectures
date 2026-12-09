@@ -58,11 +58,11 @@ CONJECTURE 4.21: FULLY PROVED (no hypotheses)
 REMAINING HYPOTHESES
   Conjecture 4.23: none.
   Conjecture 4.21: none.
-  Conjecture 4.19: one (Hyp419E3), see below.
+  Conjecture 4.19: none.
   Conjecture 4.3(i): not yet formalised.
 
-CONJECTURE 4.19: PARTIAL (file Conj419.lean)
-  Sun423.sun_conjecture_4_19_of (e3 : Hyp419E3) :
+CONJECTURE 4.19: FULLY PROVED (no hypotheses; file Conj419.lean)
+  Sun423.sun_conjecture_4_19 :
       HasSum term421 (27/4 * Kc) /\ HasSum term422 (4 pi log 3/sqrt 3 - 93/4 * Kc)
     (4.21) sum_{k>=1} 9^{k-1}[(13k^2-15k+2)(3H_{2k-1}-4H_{k-1}) + 12(4k-1)] / (k(3k-1)(3k-2)C(4k,k)) = 27K/4
     (4.22) sum_{k>=1} 9^{k-1}[(13k^2-15k+2)(8H_{4k-1}-9H_{2k-1}) - 160k + 84] / (k(3k-1)(3k-2)C(4k,k))
@@ -78,8 +78,10 @@ CONJECTURE 4.19: PARTIAL (file Conj419.lean)
                 Bloch-Wigner function along the path v(m) = u/(u-1) inside the closed unit disc,
                 power-series Li2, boundary value Im Li2(conj omega) = -(sqrt3/2) K.
                 Piece419E2.lean contains a private copy of the E1 argument in namespace Sun423.E1c.)
-  Open hypothesis:
-    Hyp419E3 : 3 IX0 + IM9 = 8 pi log 3/(3 sqrt 3) - 2K                 (paper Lemma B-dilog, five-term relation)
+    piece419E3  3 IX0 + IM9 = 8 pi log 3/(3 sqrt 3) - 2K   (paper Lemma B-dilog): Bloch-Wigner D defined
+                via Clausen-type integrals of log(2 sin), its differential along paths, functional
+                equations, special values D(omega), D(e^{i pi/3}) in terms of K, the five-term relation
+                along explicit paths, and the four-step orbit with explicit radical roots of Phi.
 
 NOT PART OF THE BUILD
   Sun423/Certificates.lean (Hermite-reduction certificates of the long proof)

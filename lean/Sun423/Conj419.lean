@@ -4,20 +4,21 @@ Sun's Conjecture 4.19 (eqs. (4.21), (4.22)), assembled from the pieces.
 import Sun423.Piece419R
 import Sun423.Piece419E1
 import Sun423.Piece419E2
+import Sun423.Piece419E3
 
 namespace Sun423
 open Real
 
-/-- Open hypothesis E3 (paper Lemma B-dilog): `3X₀ + X₁ = 4λ/3 − 4c₁/3`. -/
-def Hyp419E3 : Prop := 3 * IX0 + IM9 = 8 / (3 * √3) * (π * log 3) - 2 * Kc
-
-/-- **Sun's Conjecture 4.19**, conditional on the one open hypothesis `Hyp419E3`. -/
-theorem sun_conjecture_4_19_of (e3 : Hyp419E3) :
+/-- **Sun's Conjecture 4.19** (both identities (4.21), (4.22)), unconditionally:
+`∑_{k≥1} 9^{k−1}[(13k²−15k+2)(3H_{2k−1}−4H_{k−1}) + 12(4k−1)]/(k(3k−1)(3k−2)C(4k,k)) = 27K/4` and
+`∑_{k≥1} 9^{k−1}[(13k²−15k+2)(8H_{4k−1}−9H_{2k−1}) − 160k + 84]/(k(3k−1)(3k−2)C(4k,k)) = 4π log 3/√3 − 93K/4`,
+with `K = L(2,(·/3))` (`Kc`); the summation index `n` stands for `k = n + 1`. -/
+theorem sun_conjecture_4_19 :
     HasSum term421 (27 / 4 * Kc) ∧ HasSum term422 (4 * π * log 3 / √3 - 93 / 4 * Kc) := by
   obtain ⟨h1, h2⟩ := piece419R
   have e1 := piece419E1
   have e2 := piece419E2
-  unfold Hyp419E3 at e3
+  have e3 := piece419E3
   have hs : (√3 : ℝ) ≠ 0 := by positivity
   have ex : IX0 = (8 / (3 * √3) * (π * log 3) - 2 * Kc - IM9) / 3 := by linarith
   constructor
