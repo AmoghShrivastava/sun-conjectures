@@ -58,11 +58,11 @@ CONJECTURE 4.21: FULLY PROVED (no hypotheses)
 REMAINING HYPOTHESES
   Conjecture 4.23: none.
   Conjecture 4.21: none.
-  Conjecture 4.19: two (Hyp419E2, Hyp419E3), see below.
+  Conjecture 4.19: one (Hyp419E3), see below.
   Conjecture 4.3(i): not yet formalised.
 
 CONJECTURE 4.19: PARTIAL (file Conj419.lean)
-  Sun423.sun_conjecture_4_19_of (e2 : Hyp419E2) (e3 : Hyp419E3) :
+  Sun423.sun_conjecture_4_19_of (e3 : Hyp419E3) :
       HasSum term421 (27/4 * Kc) /\ HasSum term422 (4 pi log 3/sqrt 3 - 93/4 * Kc)
     (4.21) sum_{k>=1} 9^{k-1}[(13k^2-15k+2)(3H_{2k-1}-4H_{k-1}) + 12(4k-1)] / (k(3k-1)(3k-2)C(4k,k)) = 27K/4
     (4.22) sum_{k>=1} 9^{k-1}[(13k^2-15k+2)(8H_{4k-1}-9H_{2k-1}) - 160k + 84] / (k(3k-1)(3k-2)C(4k,k))
@@ -74,8 +74,11 @@ CONJECTURE 4.19: PARTIAL (file Conj419.lean)
                 log-Beta integrals, dominated convergence)
     piece419E1  IL9 = 2 IM9 - 4 pi log 3/(3 sqrt 3) + K   (paper (B-ImLam); elementary Clausen
                 integral F(2pi/3) = (sqrt3/4)K via duplication and K = -int_0^1 log x/(1+x+x^2))
-  Open hypotheses:
-    Hyp419E2 : IA9 = 2 IX0 - IM9 - 2 pi log 3/(3 sqrt 3) - 5K/2 + 2 IJ9   (paper (B-ImY), Bloch-Wigner D)
+    piece419E2  IA9 = 2 IX0 - IM9 - 2 pi log 3/(3 sqrt 3) - 5K/2 + 2 IJ9   (paper (B-ImY), (B-J):
+                Bloch-Wigner function along the path v(m) = u/(u-1) inside the closed unit disc,
+                power-series Li2, boundary value Im Li2(conj omega) = -(sqrt3/2) K.
+                Piece419E2.lean contains a private copy of the E1 argument in namespace Sun423.E1c.)
+  Open hypothesis:
     Hyp419E3 : 3 IX0 + IM9 = 8 pi log 3/(3 sqrt 3) - 2K                 (paper Lemma B-dilog, five-term relation)
 
 NOT PART OF THE BUILD
