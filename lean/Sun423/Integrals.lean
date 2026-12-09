@@ -62,7 +62,7 @@ theorem integral_pow_mul_log (m : ℕ) :
     have h4 := h2.sub h3
     refine (h4.congr_of_eventuallyEq ?_).congr_deriv ?_
     · filter_upwards with s
-      simp only [Pi.mul_apply]
+      simp only [Pi.sub_apply, Pi.mul_apply]
       ring
     · push_cast
       field_simp

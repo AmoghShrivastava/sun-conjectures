@@ -1,0 +1,42 @@
+STATUS of the Lean 4 formalisation (updated 2026-12-08)
+
+FULLY PROVED (no sorry, no extra axioms, no hypotheses)
+  Sun's Conjecture 4.23:
+    sum_{k>=1} [(415k^2-343k+62)(H_{4k-1}-H_{k-1}) - (581k^2-229k-6)/(4k)]
+               / (k(3k-1)(3k-2)(-8)^k C(4k,k)) = -pi^2/4
+  Lean statements (file Sun423/Main.lean):
+    Sun423.sun_conjecture_4_23          HasSum (fun n => sunTerm (n+1)) (-(pi^2)/4)
+    Sun423.sun_conjecture_4_23_tsum     the same as a tsum equality
+    Sun423.sun_conjecture_4_23_explicit summand written out with index k = 0,1,2,...
+                                        standing for Sun's k+1, i.e. H_{4k+3}, H_k,
+                                        Nat.choose (4*(k+1)) (k+1); no Nat subtraction.
+  #print axioms (see Axioms.lean) for all three:
+    [propext, Classical.choice, Quot.sound]
+
+  Proof route (short proof, family S(T) at T=-1):
+    Integrals.lean  Beta integrals  int_0^1 t^m (1-t)^n log t = -B * (H_{m+n+1} - H_m),
+                    by induction on n (no Gamma-function derivatives).
+    Finite.lean     algebraic rewriting of the summand via factorials (b, h).
+    Main.lean       termwise integral = -summand; pointwise geometric sum
+                    -3 log t/(1+t); interchange via Mathlib's
+                    intervalIntegral.hasSum_integral_of_dominated_convergence
+                    (majorant 24 * 8^{-(n+1)} |log t|).
+    Zeta.lean       int_0^1 log t/(1+t) dt = -pi^2/12 from hasSum_zeta_two.
+  (Variable t here is 1-m in the paper's notation.)
+
+REMAINING HYPOTHESES
+  Conjecture 4.23: none.
+  Conjectures 4.21, 4.19, 4.3(i): not yet formalised.
+
+NOT PART OF THE BUILD
+  Sun423/Certificates.lean (Hermite-reduction certificates of the long proof)
+  is not imported by Sun423.lean and is not checked by `lake build`.
+
+TOOLCHAIN
+  leanprover/lean4:v4.36.0, Mathlib tag v4.36.0 (rev fc4f59e5, see lake-manifest.json)
+
+REPRODUCE
+  cd lean
+  lake exe cache get
+  lake build
+  lake env lean Axioms.lean

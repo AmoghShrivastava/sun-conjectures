@@ -77,10 +77,19 @@ theorem hasSum_F {t : ℝ} (h0 : 0 < t) (h1 : t ≤ 1) :
     unfold F
     rw [mul_pow, mul_pow, ← pow_mul]
     ring
-  · have hd : (1 - (-1 / 8 : ℝ) * (t * (1 - t) ^ 3)) ≠ 0 := by linarith
+  · have hE : (8 + t * (1 - t) ^ 3) ≠ 0 := by linarith
     have ht1 : (1 + t) ≠ 0 := by linarith
-    field_simp
-    ring
+    have key : (12 + 6 * (1 - t) + 3 * (1 - t) ^ 2 + 3 * (1 - t) ^ 3) * (1 + t)
+        = 3 * (8 + t * (1 - t) ^ 3) := by ring
+    rw [show (1 - (-1 / 8 : ℝ) * (t * (1 - t) ^ 3)) = (8 + t * (1 - t) ^ 3) / 8 by ring, inv_div]
+    rw [eq_comm, ← sub_eq_zero]
+    have : -1 / 8 * ((12 + 6 * (1 - t) + 3 * (1 - t) ^ 2 + 3 * (1 - t) ^ 3) * log t)
+          * (8 / (8 + t * (1 - t) ^ 3)) - -3 * (log t / (1 + t))
+        = -log t * ((12 + 6 * (1 - t) + 3 * (1 - t) ^ 2 + 3 * (1 - t) ^ 3) * (1 + t)
+            - 3 * (8 + t * (1 - t) ^ 3)) / ((8 + t * (1 - t) ^ 3) * (1 + t)) := by
+      field_simp
+      ring
+    rw [this, key, sub_self, mul_zero, zero_div]
 
 /-- **Sun's Conjecture 4.23.**
 `∑_{k ≥ 1} [(415k²−343k+62)(H_{4k−1}−H_{k−1}) − (581k²−229k−6)/(4k)] / (k(3k−1)(3k−2)(−8)^k C(4k,k)) = −π²/4`,
@@ -137,5 +146,23 @@ theorem sun_conjecture_4_23 : HasSum (fun n : ℕ => sunTerm (n + 1)) (-(π ^ 2)
 /-- The same statement as an equality of an infinite sum (`tsum`). -/
 theorem sun_conjecture_4_23_tsum : ∑' n : ℕ, sunTerm (n + 1) = -(π ^ 2) / 4 :=
   sun_conjecture_4_23.tsum_eq
+
+
+/-- **Sun's Conjecture 4.23**, stated with no natural-number subtraction:
+the summation index `k = 0, 1, 2, …` stands for Sun's `k + 1 = 1, 2, 3, …`, so
+`H_{4(k+1)−1} = H_{4k+3}` and `H_{(k+1)−1} = H_k`. -/
+theorem sun_conjecture_4_23_explicit :
+    HasSum (fun k : ℕ =>
+      ((415 * ((k : ℝ) + 1) ^ 2 - 343 * ((k : ℝ) + 1) + 62)
+          * ((harmonic (4 * k + 3) : ℝ) - (harmonic k : ℝ))
+        - (581 * ((k : ℝ) + 1) ^ 2 - 229 * ((k : ℝ) + 1) - 6) / (4 * ((k : ℝ) + 1)))
+      / (((k : ℝ) + 1) * (3 * ((k : ℝ) + 1) - 1) * (3 * ((k : ℝ) + 1) - 2) * (-8 : ℝ) ^ (k + 1)
+          * (Nat.choose (4 * (k + 1)) (k + 1) : ℝ)))
+      (-(π ^ 2) / 4) := by
+  convert sun_conjecture_4_23 using 2 with k
+  unfold sunTerm
+  rw [show 4 * (k + 1) - 1 = 4 * k + 3 by omega, show k + 1 - 1 = k by omega]
+  push_cast
+  ring
 
 end Sun423

@@ -8,7 +8,7 @@ This file contains only the definitions needed to state the result.
 -/
 import Mathlib.NumberTheory.Harmonic.Defs
 import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Real.Basic
 
 namespace Sun423
 

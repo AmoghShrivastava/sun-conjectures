@@ -5,7 +5,7 @@ as identities of rational functions in `t`, proved by `field_simp`/`ring`.
 Notation:  `E(t) = 8 + t(1−t)³ = 8(1 − z(t))` with `z(t) = −t(1−t)³/8`
 (so `E = −(t+1)(t³−4t²+7t−8)`), and `E'(t) = (1−t)²(1−4t)`.
 -/
-import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
