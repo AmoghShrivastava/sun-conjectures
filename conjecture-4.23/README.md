@@ -35,7 +35,8 @@ was Conjecture 4.12 in version 9). R. Le Lan, *Evaluations of series using the B
   `T = -1` is Theorem 1.
 * **Specialisations, and what they do *not* give.**
   * `T = 2` gives the **sum** of the two identities of Sun's Conjecture 4.21 (eqs. (4.23), (4.24)); i.e. the two
-    halves of that conjecture are equivalent. Neither half is proved here.
+    halves of that conjecture are equivalent. Neither half is proved in this note; both are proved in the
+    companion note in [`../conjectures-4.21-4.19-4.3/`](../conjectures-4.21-4.19-4.3/).
   * `T = i/sqrt(3)` recovers Sun's (4.19), which was **already proved** by Le Lan; this is only another proof.
 
 The proof: write the summand with the Beta function `B(k+a, 3k+1)`, remove the factor `(3k-1)(3k-2)` by a

@@ -1,0 +1,1105 @@
+% Proofs of three conjectures of Z.-W. Sun on series involving binom(4k,k) and harmonic numbers
+%
+% NOTE ON THE "%%CHECK name ... %%END" COMMENT LINES.
+% Many formulas in this file are enclosed between such a pair of comment lines.  The script
+% paper_check.py (in the repository root) extracts the TeX source between the markers, converts it
+% to a computer-algebra expression and re-verifies the identities of the paper from the formulas
+% exactly as they are typeset here.  The markers are TeX comments and do not affect the output.
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{thmx}{Theorem}
+\renewcommand{\thethmx}{\Alph{thmx}}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\br}[1]{\langle #1\rangle}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\begin{document}
+
+\title[Three conjectures of Z.-W. Sun on series with $\binom{4k}{k}$ and harmonic numbers]{Proofs of three conjectures of Z.-W. Sun on series involving $\binom{4k}{k}$ and harmonic numbers}
+
+\author{Amogh Shrivastava}
+\address{Purdue University, West Lafayette, Indiana, USA}
+
+\date{8 December 2026}
+
+\subjclass[2020]{Primary 11B65, 33B30; Secondary 05A19, 11M06, 33B15}
+\keywords{binomial coefficients, harmonic numbers, dilogarithm, five-term relation, Bloch--Wigner function, Beta function, Fuss--Catalan numbers}
+
+\begin{abstract}
+We prove three conjectures of Z.-W. Sun from \emph{New series involving binomial coefficients (II)}
+(numbering of arXiv:2307.03086v10): Conjecture~4.21 (two series with $(-2)^k\binom{4k}{k}$ in the denominator and
+values $3\log^22$ and $-\pi^2/2$), Conjecture~4.19 (two series with $9^{k-1}/\binom{4k}{k}$ and values
+$\frac{27}{4}K$ and $\frac{4\pi\log 3}{\sqrt3}-\frac{93}{4}K$, where $K=L(2,(\frac{\cdot}{3}))$), and the remaining
+open identity (4.8) of Conjecture~4.3(i) (a series with $\binom{4k}{k}/16^k$ and second-order harmonic numbers, with value $\pi^2/6$).
+All five series involve the harmonic numbers $H_{2k-1}$ or $H^{(2)}_{2k}$, which are not reached by direct
+differentiation of a Beta integral. The proofs write the summands through Beta integrals and a telescoping step,
+uniformise the resulting algebraic curve by a rational parameter, and reduce everything to dilogarithm values, which
+are evaluated by the five-term relation. We also give a three-line proof of a one-parameter family
+$\sum_k[\,P_T(k)(H_{4k-1}-H_{k-1})+Q_T(k)]/(k(3k-1)(3k-2)\binom{4k}{k}(T(1-T)^3)^k)=3\Li_2(1/T)$.
+\emph{The proofs were found and checked by AI agents directed by the author; they have not yet been reviewed by a
+human expert and have not been formalised. See Section~\ref{sec:ai}.}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Throughout, $H_n=\sum_{0<j\le n}1/j$ and $H^{(2)}_n=\sum_{0<j\le n}1/j^2$ denote harmonic numbers ($H_0=H_0^{(2)}=0$),
+$\Li_2(z)=\sum_{n\ge1}z^n/n^2$ is the dilogarithm, continued analytically to $\mathbb{C}\setminus[1,\infty)$, and
+\[
+K:=L\Bigl(2,\Bigl(\frac{\cdot}{3}\Bigr)\Bigr)=\sum_{n\ge1}\frac{(\frac{n}{3})}{n^2}=1-\frac1{2^2}+\frac1{4^2}-\frac1{5^2}+\cdots=0.7813024128\ldots
+\]
+
+\subsection{Statements}
+In \cite{Sun}, Z.-W. Sun proved and conjectured a large number of series identities whose summands involve binomial
+coefficients such as $\binom{4k}{k}$, many of them with harmonic numbers.
+\emph{All conjecture and equation numbers of \cite{Sun} quoted in this note refer to version~10 of the arXiv preprint,
+arXiv:2307.03086v10; the numbering changed between versions.} We prove the following three theorems.
+
+\begin{thmx}[{\cite[Conjecture~4.21, eqs.~(4.23) and (4.24)]{Sun}}]\label{thm:A}
+We have
+\begin{align}
+\sum_{k=1}^{\infty}
+%%CHECK s423
+\frac{(77k^{2}-53k+10)(H_{2k-1}-H_{k-1})-\dfrac{209k^{2}-113k+18}{2k}}{k(3k-1)(3k-2)(-2)^{k}\binom{4k}{k}}
+%%END
+&=
+%%CHECK v423
+3\log^{2}2
+%%END
+,\label{eq:423}\\
+\sum_{k=1}^{\infty}
+%%CHECK s424
+\frac{(77k^{2}-53k+10)(2H_{4k-1}-H_{2k-1}-H_{k-1})+11k-27+\dfrac{6}{k}}{k(3k-1)(3k-2)(-2)^{k}\binom{4k}{k}}
+%%END
+&=
+%%CHECK v424
+-\frac{\pi^{2}}{2}
+%%END
+.\label{eq:424}
+\end{align}
+\end{thmx}
+
+\begin{thmx}[{\cite[Conjecture~4.19, eqs.~(4.21) and (4.22)]{Sun}}]\label{thm:B}
+We have
+\begin{align}
+\sum_{k=1}^{\infty}
+%%CHECK s421
+\frac{9^{k-1}\bigl((13k^{2}-15k+2)(3H_{2k-1}-4H_{k-1})+12(4k-1)\bigr)}{k(3k-1)(3k-2)\binom{4k}{k}}
+%%END
+&=
+%%CHECK v421
+\frac{27}{4}K
+%%END
+,\label{eq:421}\\
+\sum_{k=1}^{\infty}
+%%CHECK s422
+\frac{9^{k-1}\bigl((13k^{2}-15k+2)(8H_{4k-1}-9H_{2k-1})-160k+84\bigr)}{k(3k-1)(3k-2)\binom{4k}{k}}
+%%END
+&=
+%%CHECK v422
+\frac{4\pi\log 3}{\sqrt{3}}-\frac{93}{4}K
+%%END
+.\label{eq:422}
+\end{align}
+\end{thmx}
+
+\begin{thmx}[{\cite[Conjecture~4.3(i), eq.~(4.8)]{Sun}}]\label{thm:C}
+We have
+\begin{equation}\label{eq:48}
+\sum_{k=0}^{\infty}
+%%CHECK s48
+\frac{\binom{4k}{k}}{(3k+1)(3k+2)16^{k}}\left((11k^{2}+8k+1)\Bigl(H^{(2)}_{2k}+\frac{3}{4}H^{(2)}_{k}\Bigr)+\frac{4k+1}{2k+1}\right)
+%%END
+=
+%%CHECK v48
+\frac{\pi^{2}}{6}
+%%END
+.
+\end{equation}
+\end{thmx}
+
+All five series converge absolutely: by Stirling's formula $\binom{4k}{k}^{-1}=O(\sqrt k\,(27/256)^k)$, so the
+summands are $O(k^{-1/2}\log k\cdot(27/512)^k)$ in \eqref{eq:423}--\eqref{eq:424},
+$O(k^{-1/2}\log k\cdot(243/256)^k)$ in \eqref{eq:421}--\eqref{eq:422}, and $O(k^{-1/2}(16/27)^k)$ in \eqref{eq:48}.
+The series of Theorem~\ref{thm:B} therefore converge slowly (ratio $243/256\approx0.949$).
+
+\subsection{A one-parameter family}
+Section~\ref{sec:family} contains a short proof of the following statement, which is used in the proof of
+\eqref{eq:424}. Put
+\begin{align}
+P_T(k)&:=
+%%CHECK PT
+-(4T-1)(16T^{2}-40T+27)k^{2}+(48T^{3}-140T^{2}+128T-27)k\notag\\
+&\qquad-2(4T^{3}-12T^{2}+12T-3)
+%%END
+,\label{eq:PT}\\
+Q_T(k)&:=
+%%CHECK QT
+\frac{(8T+1)(16T^{2}-40T+27)k-(48T^{3}-128T^{2}+80T+27)}{4}+\frac{3}{2k}
+%%END
+.\label{eq:QT}
+\end{align}
+
+\begin{theorem}\label{thm:family}
+Let $T\in\mathbb{C}$ with $|T(1-T)^3|>27/256$. Then
+\begin{equation}\label{eq:family}
+\sum_{k=1}^{\infty}\frac{P_T(k)\,(H_{4k-1}-H_{k-1})+Q_T(k)}{k(3k-1)(3k-2)\binom{4k}{k}\,\bigl(T(1-T)^3\bigr)^k}=3\Li_2\Bigl(\frac1T\Bigr).
+\end{equation}
+\end{theorem}
+
+The hypothesis excludes $T\in[0,1]$ (because $\max_{[0,1]}T(1-T)^3=27/256$), so $1/T\notin[1,\infty)$ and the right-hand side is
+the principal value. For $T=-1$ the identity \eqref{eq:family} reads
+\begin{equation}\label{eq:425}
+\sum_{k=1}^{\infty}
+%%CHECK s425
+\frac{(415k^{2}-343k+62)(H_{4k-1}-H_{k-1})-\dfrac{581k^{2}-229k-6}{4k}}{k(3k-1)(3k-2)(-8)^{k}\binom{4k}{k}}
+%%END
+=
+%%CHECK v425
+-\frac{\pi^{2}}{4}
+%%END
+,
+\end{equation}
+which is \cite[Conjecture~4.23, eq.~(4.25)]{Sun}. Theorem~\ref{thm:family} and its case \eqref{eq:425} are the subject of the
+companion note \cite{companion}, where they are proved by a different (Gosper--Hermite certificate) method; the proof
+in Section~\ref{sec:family} is new and much shorter. For $T=2$ the identity \eqref{eq:family} is, up to the factor $-2$, the
+\emph{sum} of \eqref{eq:423} and \eqref{eq:424} (see \eqref{eq:SA} and Section~\ref{sec:424}); thus the two halves of
+Conjecture~4.21 were known to be equivalent \cite{companion}, and the new content of Theorem~\ref{thm:A} is \eqref{eq:423}.
+
+\subsection{Context and earlier work}
+\begin{itemize}
+\item \emph{Conjecture~4.3(i).} B.~Jiang and Sun \cite{JiangSun} proved, among other results, the first three of the
+four identities which constitute Conjecture~4.3(i) in the numbering of \cite{Sun} (v10), namely (4.5)--(4.7), with
+values that are rational multiples of $\log2$. (The paper \cite{JiangSun} refers to an earlier version of \cite{Sun},
+whose numbering of these conjectures is shifted by one relative to v10.) The fourth identity, (4.8), which involves
+second-order harmonic numbers, is not proved there; it is our Theorem~\ref{thm:C}.
+\item \emph{Conjectures~4.19, 4.21, 4.23.} R.~Le~Lan \cite{LeLan,LeLanNote} proved the identities (4.19) and (4.20) of
+\cite{Sun} by Beta-function methods, and states that he was not able to prove the formulas (4.21)--(4.24), which involve
+$H_{2k-1}$, nor (4.25). The identities (4.21)--(4.24) are our Theorems~\ref{thm:B} and~\ref{thm:A}; for (4.25) see
+\eqref{eq:425} and \cite{companion}.
+\item \emph{The dilogarithm identity behind Theorem~\ref{thm:C}.} We show that \eqref{eq:48} is equivalent to
+\begin{equation}\label{eq:trib-intro}
+10\Li_2(\nu)+14\Li_2(-\nu)+6\Li_2(-\nu^2)-4\Li_2(-\nu^4)=-\frac{\pi^2}{6},\qquad \nu^3+\nu^2+\nu=1,\ \ 0<\nu<1
+\end{equation}
+($\nu=0.5436890126\ldots$ is the reciprocal of the tribonacci constant). \emph{This identity is not new}: it follows from two results of
+L.~Lewin \cite[\S5.9.1, eqs.~(100b), (100c)]{Lewin82} together with the duplication formula; see
+Section~\ref{sec:lewin}. For the convenience of the reader we also give a self-contained re-proof from the five-term relation.
+\end{itemize}
+
+\smallskip
+\noindent\textbf{Novelty.}
+For \eqref{eq:423}, \eqref{eq:424}, \eqref{eq:421}, \eqref{eq:422} and \eqref{eq:48} we found no prior proof as of
+8~December 2026, after checking the papers citing Sun's article \cite{Sun}, arXiv, and Sun's homepage. This search was
+carried out by AI agents (Section~\ref{sec:ai}), and we cannot exclude that a proof exists which it did not find.
+
+\subsection{Method}\label{sec:method}
+The harmonic numbers $H_{4k-1}-H_{k-1}$ arise by differentiating the Beta integral $B(3k-2+j,k)$ in a parameter,
+which is why identities such as \eqref{eq:family} are comparatively accessible. The numbers $H_{2k-1}$ and $H^{(2)}_{2k}$ do
+not arise in this way. Instead we proceed as follows. (i) A telescoping identity $a_k=3(b_{k-1}-b_k)$, where $b_n$ is
+an integral of $z^n$ with $z$ proportional to $m^3(1-m)$, converts $\sum a_kh_k$ by Abel summation into
+$\sum b_n(h_{n+1}-h_n)$; for $h_k=H_{2k-1}-H_{k-1}$ the increments are $\frac1{2n+1}-\frac1{2n}$, and
+$\sum z^n/(2n+1)=\artanh(\sqrt z)/\sqrt z$ involves $\sqrt z$. (ii) The curve $w^2=\mathrm{const}\cdot m^3(1-m)$ is rational, and in a
+rational parameter the integrand becomes a logarithm of a rational function against a logarithmic differential.
+(iii) In each case a specific factorisation (\eqref{eq:A-factor} in Section~\ref{sec:A}, Lemma~\ref{lem:B-sigma} in
+Section~\ref{sec:B}, \eqref{eq:C-V} in Section~\ref{sec:C}) expresses the integral through dilogarithms, which are then
+evaluated in closed form: by elementary means for Theorem~\ref{thm:A}, by the five-term relation of the Bloch--Wigner
+function for Theorem~\ref{thm:B}, and by Lewin's results or the five-term relation of Rogers' function for Theorem~\ref{thm:C}.
+
+\subsection{Use of AI}
+The proofs in this note were found and checked by AI agents (Claude, Anthropic) directed by the author; each proof was
+independently refereed by a separate AI agent with its own code. They have not yet been reviewed by a human expert and
+have not been formalised. Details are in Section~\ref{sec:ai}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Beta integrals}
+For $k\ge1$ put
+\[
+B_k:=B(k,3k+1)=\frac{(k-1)!\,(3k)!}{(4k)!}=\frac1{k\binom{4k}{k}},\quad d(k):=(3k-1)(3k-2),\quad \mu(m):=m^3(1-m).
+\]
+On $[0,1]$ we have $0\le\mu\le\mu(\frac34)=\frac{27}{256}$, and $B_k=\int_0^1\mu^{k-1}m^3\,\dd m\le(27/256)^{k-1}$. Define
+\begin{align*}
+\rho_0(k)&:=
+%%CHECK rho0
+\frac{4(4k-1)(4k-2)}{3(3k-1)(3k-2)}
+%%END
+,&\rho_1(k)&:=
+%%CHECK rho1
+\frac{4(4k-1)}{3(3k-1)}
+%%END
+,&\rho_2(k)&:=\frac43,&\rho_3(k)&:=1,\\
+e_0(k)&:=
+%%CHECK e0
+\frac{1}{4k-1}+\frac{1}{4k-2}
+%%END
+,&e_1(k)&:=
+%%CHECK e1
+\frac{1}{4k-1}
+%%END
+,&e_2(k)&:=0,&e_3(k)&:=
+%%CHECK e3
+-\frac{1}{4k}
+%%END
+.
+\end{align*}
+
+\begin{lemma}\label{lem:beta}
+Let $k\ge1$ be an integer and $\alpha(m)=\sum_{j=0}^3\alpha_jm^j$ a polynomial of degree at most $3$ with complex coefficients. Then
+\begin{align}
+\int_0^1\alpha(m)\,\mu(m)^{k-1}\,\dd m&=B_k\sum_{j=0}^3\alpha_j\rho_j(k),\label{eq:beta1}\\
+\int_0^1\alpha(m)\,\mu(m)^{k-1}\log(1-m)\,\dd m&=-B_k\Bigl[(H_{4k-1}-H_{k-1})\sum_{j=0}^3\alpha_j\rho_j(k)-\sum_{j=0}^3\alpha_je_j(k)\rho_j(k)\Bigr].\label{eq:beta2}
+\end{align}
+\end{lemma}
+\begin{proof}
+$\int_0^1m^{3k-3+j}(1-m)^{k-1}\dd m=B(3k-2+j,k)=\Gamma(3k-2+j)\Gamma(k)/\Gamma(4k-2+j)$, and
+$\Gamma(z+1)=z\Gamma(z)$ gives $B(3k-2+j,k)=\rho_j(k)B_k$ for $j=0,1,2,3$; this is \eqref{eq:beta1}. For $p,q>0$,
+\[
+\int_0^1m^{p-1}(1-m)^{q-1}\log(1-m)\,\dd m=\frac{\partial}{\partial q}B(p,q)=B(p,q)\bigl(\psi(q)-\psi(p+q)\bigr),
+\]
+where differentiation under the integral sign is justified because, for $q$ in a compact subinterval $[q_0,q_1]$ of $(0,\infty)$, the
+$q$-derivative of the integrand is dominated by the integrable function $m^{p-1}(1-m)^{q_0-1}|\log(1-m)|$. For integers
+$p=3k-2+j$, $q=k$ we have $\psi(k)-\psi(4k-2+j)=-(H_{4k-3+j}-H_{k-1})$ and $H_{4k-3+j}=H_{4k-1}-e_j(k)$, which gives \eqref{eq:beta2}.
+\end{proof}
+
+\subsection{Dilogarithms}
+We collect the standard facts that will be used; see \cite{Lewin81,Zagier}.
+\begin{enumerate}
+\item[(D1)] For $a\in\mathbb{C}\setminus[0,1]$:
+$\displaystyle\int_0^1\frac{\log m}{m-a}\,\dd m=\Li_2\Bigl(\frac1a\Bigr)$ and $\displaystyle\int_0^1\frac{\log(1-m)}{m-a}\,\dd m=-\Li_2\Bigl(\frac1{1-a}\Bigr)$.
+(For $|a|>1$ expand $1/(m-a)$ in powers of $m/a$ and use $\int_0^1m^n\log m\,\dd m=-1/(n+1)^2$; both sides are analytic
+on the connected set $\mathbb{C}\setminus[0,1]$. The second formula follows from the first by $m\mapsto1-m$.)
+\item[(D2)] $\Li_2(1)=\pi^2/6$, $\Li_2(-1)=-\pi^2/12$, $\Li_2(\frac12)=\frac{\pi^2}{12}-\frac12\log^22$; the duplication formula
+$\Li_2(x^2)=2\Li_2(x)+2\Li_2(-x)$ ($|x|\le1$); and Landen's formula $\Li_2(-y)=-\Li_2\bigl(\frac{y}{1+y}\bigr)-\frac12\log^2(1+y)$ ($y\ge0$).
+The series $\sum z^n/n^2$ converges uniformly on $|z|\le1$, so $\Li_2$ is continuous on the closed unit disc.
+\item[(D3)] \emph{Rogers' function} $L(x):=\Li_2(x)+\frac12\log x\log(1-x)$ $(0<x<1)$ satisfies $L(x)+L(1-x)=\pi^2/6$, $L(\frac12)=\pi^2/12$, and
+the five-term relation
+\begin{equation}\label{eq:rogers5}
+L(x)+L(y)=L(xy)+L\Bigl(\frac{x(1-y)}{1-xy}\Bigr)+L\Bigl(\frac{y(1-x)}{1-xy}\Bigr)\qquad(0<x,y<1),
+\end{equation}
+in which all five arguments lie in $(0,1)$. (Proof of \eqref{eq:rogers5}: $L'(x)=-\frac12\bigl[\frac{\log(1-x)}{x}+\frac{\log x}{1-x}\bigr]$; the logarithms of the
+five arguments and of their complements are integer combinations of $\log x,\log(1-x),\log y,\log(1-y),\log(1-xy)$, the partial
+derivatives of the difference of the two sides vanish identically, and both sides tend to $0$ as $x,y\to0$.)
+\item[(D4)] The \emph{Bloch--Wigner function} $D(w):=\im\Li_2(w)+\arg(1-w)\log|w|$ (principal argument) extends to a real-analytic function on
+$\mathbb{C}\setminus\{0,1\}$ which is continuous on $\mathbb{P}^1(\mathbb{C})$ with $D(0)=D(1)=D(\infty)=0$. It satisfies
+$D(\bar w)=-D(w)$, $D(1-w)=D(1/w)=-D(w)$, hence $D\bigl(\frac{w}{w-1}\bigr)=-D(w)$ and $D\bigl(\frac1{1-w}\bigr)=D(w)$; further
+\begin{equation}\label{eq:dD}
+\dd D(w)=\log|w|\,\dd\arg(1-w)-\log|1-w|\,\dd\arg w,
+\end{equation}
+and the five-term relation \cite[\S I.3]{Zagier}
+\begin{equation}\label{eq:D5}
+D(x)+D(y)+D\Bigl(\frac{1-x}{1-xy}\Bigr)+D(1-xy)+D\Bigl(\frac{1-y}{1-xy}\Bigr)=0\qquad(x,y\in\mathbb{C},\ xy\ne1).
+\end{equation}
+\item[(D5)] The \emph{Clausen function} $\Cl_2(\vartheta):=\sum_{n\ge1}\sin(n\vartheta)/n^2=D(e^{\ii\vartheta})$ is odd and $2\pi$-periodic, satisfies
+$\int_0^{\varphi}\log(2\sin t)\,\dd t=-\frac12\Cl_2(2\varphi)$ $(0\le\varphi\le\pi)$ and the duplication formula $\Cl_2(2\vartheta)=2\Cl_2(\vartheta)-2\Cl_2(\pi-\vartheta)$. With
+$\vartheta=\pi/3$ and $\sin(2\pi n/3)=\frac{\sqrt3}{2}(\frac n3)$ this gives
+\begin{equation}\label{eq:clausen}
+c_2:=\Cl_2\Bigl(\frac{2\pi}{3}\Bigr)=\frac{\sqrt3}{2}K,\qquad c_1:=\Cl_2\Bigl(\frac{\pi}{3}\Bigr)=\frac32c_2=\frac{3\sqrt3}{4}K.
+\end{equation}
+\end{enumerate}
+Finally we write
+\begin{equation}\label{eq:Aseries}
+A(z):=\sum_{n\ge0}\frac{z^n}{2n+1}\quad(|z|<1),\qquad A(-y^2)=\frac{\arctan y}{y},\quad A(y^2)=\frac{\artanh y}{y}\quad(0<y<1).
+\end{equation}
+
+\section{The family \texorpdfstring{$S(T)=3\Li_2(1/T)$}{S(T) = 3 Li2(1/T)}}\label{sec:family}
+
+\begin{proof}[Proof of Theorem~\ref{thm:family}]
+Let $c:=T(1-T)^3$, so $|c|>\frac{27}{256}$. Since $\mu(1-T)=c$, the polynomial $c-\mu(m)$ is divisible by $m-(1-T)$, and
+\begin{equation}\label{eq:alphaT}
+\alpha_T(m):=\frac{3\,(c-\mu(m))}{m-(1-T)}=
+%%CHECK alphaT
+3\bigl(m^{3}-Tm^{2}+(T^{2}-T)m-T(T-1)^{2}\bigr)
+%%END
+.
+\end{equation}
+Write $\alpha_T=\sum_j\alpha_{T,j}m^j$. The following two identities of rational functions of $(T,k)$ are verified by direct expansion:
+\begin{equation}\label{eq:PTQT}
+\sum_{j=0}^3\alpha_{T,j}\,\rho_j(k)=\frac{P_T(k)}{d(k)},\qquad\sum_{j=0}^3\alpha_{T,j}\,e_j(k)\rho_j(k)=-\frac{Q_T(k)}{d(k)}.
+\end{equation}
+Since $|\mu/c|\le\frac{27}{256|c|}<1$ on $[0,1]$, we have $\sum_{k\ge1}c^{-k}\mu^{k-1}=1/(c-\mu)$ uniformly on $[0,1]$, and
+$\alpha_T/(c-\mu)=3/(m-(1-T))$. Moreover $1-T\notin[0,1]$ (because $|\mu(1-T)|=|c|>\frac{27}{256}\ge\max_{[0,1]}\mu$), and
+$\sum_k|c^{-k}\mu^{k-1}\alpha_T(m)\log(1-m)|\le\sup_{[0,1]}|\alpha_T|\cdot(|c|-\frac{27}{256})^{-1}|\log(1-m)|$, which is integrable on $[0,1]$.
+By dominated convergence and \eqref{eq:beta2}, \eqref{eq:PTQT},
+\begin{align*}
+3\int_0^1\frac{\log(1-m)}{m-(1-T)}\,\dd m&=\sum_{k\ge1}c^{-k}\int_0^1\alpha_T\,\mu^{k-1}\log(1-m)\,\dd m\\
+&=-\sum_{k\ge1}\frac{B_k}{c^k\,d(k)}\Bigl[P_T(k)(H_{4k-1}-H_{k-1})+Q_T(k)\Bigr].
+\end{align*}
+By (D1) with $a=1-T$ the left-hand side equals $-3\Li_2(1/T)$. As $B_k/d(k)=1/(k(3k-1)(3k-2)\binom{4k}{k})$, this is \eqref{eq:family}.
+\end{proof}
+
+For $T=2$ we have $c=-2$, $P_2(k)=-(77k^2-53k+10)$, $Q_2(k)=\frac{187k-59}{4}+\frac{3}{2k}$, and \eqref{eq:family} becomes
+\begin{equation}\label{eq:SA}
+S_A:=\sum_{k=1}^{\infty}
+%%CHECK sA
+\frac{-(77k^{2}-53k+10)(H_{4k-1}-H_{k-1})+\dfrac{187k-59}{4}+\dfrac{3}{2k}}{k(3k-1)(3k-2)(-2)^{k}\binom{4k}{k}}
+%%END
+=3\Li_2\Bigl(\frac12\Bigr)=
+%%CHECK vSA
+\frac{\pi^{2}}{4}-\frac{3}{2}\log^{2}2
+%%END
+.
+\end{equation}
+For $T=-1$ we have $c=-8$, $P_{-1}(k)=415k^2-343k+62$, $Q_{-1}(k)=-\frac{581k^2-229k-6}{4k}$ and $3\Li_2(-1)=-\pi^2/4$, which is \eqref{eq:425}.
+
+\begin{remark}\label{rem:family}
+(a) The companion note \cite{companion} states Theorem~\ref{thm:family} with the same polynomials $P_T,Q_T$ and proves it by
+a longer certificate-based argument.
+(b) We do not know an analogue of \eqref{eq:423} for general $T$ (see Remark~\ref{rem:A}); the special feature of $T=2$ used in Section~\ref{sec:A} is the factorisation \eqref{eq:A-factor}.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:A}}\label{sec:A}
+
+Throughout this section $x:=-\frac12$, $P(k):=77k^2-53k+10$, and
+\[
+z(m):=x\,\mu(m)=-\tfrac12m^3(1-m)\in[-\tfrac{27}{512},0]\quad(0\le m\le1),
+\]
+\[
+t_k:=\frac{x^kB_k}{d(k)}=\frac{1}{k(3k-1)(3k-2)(-2)^k\binom{4k}{k}}.
+\]
+
+\subsection{Telescoping}
+The polynomial $\alpha_T$ of \eqref{eq:alphaT} for $T=2$ ($c=-2$, $1-T=-1$) is
+\[
+\alpha(m):=
+%%CHECK alphaA
+3(m^{3}-2m^{2}+2m-2)
+%%END
+,\qquad 1-z(m)=\frac{2+\mu(m)}{2}=
+%%CHECK omzA
+-\frac{(m+1)(m^{3}-2m^{2}+2m-2)}{2}
+%%END
+.
+\]
+For $n\ge0$ let $b_n:=\int_0^1z(m)^n\,\frac{\dd m}{1+m}$, so that $|b_n|\le(\frac{27}{512})^n\log2$. Then, by \eqref{eq:beta1} and \eqref{eq:PTQT} at $T=2$,
+\begin{equation}\label{eq:A-tel}
+3(b_{k-1}-b_k)=3\int_0^1z^{k-1}\frac{1-z}{1+m}\,\dd m=x^k\int_0^1\alpha(m)\mu(m)^{k-1}\dd m=-P(k)\,t_k\qquad(k\ge1).
+\end{equation}
+We shall also need the two elementary identities
+\begin{equation}\label{eq:A-split}
+\frac{209k^2-113k+18}{2k\,d(k)}=
+%%CHECK splitA
+\frac{9}{2k}+\frac{64k-16}{(3k-1)(3k-2)}
+%%END
+,\qquad\frac{64k-16}{d(k)}=18\rho_0(k)-24\rho_1(k),
+\end{equation}
+the second of which gives $(64k-16)t_k=x^k\int_0^1(18-24m)\mu^{k-1}\dd m$ by \eqref{eq:beta1}; and
+\begin{equation}\label{eq:A-L0}
+x^kB_k=\int_0^1\frac{z(m)^k}{1-m}\,\dd m\qquad(k\ge1),
+\end{equation}
+which holds because $z^k/(1-m)=x^km^{3k}(1-m)^{k-1}$.
+
+\subsection{Reduction of \eqref{eq:423} to four integrals}
+Put $h_k:=H_{2k-1}-H_{k-1}$ for $k\ge1$ and $h_0:=0$. Then $h_1-h_0=1$, $h_{n+1}-h_n=\frac1{2n+1}-\frac1{2n}$ for $n\ge1$, and
+$0\le h_k\le1$. By \eqref{eq:A-tel} and summation by parts,
+\[
+-\sum_{k=1}^NP(k)t_kh_k=3\sum_{k=1}^N(b_{k-1}-b_k)h_k=3\sum_{n=0}^{N-1}b_n(h_{n+1}-h_n)-3b_Nh_N,
+\]
+and $b_Nh_N\to0$. Letting $N\to\infty$ and using \eqref{eq:A-split}, the left-hand side of \eqref{eq:423} equals
+\begin{equation}\label{eq:A-four}
+\sum_{k\ge1}\Bigl[P(k)h_k-\frac{209k^2-113k+18}{2k}\Bigr]t_k=-3Y_1+\frac32\Lambda_0-\frac92L_0-R_1,
+\end{equation}
+where
+\[
+Y_1:=\sum_{n\ge0}\frac{b_n}{2n+1},\qquad\Lambda_0:=\sum_{n\ge1}\frac{b_n}{n},\qquad L_0:=\sum_{k\ge1}\frac{x^kB_k}{k},\qquad R_1:=\sum_{k\ge1}(64k-16)\,t_k .
+\]
+Since $|z|\le\frac{27}{512}$ on $[0,1]$, the series $\sum z^n/(2n+1)$, $\sum z^n/n$, $\sum_kz^{k-1}/k$ and $\sum_kx^k\mu^{k-1}=-1/(2+\mu)$ converge uniformly on $[0,1]$
+and may be integrated termwise (for $L_0$ use \eqref{eq:A-L0} in the form $z^k/(1-m)=-\frac12m^3z^{k-1}$). With $A$ as in \eqref{eq:Aseries},
+\begin{equation}\label{eq:A-m-int}
+\begin{gathered}
+Y_1=\int_0^1A(z)\frac{\dd m}{1+m},\qquad\Lambda_0=-\int_0^1\log(1-z)\frac{\dd m}{1+m},\\
+L_0=-\int_0^1\log(1-z)\frac{\dd m}{1-m},\qquad R_1=\int_0^1\frac{24m-18}{2+\mu(m)}\,\dd m .
+\end{gathered}
+\end{equation}
+(In $L_0$ the integrand is bounded, since $\log(1-z)=O(1-m)$ as $m\to1$.)
+
+\subsection{A rational parameter}
+Substitute $m=1/(1+2t^2)$; this is a decreasing smooth bijection from $t\in(0,\infty)$ onto $m\in(0,1)$. Put
+\[
+y(t):=
+%%CHECK yA
+\frac{t}{(1+2t^{2})^{2}}
+%%END
+,\qquad\theta(t):=\arctan y(t),\qquad\ell(t):=\log\bigl(1+y(t)^2\bigr).
+\]
+Then
+\begin{equation}\label{eq:A-subs}
+-z=\frac{\mu}{2}=y^2,\qquad\frac{\dd m}{1+m}=-
+%%CHECK dm1A
+\frac{2t}{(1+2t^{2})(1+t^{2})}
+%%END
+\,\dd t,\qquad\frac{\dd m}{1-m}=-
+%%CHECK dm2A
+\frac{2}{t(1+2t^{2})}
+%%END
+\,\dd t,
+\end{equation}
+so that $A(z)=\theta/y$, $\log(1-z)=\ell$, and \eqref{eq:A-m-int} becomes
+\begin{align*}
+Y_1&=2\int_0^\infty\theta(t)\,\frac{1+2t^2}{1+t^2}\,\dd t,&\Lambda_0&=-\int_0^\infty\ell(t)\,\frac{2t}{(1+2t^2)(1+t^2)}\,\dd t,\\
+L_0&=-\int_0^\infty\ell(t)\,\frac{2}{t(1+2t^2)}\,\dd t,&R_1&=\int_0^\infty r(t)\,\dd t,
+\end{align*}
+where, with $m=1/(1+2t^2)$,
+\begin{equation}\label{eq:A-r}
+r(t):=
+%%CHECK rA
+\frac{24m-18}{2+m^{3}(1-m)}\cdot\frac{4t}{(1+2t^{2})^{2}}
+%%END
+=12\,t\,\theta'(t).
+\end{equation}
+Each of the four integrands is $O(t)$ as $t\to0^+$ and $O(t^{-3})$ as $t\to\infty$ (note $\theta\sim y\sim\frac1{4t^3}$, $\ell\sim y^2$, and $y\sim t$ at $0$), so
+the integrals converge absolutely and may be combined. By \eqref{eq:A-four},
+\begin{equation}\label{eq:A-G}
+\text{LHS of \eqref{eq:423}}=\int_0^\infty G(t)\,\dd t,\qquad G:=-6\,\theta\,\frac{1+2t^2}{1+t^2}+\ell\,h-12\,t\,\theta',
+\end{equation}
+\begin{equation}\label{eq:A-h}
+h(t):=
+%%CHECK hA1
+-\frac{3t}{(1+2t^{2})(1+t^{2})}+\frac{9}{t(1+2t^{2})}
+%%END
+=
+%%CHECK hA2
+\frac{9}{t}+\frac{3t}{1+t^{2}}-\frac{24t}{1+2t^{2}}
+%%END
+.
+\end{equation}
+
+\subsection{The key factorisation}
+For $t>0$ put
+\[
+Z:=\ii\,y(t),\qquad\mathcal{L}(t):=\Log(1+Z)=\tfrac12\ell(t)+\ii\,\theta(t),\qquad U(t):=
+%%CHECK UA
+\frac{4t^{3}(t+\ii)}{(1+2t^{2})^{2}}
+%%END
+,
+\]
+where $\Log$ is the principal logarithm. The following identities are verified by direct expansion:
+\begin{align}
+1+Z&=(1+\ii t)\,(1-U),\label{eq:A-factor}\\
+\frac{U'}{U}&=
+%%CHECK dUA
+\frac{3}{t}+\frac{1}{t+\ii}-\frac{8t}{1+2t^{2}}
+%%END
+,\qquad\re\frac{U'}{U}=\frac{h}{3},\qquad\im\frac{U'}{U}=-\frac{1}{1+t^2}=\frac{1+2t^2}{1+t^2}-2,\label{eq:A-dU}\\
+1-|U|^2&=\frac{
+%%CHECK modU
+1+8t^{2}+24t^{4}+16t^{6}
+%%END
+}{(1+2t^2)^4}>0.\label{eq:A-modU}
+\end{align}
+(For \eqref{eq:A-factor}: $(1+\ii t)(1+4t^2-4\ii t^3)=(1+2t^2)^2+\ii t$.) From \eqref{eq:A-dU} and $\mathcal{L}'=\frac12\ell'+\ii\theta'$ we get
+\begin{equation}\label{eq:A-Gre}
+G=\re\Bigl[6\,\mathcal{L}\Bigl(\frac{U'}{U}+2\ii\Bigr)+12\,\ii\,t\,\mathcal{L}'\Bigr].
+\end{equation}
+
+\emph{Branches.} For $t>0$ the point $U(t)$ lies in the open first quadrant, and in the open unit disc by \eqref{eq:A-modU}. Hence
+$1-U$ lies in the open fourth quadrant, $\arg(1-U)\in(-\frac\pi2,0)$, while $\arg(1+\ii t)\in(0,\frac\pi2)$ and $\arg(1+Z)\in(0,\frac\pi2)$. Thus
+$\arg(1+\ii t)+\arg(1-U)\in(-\frac\pi2,\frac\pi2)$ is congruent modulo $2\pi$ to $\arg(1+Z)$ by \eqref{eq:A-factor}, so the two are equal, and
+\begin{equation}\label{eq:A-log}
+\Log(1-U)=\mathcal{L}-\Log(1+\ii t)\qquad(t>0).
+\end{equation}
+Since $U$ stays in the open unit disc, $t\mapsto\Li_2(U(t))$ is smooth on $(0,\infty)$ with derivative $-\Log(1-U)\,U'/U$. Together with \eqref{eq:A-log} this yields
+\begin{equation}\label{eq:A-prim}
+6\,\mathcal{L}\Bigl(\frac{U'}{U}+2\ii\Bigr)+12\,\ii\,t\,\mathcal{L}'=\frac{\dd}{\dd t}\Bigl[-6\Li_2(U)+12\,\ii\,t\,\mathcal{L}\Bigr]+6\,\Log(1+\ii t)\,\frac{U'}{U}.
+\end{equation}
+
+\emph{Boundary values.} As $t\to0^+$, $U\to0$ and $t\mathcal{L}\to0$. As $t\to\infty$, $U\to1$ from inside the unit disc, so $\Li_2(U)\to\Li_2(1)=\pi^2/6$
+by (D2), and $t\mathcal{L}=O(t^{-2})$. Moreover, by \eqref{eq:A-dU},
+\[
+\re\Bigl[\Log(1+\ii t)\frac{U'}{U}\Bigr]=\frac12\log(1+t^2)\Bigl[
+%%CHECK reUA
+\frac{3}{t}+\frac{t}{1+t^{2}}-\frac{8t}{1+2t^{2}}
+%%END
+\Bigr]+\frac{\arctan t}{1+t^2},
+\]
+which is $O(t)$ at $0$ and $O(t^{-2}\log t)$ at $\infty$ (the bracket is $O(t^{-3})$ at $\infty$), hence absolutely integrable. Integrating the real part of \eqref{eq:A-prim} over $[\varepsilon,R]$ and
+letting $\varepsilon\to0$, $R\to\infty$ we obtain from \eqref{eq:A-G} and \eqref{eq:A-Gre}
+\begin{equation}\label{eq:A-reduced}
+\text{LHS of \eqref{eq:423}}=-\pi^2+6\int_0^\infty\Bigl\{\frac12\log(1+t^2)\Bigl[\frac3t+\frac{t}{1+t^2}-\frac{8t}{1+2t^2}\Bigr]+\frac{\arctan t}{1+t^2}\Bigr\}\dd t .
+\end{equation}
+
+\subsection{The remaining integrals}
+First, $\int_0^\infty\frac{\arctan t}{1+t^2}\dd t=\frac12(\frac\pi2)^2=\frac{\pi^2}{8}$. Next, with $y=t^2$,
+\[
+\int_0^\infty\frac12\log(1+t^2)\Bigl[\frac3t+\frac{t}{1+t^2}-\frac{8t}{1+2t^2}\Bigr]\dd t=\frac14\int_0^\infty\log(1+y)\Bigl[
+%%CHECK ybrA
+\frac{3}{y}+\frac{1}{1+y}-\frac{4}{y+\frac{1}{2}}
+%%END
+\Bigr]\dd y .
+\]
+For $0\le b\le1$ let $\mathcal{H}(b):=\int_0^\infty\log(1+y)\bigl[\frac1{y+b}-\frac1{y+1}\bigr]\dd y$. Then $\mathcal{H}(1)=0$, and for $0<b<1$
+\[
+\mathcal{H}'(b)=-\int_0^\infty\frac{\log(1+y)}{(y+b)^2}\,\dd y=-\int_0^\infty\frac{\dd y}{(1+y)(y+b)}=\frac{\log b}{1-b}=\frac{\dd}{\dd b}\Li_2(1-b)
+\]
+(differentiation under the integral is justified for $b\ge b_0>0$ by the majorant $\log(1+y)/(y+b_0)^2$; then integrate by parts). Hence $\mathcal{H}(b)=\Li_2(1-b)$ on $(0,1]$, and
+also at $b=0$ by monotone convergence (the integrand increases as $b$ decreases). Since the bracket above equals
+$3\bigl[\frac1y-\frac1{y+1}\bigr]-4\bigl[\frac1{y+1/2}-\frac1{y+1}\bigr]$, the $y$-integral is
+\[
+3\mathcal{H}(0)-4\mathcal{H}(\tfrac12)=3\cdot\frac{\pi^2}{6}-4\Bigl(\frac{\pi^2}{12}-\frac12\log^22\Bigr)=\frac{\pi^2}{6}+2\log^22 .
+\]
+Inserting this into \eqref{eq:A-reduced} gives
+\[
+\text{LHS of \eqref{eq:423}}=-\pi^2+6\Bigl[\frac14\Bigl(\frac{\pi^2}{6}+2\log^22\Bigr)+\frac{\pi^2}{8}\Bigr]=3\log^22 .
+\]
+This proves \eqref{eq:423}.
+
+\subsection{Proof of \eqref{eq:424}}\label{sec:424}
+Denote by $N_{\eqref{eq:423}}(k)$, $N_{\eqref{eq:424}}(k)$, $N_{\eqref{eq:SA}}(k)$ the numerators of the summands in \eqref{eq:423}, \eqref{eq:424}, \eqref{eq:SA}. Then identically
+\[
+N_{\eqref{eq:423}}(k)+N_{\eqref{eq:424}}(k)=2P(k)(H_{4k-1}-H_{k-1})-\frac{187k-59}{2}-\frac3k=-2N_{\eqref{eq:SA}}(k).
+\]
+All three series converge absolutely, so by \eqref{eq:423} and \eqref{eq:SA} the left-hand side of \eqref{eq:424} equals
+$-2S_A-3\log^22=-\frac{\pi^2}{2}+3\log^22-3\log^22=-\frac{\pi^2}{2}$. This completes the proof of Theorem~\ref{thm:A}.\qed
+
+\begin{remark}\label{rem:A}
+Exploratory integer-relation searches (PSLQ) found no analogue of \eqref{eq:423} with value in the span of $\pi^2$, $\log^22$ and similar constants for $T=-1,3,-2,4,-3$ in
+\eqref{eq:family}, but suggest one for $T=\frac32$ (so $T(1-T)^3=-\frac3{16}$, $P_{3/2}(k)=-15k^2+12k-3$): numerically, to $38$ digits (script \texttt{verify\_A.py}),
+\begin{multline*}
+\sum_{k=1}^{\infty}\frac{(-15k^2+12k-3)(2H_{4k-1}-H_{2k-1}-H_{k-1})+6-6k}{k(3k-1)(3k-2)\binom{4k}{k}(-3/16)^k}
+\\
+\overset{?}{=}\frac{7\pi^2}{6}+4\log2\log3-\frac72\log^23-4\Li_2\bigl(\tfrac13\bigr).
+\end{multline*}
+We have not proved this.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:B}}\label{sec:B}
+
+Throughout this section $P(k):=13k^2-15k+2$, $\omega:=e^{2\pi\ii/3}=\frac{-1+\ii\sqrt3}{2}$,
+\[
+z(m):=9\mu(m)=9m^3(1-m)\in[0,\tfrac{243}{256}]\ \ (0\le m\le1),\quad s_k:=\frac{9^kB_k}{d(k)}=\frac{9^k}{k(3k-1)(3k-2)\binom{4k}{k}},
+\]
+so that the left-hand sides of \eqref{eq:421} and \eqref{eq:422} are $\frac19\sum_k[\cdots]s_k$. We use the notation of (D4), (D5), in particular $c_1,c_2$ from \eqref{eq:clausen}.
+
+\subsection{The quadratic factor}
+Let
+\[
+\Phi(m):=m^2+pm+q,\qquad p:=
+%%CHECK pB
+-\frac{1}{2}-\frac{\ii\sqrt{3}}{6}
+%%END
+,\qquad q:=
+%%CHECK qB
+\frac{\omega}{3}
+%%END
+.
+\]
+For real $m$,
+\begin{equation}\label{eq:B-Phi}
+1-z(m)=9m^4-9m^3+1=9\,\Phi(m)\overline{\Phi(m)},\qquad\im\Phi(m)=\frac{1-m}{2\sqrt3},\qquad\Phi(0)=\frac\omega3,\quad\Phi(1)=\frac13 .
+\end{equation}
+Hence $\Phi$ has no zero on $[0,1]$ (indeed no real zero), $\im\Phi>0$ on $[0,1)$, and $\vartheta(m):=\arg\Phi(m)$ is a $C^1$ function on $[0,1]$ with
+\begin{equation}\label{eq:B-theta}
+0<\vartheta<\pi\ \text{ on }[0,1),\qquad\vartheta(0)=\frac{2\pi}{3},\qquad\vartheta(1)=0,\qquad|\Phi|\sin\vartheta=\frac{1-m}{2\sqrt3}.
+\end{equation}
+For a real-valued function $f$ on $(0,1)$ with $\int_0^1|f|\,\dd m<\infty$ we write
+\[
+\br{f}:=\int_0^1f(m)\,\dd\vartheta(m)=\im\int_0^1f(m)\frac{\Phi'(m)}{\Phi(m)}\,\dd m .
+\]
+In particular $\br{1}=-\frac{2\pi}{3}$. We put
+\[
+X_0:=\br{\log m},\qquad X_1:=\br{\log(1-m)},\qquad\lambda:=\pi\log3 .
+\]
+
+\subsection{Telescoping}
+For $n\ge0$ let $b_n:=\int_0^1z^n\frac{\Phi'}{\Phi}\dd m$. Then $|b_n|\le C(\frac{243}{256})^n$, where $C:=\int_0^1|\Phi'/\Phi|\,\dd m$. By \eqref{eq:B-Phi},
+\[3z^{k-1}(1-z)\Phi'/\Phi=27z^{k-1}\Phi'\overline{\Phi},\] so that
+\[
+a_k:=3(b_{k-1}-b_k)=9^k\int_0^1\alpha(m)\mu(m)^{k-1}\dd m,
+\]
+\[
+\alpha:=3\,\Phi'\,\overline{\Phi}=
+%%CHECK alphaB
+6m^{3}+\Bigl(-\frac{9}{2}+\frac{\ii\sqrt{3}}{2}\Bigr)m^{2}-\ii\sqrt{3}m+\frac{\ii\sqrt{3}}{3}
+%%END
+.
+\]
+Writing $\alpha=\sum_j\alpha_jm^j$, direct expansion gives the identities of rational functions
+\begin{equation}\label{eq:B-cert}
+\sum_{j=0}^3\alpha_j\rho_j(k)=-\frac{2\ii}{3\sqrt3}\cdot\frac{P(k)}{d(k)},\qquad
+\im\sum_{j=0}^3\alpha_je_j(k)\rho_j(k)=
+%%CHECK ImE
+\frac{12-4k}{3\sqrt{3}(3k-1)(3k-2)}
+%%END
+\qquad(k\text{ real}),
+\end{equation}
+and therefore, by \eqref{eq:beta1},
+\begin{equation}\label{eq:B-ak}
+a_k=-\frac{2\ii}{3\sqrt3}P(k)s_k,\qquad\text{i.e.}\qquad P(k)s_k=-\frac{3\sqrt3}{2}\,\im a_k\quad(a_k\in\ii\mathbb{R}).
+\end{equation}
+Let $(h_k)_{k\ge0}$ be real with $h_0=0$ and $h_k=O(\log k)$. Summation by parts, as in Section~\ref{sec:A}, gives
+\begin{equation}\label{eq:B-abel}
+\sum_{k\ge1}P(k)h_ks_k=-\frac{3\sqrt3}{2}\im\sum_{k\ge1}a_kh_k=-\frac{9\sqrt3}{2}\im\sum_{n\ge0}b_n(h_{n+1}-h_n).
+\end{equation}
+
+\subsection{The three harmonic sums}
+(a) $h_k=H_{k-1}$: here $h_{n+1}-h_n=\frac1n$ for $n\ge1$ and $=0$ for $n=0$. Since $0\le z\le\frac{243}{256}$, termwise integration gives
+\begin{equation}\label{eq:B-a}
+\sum_{k\ge1}a_kH_{k-1}=3\Lambda_0,\qquad\Lambda_0:=\sum_{n\ge1}\frac{b_n}{n}=-\int_0^1\log(1-z)\frac{\Phi'}{\Phi}\,\dd m .
+\end{equation}
+
+(b) $h_k=H_{2k-1}-H_{k-1}$: here $h_1-h_0=1$ and $h_{n+1}-h_n=\frac1{2n+1}-\frac1{2n}$ for $n\ge1$, so with $A$ as in \eqref{eq:Aseries}
+\begin{equation}\label{eq:B-b}
+\sum_{k\ge1}a_k(H_{2k-1}-H_{k-1})=3\Bigl(Y_1-\frac12\Lambda_0\Bigr),\qquad Y_1:=\sum_{n\ge0}\frac{b_n}{2n+1}=\int_0^1A(z)\frac{\Phi'}{\Phi}\,\dd m .
+\end{equation}
+
+(c) $H_{4k-1}-H_{k-1}$: by \eqref{eq:beta2},
+$9^k\int_0^1\alpha\mu^{k-1}\log(1-m)\,\dd m=-a_k(H_{4k-1}-H_{k-1})+E_k$ with $E_k:=9^kB_k\sum_j\alpha_je_j(k)\rho_j(k)$. Now
+$\sum_{k\ge1}9^k\mu^{k-1}=9/(1-z)=1/(\Phi\overline\Phi)$ and $\alpha/(\Phi\overline\Phi)=3\Phi'/\Phi$; the interchange of sum and integral is justified by the
+majorant $\sup|\alpha|\cdot\frac{9}{1-243/256}|\log(1-m)|$. Hence
+\begin{equation}\label{eq:B-c}
+\sum_{k\ge1}a_k(H_{4k-1}-H_{k-1})=-3\int_0^1\log(1-m)\frac{\Phi'}{\Phi}\,\dd m+\sum_{k\ge1}E_k,\qquad\im E_k=\frac{12-4k}{3\sqrt3}\,s_k
+\end{equation}
+by \eqref{eq:B-cert}. Taking imaginary parts in \eqref{eq:B-a}--\eqref{eq:B-c}:
+\begin{equation}\label{eq:B-im}
+\im\Lambda_0=-\br{\log(1-z)},\qquad\im Y_1=\br{A(z)},\qquad\im\sum_{k\ge1}a_k(H_{4k-1}-H_{k-1})=-3X_1+\sum_{k\ge1}\im E_k .
+\end{equation}
+
+\subsection{Evaluation of \texorpdfstring{$\im\Lambda_0$}{Im Lambda0}}
+By \eqref{eq:B-theta}, $\log|\Phi|=\log(1-m)-\log\sqrt3-\log(2\sin\vartheta)$ on $[0,1)$. The function
+$\varphi\mapsto\int_0^{\varphi}\log(2\sin t)\,\dd t=-\frac12\Cl_2(2\varphi)$ is continuous on $[0,\pi)$ and $C^1$ on $(0,\pi)$, so
+$\br{\log(2\sin\vartheta)}=-\frac12\Cl_2(2\vartheta(1))+\frac12\Cl_2(2\vartheta(0))=\frac12\Cl_2(\frac{4\pi}{3})=-\frac12c_2$. With $\br{1}=-\frac{2\pi}{3}$,
+\begin{equation}\label{eq:B-logPhi}
+\br{\log|\Phi|}=X_1+\frac{\lambda}{3}+\frac{c_2}{2},
+\end{equation}
+and, since $\log(1-z)=\log9+2\log|\Phi|$ by \eqref{eq:B-Phi},
+\begin{equation}\label{eq:B-ImLam}
+\im\Lambda_0=\frac{4\lambda}{3}-2\br{\log|\Phi|}=
+%%CHECK ImLam
+\frac{2}{3}\lambda-2X_{1}-c_{2}
+%%END
+.
+\end{equation}
+
+\subsection{Evaluation of \texorpdfstring{$\im Y_1$}{Im Y1}}
+Substitute $m=1/(1+\sigma^2)$, a decreasing bijection from $\sigma\in(0,\infty)$ onto $m\in(0,1)$. Then $\sqrt{z}=Z(\sigma)$ with
+\[
+Z(\sigma):=
+%%CHECK ZB
+\frac{3\sigma}{(1+\sigma^{2})^{2}}
+%%END
+\in[0,1),\qquad u(\sigma):=
+%%CHECK uB
+\frac{\sigma^{2}-\ii\sqrt{3}\sigma+\omega}{\ii\sqrt{3}}
+%%END
+,\qquad u^-(\sigma):=u(-\sigma).
+\]
+
+\begin{lemma}\label{lem:B-sigma}
+For real $\sigma$, with $m=1/(1+\sigma^2)$:
+\begin{gather}
+1+Z=\frac{3(1-u)u^-}{(1+\sigma^2)^2},\qquad1-Z=\frac{3(1-u^-)u}{(1+\sigma^2)^2},\qquad\overline{u}=1-u^-,\qquad\Phi(m)=-\frac{\omega\,u\,u^-}{(1+\sigma^2)^2},\label{eq:B-fact}\\
+\frac1Z\,\frac{\dd}{\dd\sigma}\log\Phi\bigl(m(\sigma)\bigr)=\frac{u'}{u}-\frac{(u^-)'}{u^-}+\kappa,\qquad\kappa:=
+%%CHECK kappaB
+-\frac{2\ii}{\sqrt{3}}
+%%END
+,\label{eq:B-dlog}\\
+u(0)=\frac{1}{1-\omega},\qquad\sigma\,\frac{\dd Z}{\dd\sigma}=-\frac32(4m-3)\frac{\dd m}{\dd\sigma}.\label{eq:B-misc}
+\end{gather}
+Moreover $u(\sigma)\notin\{0,1\}$ and $u^-(\sigma)\notin\{0,1\}$ for all real $\sigma$, and $u(\sigma)\to\infty$ as $\sigma\to\pm\infty$.
+\end{lemma}
+\begin{proof}
+The identities are verified by direct expansion. The numerator $\sigma^2-\ii\sqrt3\sigma+\omega$ of $u$ has imaginary part $\sqrt3(\frac12-\sigma)$, which vanishes only at $\sigma=\frac12$, where
+the real part $\sigma^2-\frac12$ equals $-\frac14$; so $u\neq0$ on $\mathbb{R}$, likewise $u^-\ne0$, and $1-u=\overline{u^-}\ne0$, $1-u^-=\overline u\neq0$.
+\end{proof}
+
+Choose continuous branches $t_u:=\arg u(\sigma)$, $t_-:=\arg u^-(\sigma)$ on $\mathbb{R}$ and put $L:=\log|u|$, $L^-:=\log|u^-|$. By \eqref{eq:B-fact},
+$|1-u|=|u^-|$, $|1-u^-|=|u|$, hence $(1+Z)/(1-Z)=|u^-|^2/|u|^2$ and
+\begin{equation}\label{eq:B-rel}
+\begin{gathered}
+\artanh Z=L^--L,\qquad\log|\Phi|-2\log m=L+L^-,\\
+\vartheta=t_u+t_-+\mathrm{const},\qquad\arg(1-u)=-t_-+\mathrm{const}.
+\end{gathered}
+\end{equation}
+By \eqref{eq:B-dlog}, $\dd\vartheta=Z\,(\dd t_u-\dd t_--\frac{2}{\sqrt3}\dd\sigma)$, so with $A(z)=\artanh(Z)/Z$,
+\[
+A(z)\,\dd\vartheta=(L^--L)\Bigl(\dd t_u-\dd t_--\frac{2}{\sqrt3}\,\dd\sigma\Bigr).
+\]
+By \eqref{eq:dD} and \eqref{eq:B-rel}, $\dd D(u(\sigma))=-(L\,\dd t_-+L^-\,\dd t_u)$. Therefore
+\begin{align*}
+(L^--L)(\dd t_u-\dd t_-)&=(L^-\dd t_u+L\,\dd t_-)-(L\,\dd t_u+L^-\dd t_-)\\
+&=-\dd D(u)-\bigl[(L+L^-)(\dd t_u+\dd t_-)+\dd D(u)\bigr]\\
+&=-2\,\dd D(u)-\bigl(\log|\Phi|-2\log m\bigr)\dd\vartheta .
+\end{align*}
+We integrate this over $\sigma$ from $R$ down to $\varepsilon$ (that is, $m$ from $1/(1+R^2)$ up to $1/(1+\varepsilon^2)$) and let $R\to\infty$, $\varepsilon\to0$. Every term has a limit:
+$D$ is continuous on $\mathbb{P}^1(\mathbb{C})$ with $D(\infty)=0$ and $u(\sigma)\to\infty$, so $\int_{\sigma=\infty}^{0}\dd D(u)=D(u(0))=D(\frac{1}{1-\omega})=D(\omega)=c_2$;
+$\log|\Phi|$ is bounded and $\log m$ is integrable against $\dd\vartheta=\vartheta'(m)\dd m$ on $[0,1]$; and $\artanh Z(\sigma)$ is $O(\sigma)$ at $0$ and $O(\sigma^{-3})$ at $\infty$. Hence, with
+\[
+J:=\int_0^\infty\artanh Z(\sigma)\,\dd\sigma>0,
+\]
+we obtain from \eqref{eq:B-im} and \eqref{eq:B-logPhi}
+\begin{equation}\label{eq:B-ImY}
+\im Y_1=-2c_2-\br{\log|\Phi|}+2X_0+\frac{2}{\sqrt3}J=
+%%CHECK ImY
+2X_{0}-X_{1}-\frac{\lambda}{3}-\frac{5}{2}c_{2}+\frac{2}{\sqrt{3}}J
+%%END
+.
+\end{equation}
+The integral $J$ is related to a harmonic-number-free series. Integrating by parts (the boundary terms $\sigma\artanh Z$ vanish at $0$ and $\infty$) and using \eqref{eq:B-misc},
+\[
+J=-\int_0^\infty\frac{\sigma Z'(\sigma)}{1-Z^2}\,\dd\sigma=\frac32\int_0^1\frac{3-4m}{1-z(m)}\,\dd m,
+\]
+while $\frac{4k-1}{d(k)}=\frac{1}{16}\bigl(18\rho_0(k)-24\rho_1(k)\bigr)$ and \eqref{eq:beta1} give
+$\sum_{k}(4k-1)s_k=\sum_k9^k\int_0^1\frac{18-24m}{16}\mu^{k-1}\dd m=\frac{27}{8}\int_0^1\frac{3-4m}{1-z}\,\dd m$. Thus
+\begin{equation}\label{eq:B-J}
+\sum_{k\ge1}(4k-1)\,s_k=\frac94J .
+\end{equation}
+
+\subsection{The dilogarithm evaluation}
+\begin{lemma}\label{lem:B-dilog}
+$\displaystyle3X_0+X_1=\br{3\log m+\log(1-m)}=\frac{4\lambda}{3}-\frac43c_1$.
+\end{lemma}
+\begin{proof}
+Let $m_1,m_2$ be the zeros of $\Phi$ ($m_1\approx0.7544-0.0703\ii$, $m_2\approx-0.2544+0.3590\ii$) and $\eta_i:=m_i/(m_i-1)$. The $m_i$ are not real by \eqref{eq:B-Phi}, hence neither are the $\eta_i$.
+By (D1) and $\Phi'/\Phi=\sum_i1/(m-m_i)$,
+\[
+\int_0^1\bigl(3\log m+\log(1-m)\bigr)\frac{\Phi'}{\Phi}\,\dd m=\sum_{i=1}^2\Bigl[3\Li_2\Bigl(\frac1{m_i}\Bigr)-\Li_2\Bigl(\frac1{1-m_i}\Bigr)\Bigr].
+\]
+We take imaginary parts using $\im\Li_2(w)=D(w)-\arg(1-w)\log|w|$ with principal arguments. For $w=1/m_i$: $1-w=1/\eta_i$, $\arg(1/\eta_i)=-\arg\eta_i$ (as $\eta_i\notin\mathbb{R}$), and
+$D(1/m_i)=-D(m_i)$. For $w=1/(1-m_i)$: $1-w=\eta_i$ and $D(1/(1-m_i))=D(m_i)$. Hence
+\[
+\im\Bigl[3\Li_2\Bigl(\frac1{m_i}\Bigr)-\Li_2\Bigl(\frac1{1-m_i}\Bigr)\Bigr]=-4D(m_i)-\arg\eta_i\cdot\log\bigl|m_i^3(1-m_i)\bigr|=-4D(m_i)+\log9\cdot\arg\eta_i,
+\]
+because $\mu(m_i)=\frac19$ by \eqref{eq:B-Phi}. Now $\eta_1,\eta_2$ are the roots of
+\begin{equation}\label{eq:B-eta}
+X^2+b_0X+\omega,\qquad b_0:=
+%%CHECK b0B
+\frac{5-\ii\sqrt{3}}{2}
+%%END
+\end{equation}
+(indeed $(X-1)^2\Phi(\frac{X}{X-1})=\frac13(X^2+b_0X+\omega)$). So $\eta_1\eta_2=\omega$ and the sum of the principal arguments, which lies in $(-2\pi,2\pi)$, is $\frac{2\pi}{3}$ or $-\frac{4\pi}{3}$.
+The value $-\frac{4\pi}{3}$ would force both arguments to be negative, i.e.\ $\im\eta_1<0$ and $\im\eta_2<0$, contradicting $\im(\eta_1+\eta_2)=\im(-b_0)=\frac{\sqrt3}{2}>0$. Hence
+\begin{equation}\label{eq:B-arg}
+\arg\eta_1+\arg\eta_2=\frac{2\pi}{3}
+\end{equation}
+(numerically $\arg\eta_1\approx2.7700$, $\arg\eta_2\approx-0.6756$; this has also been certified by interval arithmetic, see Section~\ref{sec:verification}). Since $D(\eta_i)=-D(m_i)$ by (D4), we get
+\begin{equation}\label{eq:B-S0}
+3X_0+X_1=4S_0+\frac{4\lambda}{3},\qquad S_0:=D(\eta_1)+D(\eta_2)=-\bigl[D(m_1)+D(m_2)\bigr].
+\end{equation}
+
+It remains to show $S_0=-\frac13c_1$. If $x_1,x_2$ are the roots of $X^2+bX+\Pi$ with $\Pi\ne1$, then $x_i':=(1-x_i)/(1-\Pi)$ are the roots of $X^2+b'X+\Pi'$, where
+\begin{equation}\label{eq:B-map}
+b'=-\frac{2+b}{1-\Pi},\qquad\Pi'=\frac{1+b+\Pi}{(1-\Pi)^2},
+\end{equation}
+and the five-term relation \eqref{eq:D5} with $(x,y)=(x_1,x_2)$ reads $D(x_1)+D(x_2)=-D(1-\Pi)-[D(x_1')+D(x_2')]$. Iterating the map $(b,\Pi)\mapsto(b',\Pi')$ of \eqref{eq:B-map}, starting from \eqref{eq:B-eta}, gives in exact arithmetic in $\mathbb{Q}(\sqrt{-3})$
+\begin{equation}\label{eq:B-orbit}
+(b_0,\omega)\ \mapsto\ \Bigl(
+%%CHECK b1B
+\frac{-5-\ii\sqrt{3}}{2}
+%%END
+,\,-\omega^2\Bigr)\ \mapsto\ (\omega,\,-\omega)\ \mapsto\ \Bigl(
+%%CHECK b3B
+\frac{-3+\ii\sqrt{3}}{2}
+%%END
+,\,\omega^2\Bigr)\ \mapsto\ (p,\,q).
+\end{equation}
+The last pair is the coefficient pair of $\Phi$: the fourth iterate of $\{\eta_1,\eta_2\}$ is $\{m_1,m_2\}$. Let $S_n$ be the sum of $D$ over the $n$-th pair of roots; then $S_4=D(m_1)+D(m_2)=-S_0$ and
+\[
+S_0=-D(1-\omega)-S_1,\quad S_1=-D(-\omega)-S_2,\quad S_2=-D(-\omega^2)-S_3,\quad S_3=-D(1-\omega^2)-S_4
+\]
+(using $1+\omega^2=-\omega$, $1+\omega=-\omega^2$). Therefore
+\[
+2S_0=-D(1-\omega)+D(-\omega)-D(-\omega^2)+D(1-\omega^2)=c_2-c_1-c_1+c_2,
+\]
+because $D(1-\omega)=-D(\omega)=-c_2$, $D(-\omega)=D(e^{-\ii\pi/3})=-c_1$, $D(-\omega^2)=c_1$ and $D(1-\omega^2)=-D(\omega^2)=c_2$. With $c_2=\frac23c_1$ this gives $S_0=c_2-c_1=-\frac13c_1$, and the lemma follows from \eqref{eq:B-S0}.
+\end{proof}
+
+\subsection{Assembly}
+\emph{Proof of \eqref{eq:421}.} Since $3H_{2k-1}-4H_{k-1}=3(H_{2k-1}-H_{k-1})-H_{k-1}$, we get from \eqref{eq:B-abel}, \eqref{eq:B-a}, \eqref{eq:B-b}, \eqref{eq:B-J}, and then \eqref{eq:B-ImLam}, \eqref{eq:B-ImY}:
+\begin{align*}
+9\cdot\text{LHS of \eqref{eq:421}}&=-\frac{3\sqrt3}{2}\im\Bigl[9Y_1-\frac{15}{2}\Lambda_0\Bigr]+12\cdot\frac94J\\
+&=-\frac{3\sqrt3}{2}\Bigl[
+%%CHECK br421
+18X_{0}+6X_{1}-8\lambda-15c_{2}+6\sqrt{3}J
+%%END
+\Bigr]+27J\\
+&=-\frac{3\sqrt3}{2}\Bigl[6\Bigl(\frac{4\lambda}{3}-\frac43c_1\Bigr)-8\lambda-10c_1\Bigr]=27\sqrt3\,c_1=\frac{243}{4}K,
+\end{align*}
+where the terms with $J$ cancel, and we used Lemma~\ref{lem:B-dilog}, $15c_2=10c_1$ and \eqref{eq:clausen}. This is \eqref{eq:421}.
+
+\emph{Proof of \eqref{eq:422}.} Since $8H_{4k-1}-9H_{2k-1}=8(H_{4k-1}-H_{k-1})-9(H_{2k-1}-H_{k-1})-H_{k-1}$, we get from \eqref{eq:B-ak}, \eqref{eq:B-a}--\eqref{eq:B-im}
+\begin{align*}
+9\cdot{}&\text{LHS of \eqref{eq:422}}\\
+&=-\frac{3\sqrt3}{2}\Bigl[-24X_1+8\sum_k\im E_k-27\im Y_1+\frac{21}{2}\im\Lambda_0\Bigr]+\sum_k(-160k+84)s_k\\
+&=-\frac{3\sqrt3}{2}\Bigl[
+%%CHECK br422
+-54X_{0}-18X_{1}+16\lambda+57c_{2}-18\sqrt{3}J
+%%END
+\Bigr]-12\sqrt3\sum_k\im E_k+\sum_k(-160k+84)s_k\\
+&=-\frac{3\sqrt3}{2}\Bigl[-18\Bigl(\frac{4\lambda}{3}-\frac43c_1\Bigr)+16\lambda+38c_1\Bigr]+\sum_k\bigl[
+%%CHECK rat422
+36(4k-1)-4(12-4k)-160k+84
+%%END
+\bigr]s_k\\
+&=-\frac{3\sqrt3}{2}\bigl[62c_1-8\lambda\bigr]+0=12\sqrt3\,\pi\log3-\frac{837}{4}K .
+\end{align*}
+Here $81J=36\sum_k(4k-1)s_k$ by \eqref{eq:B-J}, $12\sqrt3\,\im E_k=4(12-4k)s_k$ by \eqref{eq:B-c}, $57c_2=38c_1$, and the polynomial in the last sum vanishes identically. Dividing by $9$ gives \eqref{eq:422}. This completes the proof of Theorem~\ref{thm:B}.\qed
+
+\begin{remark}\label{rem:B}
+(a) The proof uses $D$-identities only for $D$: every quantity evaluated is an imaginary part $\br f=\im\int f\,\Phi'/\Phi$, and the passage from $\im\Li_2$ to $D$ in Lemma~\ref{lem:B-dilog} is exact, its
+logarithmic terms producing the term $\frac{4\lambda}{3}$ and hence the constant $\pi\log3/\sqrt3$ in \eqref{eq:422}.
+(b) Only the combination $3X_0+X_1$ is evaluated; the coefficients in Sun's two identities are exactly such that $X_0$ and $X_1$ enter through this combination and $J$ cancels against the harmonic-number-free terms.
+(c) The harmonic-number-free identity \cite[(4.20)]{Sun}, $\sum_kP(k)s_k=9\pi/\sqrt3$, proved in \cite{LeLan}, corresponds to $\sum_ka_k=3b_0=3\log(\Phi(1)/\Phi(0))=-2\pi\ii$ in \eqref{eq:B-ak}.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:C}}\label{sec:C}
+
+Throughout this section
+\[
+a_k:=\frac{\binom{4k}{k}(11k^2+8k+1)}{(3k+1)(3k+2)16^k}>0,\qquad c_k:=\frac{\binom{4k}{k}(4k+1)}{(2k+1)(3k+1)(3k+2)16^k}>0\qquad(k\ge0),
+\]
+so that \eqref{eq:48} reads $S_P+S_C=\pi^2/6$ with $S_P:=\sum_{k\ge0}a_k\bigl(H^{(2)}_{2k}+\frac34H^{(2)}_k\bigr)$ and $S_C:=\sum_{k\ge0}c_k$.
+
+\subsection{Generating functions}
+Let $G(x)=\sum_{k\ge0}\frac{1}{3k+1}\binom{4k}{k}x^k$ be the Fuss--Catalan series; it has radius of convergence $\frac{27}{256}$ and positive coefficients, and it is the power series solution of
+\begin{equation}\label{eq:C-G}
+G=1+xG^4,\qquad G(0)=1.
+\end{equation}
+By Lagrange inversion, $[x^k]G^r=\frac{r}{4k+r}\binom{4k+r}{k}$; for $r=2$ this is $\frac{2(4k+1)}{(3k+1)(3k+2)}\binom{4k}{k}$. Differentiating \eqref{eq:C-G} gives $G'=G^4/(1-4xG^3)$, and with $x=(G-1)/G^4$,
+\[
+\sum_{k\ge0}\binom{4k}{k}x^k=3xG'+G=\frac{G}{4-3G},\qquad\sum_{k\ge0}\frac{\binom{4k}{k}x^k}{3k+2}=\frac{3G^2+2G}{10},
+\]
+the second by $\frac{4k+1}{(3k+1)(3k+2)}=
+%%CHECK pf2C
+-\frac{1}{3(3k+1)}+\frac{5}{3(3k+2)}
+%%END
+$. Since $\frac{11k^2+8k+1}{(3k+1)(3k+2)}=
+%%CHECK pf1C
+\frac{11}{9}-\frac{4}{9(3k+1)}-\frac{5}{9(3k+2)}
+%%END
+$, we obtain for $|x|<\frac{27}{256}$
+\begin{equation}\label{eq:C-F}
+F(x):=\sum_{k\ge0}\frac{(11k^2+8k+1)\binom{4k}{k}x^k}{(3k+1)(3k+2)}=
+%%CHECK FC
+\frac{11}{9}\cdot\frac{G}{4-3G}-\frac{5}{9}G-\frac{G^{2}}{6}
+%%END
+,\quad\sum_{k\ge0}\frac{(4k+1)\binom{4k}{k}x^k}{(3k+1)(3k+2)}=\frac{G^2}{2}.
+\end{equation}
+
+\emph{Parametrisation.} For $g\ge0$ put
+\[
+\tau(g):=
+%%CHECK tauC
+\frac{4g}{(1+g^{2})^{2}}
+%%END
+,\qquad\tau'(g)=
+%%CHECK dtauC
+\frac{4(1-3g^{2})}{(1+g^{2})^{3}}
+%%END
+,\qquad(1+g^2)^2-4g=(g-1)\bigl(
+%%CHECK cubC
+g^{3}+g^{2}+3g-1
+%%END
+\bigr).
+\]
+So $\tau$ increases on $[0,\frac1{\sqrt3}]$ from $0$ to $\tau(\frac1{\sqrt3})=\frac{3\sqrt3}{4}>1$, and $\tau(g_0)=1$ for the unique root
+$g_0=0.2955977425\ldots$ of $g^3+g^2+3g-1$ in $(0,\frac1{\sqrt3})$ (this cubic is increasing, negative at $0$ and positive at $\frac1{\sqrt3}$). Thus $\tau$ maps $[0,g_0]$ increasingly onto $[0,1]$.
+
+\begin{lemma}\label{lem:C-branch}
+For $0\le g\le g_0$ we have $G\bigl(\tau(g)^2/16\bigr)=1+g^2$.
+\end{lemma}
+\begin{proof}
+The function $\xi(\gamma):=(\gamma-1)/\gamma^4$ has derivative $(4-3\gamma)/\gamma^5>0$ on $[1,\frac43)$ and maps $[1,\frac43)$ increasingly onto $[0,\frac{27}{256})$. The series $G$ has positive coefficients, so it is
+continuous and increasing on $[0,\frac{27}{256})$ with $G(0)=1$ and $\xi(G(x))=x$ by \eqref{eq:C-G}. For $x\in(0,\frac{27}{256})$ the equation $\xi(\gamma)=x$ has exactly one solution in $[1,\frac43)$, and its other positive solution is $>\frac43$
+($\xi$ decreases on $(\frac43,\infty)$); by continuity from $G(0)=1$, $G(x)$ is the solution in $[1,\frac43)$. Now $\gamma=1+g^2\in[1,\frac43)$ for $0\le g<\frac{1}{\sqrt3}$ and $\xi(1+g^2)=g^2/(1+g^2)^4=\tau(g)^2/16$.
+Finally $\tau(g)^2/16\le\frac1{16}<\frac{27}{256}$ for $g\le g_0$.
+\end{proof}
+
+Write $\tilde F(g)$ for the right-hand side of \eqref{eq:C-F} with $G=1+g^2$, so that $F(\tau(g)^2/16)=\tilde F(g)$ on $[0,g_0]$. Direct computation gives
+\begin{equation}\label{eq:C-1F}
+1-\tilde F(g)=\frac{
+%%CHECK oneFC
+(g^{3}-g^{2}+3g+1)(g^{3}+g^{2}+3g-1)
+%%END
+}{2(3g^2-1)},\qquad\text{hence}\qquad\sum_{k\ge0}a_k=F(\tfrac1{16})=\tilde F(g_0)=1 .
+\end{equation}
+
+\subsection{Integral representations}
+For $n\ge0$ we have $H^{(2)}_n=\int_0^1\frac{1-t^n}{1-t}(-\log t)\,\dd t$, because $\int_0^1t^{j-1}(-\log t)\,\dd t=1/j^2$. All terms being non-negative, Tonelli's theorem and \eqref{eq:C-1F} give
+\[
+\sum_{k\ge0}a_kH^{(2)}_{2k}=\int_0^1\Bigl[1-F\Bigl(\frac{t^2}{16}\Bigr)\Bigr]\frac{-\log t}{1-t}\,\dd t,\qquad\sum_{k\ge0}a_kH^{(2)}_{k}=\int_0^1\Bigl[1-F\Bigl(\frac{t}{16}\Bigr)\Bigr]\frac{-\log t}{1-t}\,\dd t .
+\]
+Substitute $t=\tau(g)$ in the first integral and $t=\tau(g)^2$ in the second ($0\le g\le g_0$); in both cases the argument of $F$ becomes $\tau(g)^2/16$. Since $\frac{1}{1-\tau}+\frac34\cdot\frac{4\tau}{1-\tau^2}=\frac{1+4\tau}{1-\tau^2}$,
+\begin{equation}\label{eq:C-SP}
+S_P=\int_0^{g_0}\log\tau(g)\cdot w(g)\,\dd g,\qquad w:=-(1-\tilde F)\,\tau'\,\frac{1+4\tau}{1-\tau^2}=
+%%CHECK wC
+2+\frac{10}{g-1}+\frac{6}{g+1}-\frac{16g}{1+g^{2}}
+%%END
+.
+\end{equation}
+(The factor $1-\tilde F$ cancels the cubic factors of $1\mp\tau$ and the factor $1-3g^2$ of $\tau'$; the equality is an identity of rational functions, and $w$ has no pole on $[0,g_0]$.)
+
+For $S_C$ we use $\frac1{2k+1}=\int_0^1s^{2k}\dd s$, the second formula in \eqref{eq:C-F}, Lemma~\ref{lem:C-branch} with $s=\tau(g)$, and $(1+g^2)^2\tau(g)=4g$:
+\begin{equation}\label{eq:C-SC}
+S_C=\frac12\int_0^1G\Bigl(\frac{s^2}{16}\Bigr)^2\dd s=\frac12\int_0^{g_0}(1+g^2)^2\tau'(g)\,\dd g=\Bigl[2g-8g+8\arctan g\Bigr]_0^{g_0}=8\arctan g_0-6g_0 .
+\end{equation}
+(Indeed $\frac{\dd}{\dd g}\bigl[\frac12(1+g^2)^2\tau-8g+8\arctan g\bigr]=\frac12(1+g^2)^2\tau'$.)
+
+\subsection{Reduction to a dilogarithm value}
+We have $w=W'$ with $W(g):=2g+10\log(1-g)+6\log(1+g)-8\log(1+g^2)$, $W(0)=0$. Integrating \eqref{eq:C-SP} by parts (the boundary terms vanish because $\log\tau(g_0)=0$ and $W(g)\log\tau(g)=O(g\log g)$ at $0$),
+\begin{gather*}
+S_P=-\int_0^{g_0}W\,\dd\log\tau,\qquad\dd\log\tau=\Bigl(\frac1g-\frac{4g}{1+g^2}\Bigr)\dd g,\\
+-\int_0^{g_0}2g\Bigl(\frac1g-\frac{4g}{1+g^2}\Bigr)\dd g=6g_0-8\arctan g_0 .
+\end{gather*}
+Comparing with \eqref{eq:C-SC},
+\begin{equation}\label{eq:C-Q}
+S_P+S_C=-Q,\qquad Q:=\int_0^{g_0}\bigl[10\log(1-g)+6\log(1+g)-8\log(1+g^2)\bigr]\,\dd\log\tau(g).
+\end{equation}
+Put
+\begin{equation}\label{eq:C-V}
+V(g):=
+%%CHECK VC
+\frac{2g}{1+g^{2}}
+%%END
+,\qquad1-V=\frac{(1-g)^2}{1+g^2},\qquad1+V=\frac{(1+g)^2}{1+g^2},\qquad\tau=\frac{V^2}{g}.
+\end{equation}
+$V$ is increasing on $[0,1]$, and
+$10\log(1-g)+6\log(1+g)-8\log(1+g^2)=5\log(1-V)+3\log(1+V)$, $\dd\log\tau=2\,\dd\log V-\dd\log g$. Let $\nu:=V(g_0)$. Using $\int_0^x\log(1-s)\frac{\dd s}{s}=-\Li_2(x)$ for $-1\le x\le1$,
+\begin{align*}
+Q&=2\int_0^{\nu}\bigl[5\log(1-V)+3\log(1+V)\bigr]\frac{\dd V}{V}\\
+&\qquad-\int_0^{g_0}\bigl[10\log(1-g)+6\log(1+g)-8\log(1+g^2)\bigr]\frac{\dd g}{g}\\
+&=-10\Li_2(\nu)-6\Li_2(-\nu)+10\Li_2(g_0)+6\Li_2(-g_0)-4\Li_2(-g_0^2).
+\end{align*}
+Since $(1+g_0^2)^2=4g_0$ we have $\nu^2=4g_0^2/(1+g_0^2)^2=g_0$, hence $\nu=2\nu^2/(1+\nu^4)$, i.e.\ $0=\nu^4-2\nu+1=(\nu-1)(\nu^3+\nu^2+\nu-1)$; as $0<\nu<1$,
+\[
+\nu=0.5436890126\ldots\ \text{ is the real root of }\ \nu^3+\nu^2+\nu=1,\qquad g_0=\nu^2 .
+\]
+With the duplication formula $\Li_2(\nu^2)=2\Li_2(\nu)+2\Li_2(-\nu)$ we arrive at
+\begin{equation}\label{eq:C-Qfinal}
+Q=10\Li_2(\nu)+14\Li_2(-\nu)+6\Li_2(-\nu^2)-4\Li_2(-\nu^4).
+\end{equation}
+By \eqref{eq:C-Q}, the identity \eqref{eq:48} is therefore \emph{equivalent} to
+\begin{equation}\label{eq:trib}
+10\Li_2(\nu)+14\Li_2(-\nu)+6\Li_2(-\nu^2)-4\Li_2(-\nu^4)=-\frac{\pi^2}{6}.
+\end{equation}
+
+\subsection{The identity \eqref{eq:trib}: derivation from Lewin's results}\label{sec:lewin}
+L.~Lewin \cite[\S5.9.1, eqs.~(100b) and (100c)]{Lewin82} proved, for the same number $\nu$ (the real root of $\nu^3+\nu^2+\nu=1$),
+\begin{align}
+\Li_2(\nu^4)&=3\Li_2(\nu^2)+4\Li_2(\nu)-\frac{\pi^2}{2}+4\log^2\nu,\label{eq:lewin-b}\\
+\Li_2(\nu^8)&=4\Li_2(\nu^4)-\Li_2(\nu^2)-4\Li_2(\nu)+\frac{\pi^2}{3}-2\log^2\nu.\label{eq:lewin-c}
+\end{align}
+By the duplication formula in the form $\Li_2(-x)=\frac12\Li_2(x^2)-\Li_2(x)$, applied with $x=\nu,\nu^2,\nu^4$, the left-hand side of \eqref{eq:trib} equals
+\[
+-4\Li_2(\nu)+\Li_2(\nu^2)+7\Li_2(\nu^4)-2\Li_2(\nu^8).
+\]
+Substituting \eqref{eq:lewin-c} turns this into $4\Li_2(\nu)+3\Li_2(\nu^2)-\Li_2(\nu^4)-\frac{2\pi^2}{3}+4\log^2\nu$, and substituting \eqref{eq:lewin-b} then gives $\frac{\pi^2}{2}-\frac{2\pi^2}{3}=-\frac{\pi^2}{6}$.
+Thus \eqref{eq:trib} is a consequence of Lewin's identities, and with \eqref{eq:C-Q}, \eqref{eq:C-Qfinal} this proves Theorem~\ref{thm:C}. We claim no novelty for \eqref{eq:trib}.
+
+\subsection{The identity \eqref{eq:trib}: a self-contained proof}\label{sec:trib}
+For completeness we re-prove \eqref{eq:trib} directly from the five-term relation \eqref{eq:rogers5}. All relations below hold modulo $\nu^3+\nu^2+\nu-1$:
+\begin{equation}\label{eq:C-nu}
+\begin{gathered}
+1-\nu=\nu^2(1+\nu),\quad1-\nu^2=\nu^2(1+\nu)^2,\quad1-\nu^3=\nu(1+\nu),\quad1-\nu^4=\nu^3(1+\nu)^4,\\
+2=\nu(1+\nu)^3,\qquad1+\nu^2=\frac{2}{1+\nu},\qquad1+\nu^4=2\nu,\\
+1-\frac{\nu}{(1+\nu)^2}=\frac{1}{\nu(1+\nu)^2},\qquad1-\frac{\nu^2}{(1+\nu)^3}=\frac{1}{\nu^2(1+\nu)^3}.
+\end{gathered}
+\end{equation}
+Put
+\[
+x_2:=\frac{\nu}{1+\nu},\qquad x_3:=\frac{\nu^2}{1+\nu^2}=\frac{1-\nu}{2}=\frac{\nu}{(1+\nu)^2},\qquad x_4:=\frac{\nu^4}{1+\nu^4}=\frac{\nu^3}{2}=\frac{\nu^2}{(1+\nu)^3},
+\]
+all in $(0,1)$, and $a:=\log\nu$, $b:=\log(1+\nu)$, so that $\log(1-\nu)=2a+b$, $\log(1+\nu^2)=a+2b$, $\log(1+\nu^4)=2a+3b$ by \eqref{eq:C-nu}. In terms of Rogers' function $L$ of (D3), Landen's formula reads
+$\Li_2(-y)=-L\bigl(\frac{y}{1+y}\bigr)-\frac12\log y\log(1+y)$ for $y>0$, and $\Li_2(\nu)=L(\nu)-\frac12a(2a+b)$. The products of logarithms cancel,
+\[
+-5a(2a+b)-7ab-6a(a+2b)+8a(2a+3b)=0,
+\]
+so that
+\begin{equation}\label{eq:C-L}
+\text{LHS of \eqref{eq:trib}}=10L(\nu)-14L(x_2)-6L(x_3)+4L(x_4).
+\end{equation}
+Consider the following five instances of \eqref{eq:rogers5}; in each case the three arguments on the right are computed from $(x,y)$ by \eqref{eq:rogers5} and simplified with \eqref{eq:C-nu} (exact arithmetic in $\mathbb{Q}(\nu)$):
+\begin{align*}
+(r_1)\quad&(x,y)=(x_3,x_2):&L(x_3)+L(x_2)&=L(x_4)+L(\nu^3)+L(\nu^2),\\
+(r_2)\quad&(x,y)=(\nu^2,\nu^2):&2L(\nu^2)&=L(\nu^4)+2L(x_3),\\
+(r_3)\quad&(x,y)=(x_2,1-\nu):&L(x_2)+L(1-\nu)&=L(\nu^3)+L(x_3)+L(x_2),\\
+(r_4)\quad&(x,y)=(\tfrac12,\nu^3):&L(\tfrac12)+L(\nu^3)&=L(x_4)+L(1-\nu)+L(\nu^4),\\
+(r_5)\quad&(x,y)=(\nu,\nu^2):&L(\nu)+L(\nu^2)&=L(\nu^3)+L(1-\nu)+L(\nu^3).
+\end{align*}
+Writing each relation as (left side) $-$ (right side) $=0$, form the combination $-14(r_1)-10(r_2)+12(r_3)+10(r_4)+6(r_5)$. The coefficients of $L(\nu^2)$, $L(\nu^3)$, $L(\nu^4)$ are
+$14-20+6=0$, $14-12+10-12=0$, $10-10=0$, and what remains is
+\[
+6L(\nu)-4L(1-\nu)-14L(x_2)-6L(x_3)+4L(x_4)+10L(\tfrac12)=0 .
+\]
+Inserting $L(1-\nu)=\frac{\pi^2}{6}-L(\nu)$ and $L(\frac12)=\frac{\pi^2}{12}$ gives
+\[
+10L(\nu)-14L(x_2)-6L(x_3)+4L(x_4)=\Bigl(\frac46-\frac{10}{12}\Bigr)\pi^2=-\frac{\pi^2}{6},
+\]
+which by \eqref{eq:C-L} is \eqref{eq:trib}.\qed
+
+\section{Verification}\label{sec:verification}
+
+The public repository accompanying this note contains Python scripts (requiring only \texttt{sympy} and \texttt{mpmath}) which print \texttt{PASS}/\texttt{FAIL} lines and exit with a nonzero status on any failure:
+\begin{itemize}
+\item \texttt{verify/verify\_statements.py}: numerical evaluation of the five series \eqref{eq:423}, \eqref{eq:424}, \eqref{eq:421}, \eqref{eq:422}, \eqref{eq:48}, and of \eqref{eq:SA}, \eqref{eq:425}, with explicit tail estimates.
+The series of Theorem~\ref{thm:B} converge like $(243/256)^k$; the script sums enough terms for the stated precision. (A sanity check, not a proof.)
+\item \texttt{verify/verify\_A.py}: Lemma~\ref{lem:beta}, the identities \eqref{eq:alphaT}, \eqref{eq:PTQT} with $T$ symbolic, Theorem~\ref{thm:family} numerically at several real and complex $T$, and every exact identity and every intermediate equality of Section~\ref{sec:A}.
+\item \texttt{verify/verify\_B.py}: every exact identity of Section~\ref{sec:B} (including the orbit \eqref{eq:B-orbit} in $\mathbb{Q}(\sqrt{-3})$ and the linear algebra of the assembly), an interval-arithmetic certification of \eqref{eq:B-arg}, and numerical confirmation of every intermediate equality.
+\item \texttt{verify/verify\_C.py}: every exact identity of Section~\ref{sec:C} (Taylor coefficients of $G$, $G^2$, $F$; the rational identities; the relations \eqref{eq:C-nu} and the five instances $(r_1)$--$(r_5)$ in exact arithmetic in $\mathbb{Q}(\nu)$; a symbolic proof of \eqref{eq:rogers5} by differentiation), and numerical confirmation of every intermediate equality, including Lewin's identities \eqref{eq:lewin-b}, \eqref{eq:lewin-c}.
+\item \texttt{paper\_check.py}: extracts the formulas enclosed in \texttt{\%\%CHECK} markers from the \LaTeX{} source of this note and re-verifies the identities of the paper from the formulas exactly as typeset, to guard against transcription errors.
+\end{itemize}
+The output of a complete run is included in the repository (\texttt{verify/output.txt}). The numerical checks are confirmations only; the proofs above do not depend on them, with one exception of a discrete nature: the choice between $\frac{2\pi}3$ and $-\frac{4\pi}3$ in \eqref{eq:B-arg}, for which we gave an exact argument and, independently, an interval-arithmetic certificate.
+
+\section{Use of AI and status of this note}\label{sec:ai}
+
+\begin{itemize}
+\item \textbf{Discovery.} The proofs in this note (the strategy, the substitutions, the factorisations and the dilogarithm evaluations) were found by Claude (Anthropic) AI agents, working with computer algebra (\texttt{sympy}) and high-precision numerics
+(\texttt{mpmath}), directed by the author. The author selected the problems and directed the work, but did not derive the proofs by hand.
+\item \textbf{Checking.} Each of the three proofs was independently refereed by a separate AI agent, which re-derived every step and re-verified it with its own code, written from scratch. The referees found no error;
+they asked for a number of justifications that were only asserted in the first write-up (dominating functions for the interchanges of limits, the branch arguments in Sections~\ref{sec:A} and~\ref{sec:B},
+the certification of \eqref{eq:B-arg}, the identification of the branch of $G$ in Lemma~\ref{lem:C-branch}, the convergence of the separated integrals, and the verification of \eqref{eq:PTQT} for symbolic $T$). All of these are incorporated in the text.
+\item \textbf{Computer algebra.} The exact identities are finite identities between polynomials or rational functions (over $\mathbb{Q}$, $\mathbb{Q}(\sqrt{-3})$ or $\mathbb{Q}(\nu)$) and are verified by the scripts of
+Section~\ref{sec:verification}; these verifications rely on the correctness of \texttt{sympy}.
+\item \textbf{Statements and literature.} The statements of Sun's conjectures were transcribed from \cite{Sun} (v10) and the literature search behind the novelty statement in the Introduction was carried out by AI agents. The attribution of \eqref{eq:trib} to
+Lewin \cite{Lewin82} is based on the two identities \eqref{eq:lewin-b}, \eqref{eq:lewin-c}, which we have confirmed numerically.
+\item \textbf{What has not been done.} This note has \emph{not} yet been reviewed by a human expert, and the proofs have \emph{not} been formalised in a proof assistant. Readers should treat the results accordingly until they have been independently refereed; corrections are welcome.
+\end{itemize}
+
+\begin{thebibliography}{9}
+
+\bibitem{JiangSun}
+B.~Jiang and Z.-W.~Sun, \emph{On series identities involving $\binom{4k}{k}$ and harmonic numbers}, preprint,
+\href{https://arxiv.org/abs/2601.18645}{arXiv:2601.18645}, 2026.
+
+\bibitem{LeLan}
+R.~Le~Lan, \emph{Evaluations of series using the Beta function}, preprint,
+\href{https://arxiv.org/abs/2609.22304}{arXiv:2609.22304}, 2026.
+
+\bibitem{LeLanNote}
+R.~Le~Lan, \emph{On series involving $\binom{4k}{k}^{-1}$}, note, 2026.
+
+\bibitem{Lewin81}
+L.~Lewin, \emph{Polylogarithms and Associated Functions}, North-Holland, New York, 1981.
+
+\bibitem{Lewin82}
+L.~Lewin, \emph{The dilogarithm in algebraic fields}, J. Austral. Math. Soc. Ser. A \textbf{33} (1982), 302--330.
+
+\bibitem{companion}
+A.~Shrivastava, \emph{A proof of a conjecture of Z.-W. Sun on a series involving $\binom{4k}{k}$ and harmonic numbers}, companion note, 2026.
+
+\bibitem{Sun}
+Z.-W.~Sun, \emph{New series involving binomial coefficients (II)}, Acta Math. Sin. (Engl. Ser.) \textbf{42} (2026), accepted;
+preprint, \href{https://arxiv.org/abs/2307.03086v10}{arXiv:2307.03086v10} (version 10).
+
+\bibitem{Zagier}
+D.~Zagier, \emph{The dilogarithm function}, in: Frontiers in Number Theory, Physics, and Geometry II, Springer, Berlin, 2007, pp.~3--65.
+
+\end{thebibliography}
+
+\end{document}

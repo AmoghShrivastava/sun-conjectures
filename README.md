@@ -6,7 +6,9 @@ Write-ups, certificates and verification scripts for proofs of conjectural serie
 | --- | --- | --- |
 | [`conjecture-4.23/`](conjecture-4.23/) | A series with `binom(4k,k)` and harmonic numbers equal to `-pi^2/4`, plus a one-parameter family `S(T) = 3 Li_2(1/T)` | Conjecture 4.23, eq. (4.25), of [arXiv:2307.03086v10](https://arxiv.org/abs/2307.03086) |
 
-More results (Conjectures 4.21, 4.19, 4.3(i) of the same paper, and the three "type X" series for 1/pi of [arXiv:2603.29973](https://arxiv.org/abs/2603.29973)) are being written up and will be added here.
+| [`conjectures-4.21-4.19-4.3/`](conjectures-4.21-4.19-4.3/) | Conjecture 4.21 (values `3 log^2 2`, `-pi^2/2`), Conjecture 4.19 (values in terms of `L(2, chi_{-3})`), Conjecture 4.3(i) eq. (4.8) (value `pi^2/6`); also a short second proof of the family `S(T) = 3 Li_2(1/T)` | [arXiv:2307.03086v10](https://arxiv.org/abs/2307.03086) |
+
+The three "type X" series for 1/pi of [arXiv:2603.29973](https://arxiv.org/abs/2603.29973) are being written up and will be added here.
 
 ## Status and caveats (please read)
 

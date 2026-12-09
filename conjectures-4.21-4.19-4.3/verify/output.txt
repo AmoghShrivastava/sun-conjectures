@@ -1,0 +1,306 @@
+# Verification run for 'Proofs of three conjectures of Z.-W. Sun on series involving binom(4k,k) and harmonic numbers'
+# Python 3.13.18, sympy 1.14.0, mpmath 1.3.0
+
+################################################################################
+### verify_statements.py
+################################################################################
+PASS  ratio bound for the weights 1/(k(3k-1)(3k-2)binom(4k,k)): difference polynomial has coefficients >= 0   [17280*k**3 + 20496*k**2 + 3864*k + 648]
+PASS  ratio bound for the weights binom(4k,k)/((3k+1)(3k+2)16^k): difference polynomial has coefficients >= 0   [17280*k**3 + 48624*k**2 + 46056*k + 14712]
+K = L(2,(./3)) = 0.781302412896486296867187429624
+== Conjecture 4.21 (Theorem A), base (-2)^k
+PASS  (4.23): sum [(77k^2-53k+10)(H_{2k-1}-H_{k-1}) - (209k^2-113k+18)/(2k)] / (k(3k-1)(3k-2)(-2)^k C(4k,k)) = 3 log^2 2   [N = 60, |sum - value| = 4.48e-51, tail bound = 5.03e-76, rho = 0.0527344, value = 1.441359041754604274001308]
+PASS  (4.24): sum [(77k^2-53k+10)(2H_{4k-1}-H_{2k-1}-H_{k-1}) + 11k - 27 + 6/k] / (k(3k-1)(3k-2)(-2)^k C(4k,k)) = -pi^2/2   [N = 60, |sum - value| = 1.07e-50, tail bound = 5.03e-76, rho = 0.0527344, value = -4.934802200544679309417245]
+PASS  T = 2 of the family: sum [-(77k^2-53k+10)(H_{4k-1}-H_{k-1}) + (187k-59)/4 + 3/(2k)] / (k(3k-1)(3k-2)(-2)^k C(4k,k)) = 3 Li_2(1/2)   [N = 60, |sum - value| = 5.35e-51, tail bound = 5.03e-76, rho = 0.0527344, value = 1.746721579395037517707969]
+== Conjecture 4.19 (Theorem B), base 9^(k-1)  [slow: ratio 243/256]
+PASS  (4.21): sum 9^(k-1) [(13k^2-15k+2)(3H_{2k-1}-4H_{k-1}) + 12(4k-1)] / (k(3k-1)(3k-2)C(4k,k)) = 27K/4   [N = 2200, |sum - value| = 1.8e-41, tail bound = 3.17e-47, rho = 0.949219, value = 5.273791287051282503853515]
+PASS  (4.22): sum 9^(k-1) [(13k^2-15k+2)(8H_{4k-1}-9H_{2k-1}) - 160k + 84] / (k(3k-1)(3k-2)C(4k,k)) = 4 pi log3/sqrt3 - 93K/4   [N = 2200, |sum - value| = 5.74e-42, tail bound = 3.17e-47, rho = 0.949219, value = -10.19463201693884090527004]
+== Conjecture 4.3(i) (Theorem C), base 16^(-k)
+PASS  (4.8): sum_{k>=0} C(4k,k)[(11k^2+8k+1)(H2_{2k} + (3/4)H2_k) + (4k+1)/(2k+1)] / ((3k+1)(3k+2)16^k) = pi^2/6   [N = 260, |sum - value| = 4.96e-44, tail bound = 6.15e-58, rho = 0.592593, value = 1.644934066848226436472415]
+== Conjecture 4.23 (T = -1 of the family; companion note), base (-8)^k
+PASS  (4.25): sum [(415k^2-343k+62)(H_{4k-1}-H_{k-1}) - (581k^2-229k-6)/(4k)] / (k(3k-1)(3k-2)(-8)^k C(4k,k)) = -pi^2/4   [N = 40, |sum - value| = 1.07e-50, tail bound = 4.25e-75, rho = 0.0131836, value = -2.467401100272339654708623]
+verify_statements.py: ALL PASS
+
+################################################################################
+### verify_A.py
+################################################################################
+== Lemma 2.1
+PASS  B_k = B(k,3k+1) = 1/(k C(4k,k)) and B(3k-2+j,k) = rho_j(k) B_k, exactly for k = 1..30
+PASS  B(3k-2+j,k)/B_k = rho_j(k) symbolically (Gamma functions)
+PASS  H_{4k-3+j} = H_{4k-1} - e_j(k), k = 1..10
+PASS  [num] int_0^1 m^(p-1)(1-m)^(q-1) log(1-m) dm = B(p,q)(psi(q) - psi(p+q)) at (p,q) = (4,2)
+PASS  [num] int_0^1 m^(p-1)(1-m)^(q-1) log(1-m) dm = B(p,q)(psi(q) - psi(p+q)) at (p,q) = (7,3)
+== Section 3: the family (T, k symbolic)
+PASS  alpha_T = 3(c - mu)/(m - (1-T)) is the polynomial 3(m^3 - T m^2 + (T^2-T) m - T(T-1)^2)
+PASS  sum_j alpha_{T,j} rho_j(k) = P_T(k)/((3k-1)(3k-2))
+PASS  sum_j alpha_{T,j} e_j(k) rho_j(k) = -Q_T(k)/((3k-1)(3k-2))
+PASS  T = 2:  P_2 = -(77k^2-53k+10),  Q_2 = (187k-59)/4 + 3/(2k),  alpha_2 = 3(m^3-2m^2+2m-2)
+PASS  T = -1: P_{-1} = 415k^2-343k+62,  Q_{-1} = -(581k^2-229k-6)/(4k)   (Sun's Conjecture 4.23, eq. (4.25))
+PASS  [num] family at T = 2.0 (|T(1-T)^3| = 2.0): S(T) = 3 Li_2(1/T)
+PASS  [num] family at T = -1.0 (|T(1-T)^3| = 8.0): S(T) = 3 Li_2(1/T)
+PASS  [num] family at T = 3.0 (|T(1-T)^3| = 24.0): S(T) = 3 Li_2(1/T)
+PASS  [num] family at T = 1.5 (|T(1-T)^3| = 0.1875): S(T) = 3 Li_2(1/T)
+PASS  [num] family at T = -0.2 (|T(1-T)^3| = 0.3456): S(T) = 3 Li_2(1/T)
+PASS  [num] family at T = (0.5 + 0.6j) (|T(1-T)^3| = 0.3721): S(T) = 3 Li_2(1/T)
+PASS  [num] family at T = (1.0 + 1.0j) (|T(1-T)^3| = 1.414): S(T) = 3 Li_2(1/T)
+PASS  [num] family at T = (0.3 - 0.9j) (|T(1-T)^3| = 1.406): S(T) = 3 Li_2(1/T)
+PASS  [num] family at T = (-2.0 + 3.0j) (|T(1-T)^3| = 275.3): S(T) = 3 Li_2(1/T)
+== Section 4: Theorem A, exact identities
+PASS  1 - z = (2+mu)/2 = -(m+1)(m^3-2m^2+2m-2)/2;  3(1-z)/(1+m) = -alpha/2
+PASS  (4.1): sum_j alpha_j rho_j = -P(k)/den
+PASS  (4.1) in exact rational arithmetic: 3 int_0^1 z^(k-1)(1-z)/(1+m) dm = -P(k) t_k, k = 1..20
+PASS  (4.2): (209k^2-113k+18)/(2k den) = 9/(2k) + (64k-16)/den;  (64k-16)/den = 18 rho_0 - 24 rho_1
+PASS  substitution m = 1/(1+2t^2): mu/2 = y^2, dm/(1+m), dm/(1-m)
+PASS  (4.7): r(t) = 12 t theta'(t)
+PASS  (4.10): 1 + i y = (1 + i t)(1 - U)
+PASS  (4.11): U'/U = 3/t + 1/(t+i) - 8t/(1+2t^2) = Re + i Im with Re = h/3, Im = -1/(1+t^2) = (1+2t^2)/(1+t^2) - 2
+PASS  (4.12): (1+2t^2)^4 - 16t^6(t^2+1) = 1+8t^2+24t^4+16t^6;  d|U|^2/dt = 32t^5(2t^2+3)/(1+2t^2)^5 > 0
+PASS  L' = i y'/(1+iy) has real part ell'/2 and imaginary part theta'
+PASS  y = t^2: (1/2)[3/t + t/(1+t^2) - 8t/(1+2t^2)] dt = (1/4)[3/y + 1/(1+y) - 4/(y+1/2)] dy
+PASS  Section 4.6: [summand (4.23)] + [summand (4.24)] + 2 [summand S_A] = 0 identically
+== Section 4: Theorem A, numerics (40 digits)
+PASS  [num] (4.23) = 3 log^2 2;  (4.24) = -pi^2/2;  S_A = 3 Li_2(1/2) = pi^2/4 - (3/2) log^2 2;  (4.23)+(4.24)+2S_A = 0
+PASS  [num] |b_n| <= (27/512)^n log 2  (n < 30)
+PASS  [num] (4.4): (4.23) = -3 Y_1 + (3/2) Lambda_0 - (9/2) L_0 - R_1
+PASS  [num] Y_1, Lambda_0, L_0, R_1: series = t-integrals   [Y1 = 0.688199127086, Lam0 = -0.0149005804212, L0 = -0.122828919694, R1 = -2.97557715502]
+PASS  [num] (4.8): int_0^inf G dt = (4.23)
+PASS  [num] branches: U(t) in the open first quadrant and unit disc; Log(1-U) = Log(1+iy) - Log(1+it)  (12 sample points)
+PASS  [num] (4.15) pointwise: G = Re d/dt[-6 Li_2(U) + 12 i t L] + remainder  (t = 0.3, 1.7, 9; numerical derivative)
+PASS  [num] (4.15) integrated over [0.01, 200]
+PASS  [num] boundary: Re F(t) -> 0 (t -> 0), -> -pi^2 (t -> inf)
+PASS  [num] int_0^inf remainder = pi^2 + 3 log^2 2
+PASS  [num] int arctan t/(1+t^2) = pi^2/8;  H(b) = Li_2(1-b) for b = 0, 0.2, 0.5
+== Remark 4.1 (numerical observation, NOT proved)
+PASS  [num] T = 3/2: sum [(-15k^2+12k-3)(2H_{4k-1}-H_{2k-1}-H_{k-1}) + 6 - 6k]/(k(3k-1)(3k-2)C(4k,k)(-3/16)^k) = (7pi^2 + 24 log2 log3 - 21 log^2 3 - 24 Li_2(1/3))/6 to 38 digits
+verify_A.py: ALL PASS
+
+################################################################################
+### verify_B.py
+################################################################################
+== exact identities
+PASS  (5.1): 1 - 9 mu = 9 Phi conj(Phi);  Im Phi = (1-m)/(2 sqrt3);  Phi(0) = omega/3, Phi(1) = 1/3
+PASS  alpha = 3 Phi' conj(Phi) = 6m^3 + (-9/2 + i sqrt3/2) m^2 - i sqrt3 m + i sqrt3/3
+PASS  (5.3): sum_j alpha_j rho_j = -(2i/(3 sqrt3)) P(k)/den   =>  a_k = -(2i/(3 sqrt3)) P(k) s_k
+PASS  (5.3): Im sum_j alpha_j e_j rho_j = (12-4k)/(3 sqrt3 den)   [Re = -3/(2k)]
+PASS  (4k-1)/den = (18 rho_0 - 24 rho_1)/16
+PASS  m = 1/(1+sigma^2):  z = 9 mu = Z^2 with Z = 3 sigma/(1+sigma^2)^2
+PASS  (5.12): 1+Z = 3(1-u)u^-/(1+sigma^2)^2;  1-Z = 3(1-u^-)u/(1+sigma^2)^2;  conj(u) = 1-u^-;  Phi = -omega u u^-/(1+sigma^2)^2
+PASS  (5.13): (1/Z) dlog Phi(m(sigma))/dsigma = u'/u - (u^-)'/u^- - 2i/sqrt3
+PASS  (5.14): u(0) = 1/(1-omega);  sigma dZ/dsigma = -(3/2)(4m-3) dm/dsigma
+PASS  Lemma 5.1: u != 0 on R (Im numerator = 0 only at sigma = 1/2, where Re numerator = -1/4)
+PASS  (5.18): eta = m/(m-1) for the roots m of Phi are the roots of X^2 + ((5 - i sqrt3)/2) X + omega
+PASS  exact argument for (5.19): Im(eta_1 + eta_2) = Im(-b_0) = sqrt3/2 > 0
+PASS  (5.21): if x_i are the roots of X^2+bX+Pi then (1-x_i)/(1-Pi) are the roots of X^2+b'X+Pi'
+PASS  (5.22): orbit ((5-i sqrt3)/2, w) -> ((-5-i sqrt3)/2, -w^2) -> (w, -w) -> ((-3+i sqrt3)/2, w^2) -> (p, q);  Pi != 1 at each step
+PASS  assembly: 9 * LHS(4.21) = 27 sqrt3 Cl2(pi/3) = (243/4) K   =>  (4.21) = 27K/4
+PASS  assembly: 9 * LHS(4.22) = 12 sqrt3 pi log 3 - (837/4) K   =>  (4.22) = 4 pi log3/sqrt3 - 93K/4
+== interval-arithmetic certification of arg eta_1 + arg eta_2 = 2 pi/3
+PASS  interval arithmetic: both eta_i are off the real axis and the sum of principal arguments is > 0, hence = 2 pi/3 (not -4 pi/3)   [arg eta in [2.7699660010666882, 2.7699660010666882]; arg eta in [-0.67557089867349263, -0.67557089867349263]; sum in [2.0943951023931957, 2.0943951023931957]]
+== numerics
+PASS  [num] Cl2(2pi/3) = (sqrt3/2) K;  Cl2(pi/3) = (3/2) Cl2(2pi/3) = (3 sqrt3/4) K
+PASS  [num] five-term relation for D at a random complex pair; D(e^{it}) = Cl2(t)
+PASS  [num] a_k = 3(b_{k-1} - b_k) = -(2i/(3 sqrt3)) P(k) s_k, k = 1..3
+PASS  [num] theta(0) = 2pi/3, theta(1) = 0;  Im Phi > 0 on [0,1)
+PASS  [num] (5.10): <log|Phi|> = <log(1-m)> + (pi/3) log 3 + Cl2(2pi/3)/2
+PASS  [num] (5.11): Im Lambda_0 = (2/3) pi log 3 - 2<log(1-m)> - Cl2(2pi/3)
+PASS  [num] (5.16): Im Y_1 = -2 Cl2(2pi/3) - <log|Phi|> + 2<log m> + (2/sqrt3) J
+PASS  [num] J = (3/2) int_0^1 (3-4m)/(1-z) dm
+PASS  [num] eta_1 eta_2 = omega;  arg eta_1 + arg eta_2 = 2pi/3
+PASS  [num] (D1) at the root m_1: int log m/(m-m_i) = Li2(1/m_i), int log(1-m)/(m-m_i) = -Li2(1/(1-m_i))
+PASS  [num] Im[3 Li2(1/m_1) - Li2(1/(1-m_1))] = -4 D(m_i) + log 9 * arg eta_i;  D(eta_i) = -D(m_i)
+PASS  [num] (D1) at the root m_2: int log m/(m-m_i) = Li2(1/m_i), int log(1-m)/(m-m_i) = -Li2(1/(1-m_i))
+PASS  [num] Im[3 Li2(1/m_2) - Li2(1/(1-m_2))] = -4 D(m_i) + log 9 * arg eta_i;  D(eta_i) = -D(m_i)
+PASS  [num] (5.20): 3<log m> + <log(1-m)> = 4 S_0 + (4/3) pi log 3;  S_0 = -Cl2(pi/3)/3  => Lemma 5.2
+PASS  [num] five-term ladder: products omega, -omega^2, -omega, omega^2; each five-term instance; fourth iterate of {eta_i} = {m_i}
+PASS  [num] D(1-w) = -c_2, D(-w) = -c_1, D(-w^2) = c_1, D(1-w^2) = c_2, D(1/(1-w)) = c_2
+      (base-9 series summed to k = 1623)
+PASS  [num] (4.21) = 27K/4;  (4.22) = 4 pi log3/sqrt3 - 93K/4;  (4.20): sum 9^(k-1) P(k)/(k(3k-1)(3k-2)C(4k,k)) = pi/sqrt3
+PASS  [num] (5.6): sum P H_{k-1} s_k = -(9 sqrt3/2) Im Lambda_0
+PASS  [num] (5.7): sum P (H_{2k-1}-H_{k-1}) s_k = -(9 sqrt3/2) Im(Y_1 - Lambda_0/2)
+PASS  [num] (5.8): sum P (H_{4k-1}-H_{k-1}) s_k = -(3 sqrt3/2)(-3<log(1-m)> + sum Im E_k)
+PASS  [num] (5.17): sum (4k-1) s_k = (9/4) J
+PASS  [num] the real parts of Y_1 and Lambda_0 vanish (a_k is purely imaginary)
+verify_B.py: ALL PASS
+
+################################################################################
+### verify_C.py
+################################################################################
+== generating functions (exact)
+PASS  power series solution of G = 1 + x G^4: [x^k]G = C(4k,k)/(3k+1), k <= 40
+PASS  [x^k]G^2/2 = (4k+1)C(4k,k)/((3k+1)(3k+2)) = C(4k+2,k)/(4k+2), k <= 40
+PASS  G' = G^4/(1-4xG^3);  sum C(4k,k)x^k = 3xG' + G = G/(4-3G);  dx/dG = (4-3G)/G^5
+PASS  partial fractions: (4k+1)/((3k+1)(3k+2)) = -(1/3)/(3k+1) + (5/3)/(3k+2);  (11k^2+8k+1)/((3k+1)(3k+2)) = 11/9 - (4/9)/(3k+1) - (5/9)/(3k+2)
+PASS  sum C(4k,k)x^k/(3k+2) = (3G^2+2G)/10;  (6.2): F = (11/9)G/(4-3G) - (5/9)G - G^2/6
+PASS  Taylor coefficients of F: (11k^2+8k+1)C(4k,k)/((3k+1)(3k+2)), k < 15
+== parametrisation and rational identities (exact)
+PASS  x = (G-1)/G^4 at G = 1+g^2 equals tau^2/16;  tau' = 4(1-3g^2)/(1+g^2)^3;  (1+g^2)^2 - 4g = (g-1)(g^3+g^2+3g-1)
+PASS  Lemma 6.1 ingredients: xi(4/3) = 27/256;  cubic is increasing, < 0 at 0 and > 0 at 1/sqrt3;  1/16 < 27/256
+PASS  (6.3): 1 - F~ = (g^3-g^2+3g+1)(g^3+g^2+3g-1)/(2(3g^2-1))  (so F(1/16) = 1)
+PASS  (6.4): w = -(1-F~) tau' (1+4tau)/(1-tau^2) = 2 + 10/(g-1) + 6/(g+1) - 16g/(1+g^2)
+PASS  (6.5): d/dg[(1/2)(1+g^2)^2 tau - 8g + 8 arctan g] = (1/2)(1+g^2)^2 tau';  (1/2)(1+g^2)^2 tau = 2g
+PASS  dlog tau = (1/g - 4g/(1+g^2)) dg;  int 2g(1/g - 4g/(1+g^2)) dg = -6g + 8 arctan g
+PASS  (6.7): 1-V = (1-g)^2/(1+g^2), 1+V = (1+g)^2/(1+g^2), tau = V^2/g
+== algebra of nu and the five-term relations (exact, in Q(nu))
+PASS  nu^3+nu^2+nu-1 is irreducible over Q;  g_0 = nu^2 is a root of g^3+g^2+3g-1;  V(nu^2) = nu;  nu^4-2nu+1 = (nu-1)(nu^3+nu^2+nu-1)
+PASS  (6.12): the nine relations for nu
+PASS  x_3 = nu^2/(1+nu^2) = (1-nu)/2 = nu/(1+nu)^2;  x_4 = nu^4/(1+nu^4) = nu^3/2 = nu^2/(1+nu)^3
+PASS  log-products cancel: 10(-a(2a+b)/2) + 14(-ab/2) + 6(-(2a)(a+2b)/2) - 4(-(4a)(2a+3b)/2) = 0
+      L(x3) + L(x2) = L(x4) + L(nu^3) + L(nu^2)
+      L(nu^2) + L(nu^2) = L(nu^4) + L(x3) + L(x3)
+      L(x2) + L(1-nu) = L(nu^3) + L(x3) + L(x2)
+      L(1/2) + L(nu^3) = L(x4) + L(1-nu) + L(nu^4)
+      L(nu) + L(nu^2) = L(nu^3) + L(1-nu) + L(nu^3)
+PASS  (r1)-(r5): all arguments in (0,1) and identified exactly;  -14 r1 - 10 r2 + 12 r3 + 10 r4 + 6 r5 = 6L(nu) - 4L(1-nu) - 14L(x2) - 6L(x3) + 4L(x4) + 10L(1/2)   [{'x3': -6, 'x2': -14, 'x4': 4, '1-nu': -4, '1/2': 10, 'nu': 6}]
+PASS  constant: (4/6 - 10/12) pi^2 = -pi^2/6
+PASS  Rogers' five-term relation (2.3): complements 1 - x(1-y)/(1-xy) = (1-x)/(1-xy) etc.; d/dx and d/dy of (LHS - RHS) vanish identically
+== numerics (45 digits)
+PASS  [num] (4.8): S_P + S_C = pi^2/6;  sum a_k = 1   [S_P = 1.119215331918513413001847, S_C = 0.5257187349297130234705678]
+PASS  [num] Lemma 6.1: G(tau(g)^2/16) = 1 + g^2 at g = g_0/3, g_0/2, g_0;  tau(g_0) = 1;  nu^2 = g_0, nu^3+nu^2+nu = 1
+PASS  [num] H2_n = int_0^1 (1-t^n)(-log t)/(1-t) dt, n = 1, 5
+PASS  [num] (6.4): S_P = int_0^{g_0} log tau * w dg;  (6.5): S_C = 8 arctan g_0 - 6 g_0
+PASS  [num] S_P = 6 g_0 - 8 arctan g_0 - Q, i.e. (6.6): S_P + S_C = -Q
+PASS  [num] (6.8): Q = 10Li2(nu) + 14Li2(-nu) + 6Li2(-nu^2) - 4Li2(-nu^4);  (6.9): this equals -pi^2/6
+PASS  [num] Lewin (100b): Li2(nu^4) = 3Li2(nu^2) + 4Li2(nu) - pi^2/2 + 4 log^2 nu
+PASS  [num] Lewin (100c): Li2(nu^8) = 4Li2(nu^4) - Li2(nu^2) - 4Li2(nu) + pi^2/3 - 2 log^2 nu
+PASS  (formal) Lewin (100b), (100c) + duplication Li2(-x) = Li2(x^2)/2 - Li2(x)  ==>  LHS(6.9) = -pi^2/6
+PASS  [num] (6.13): LHS(6.9) = 10L(nu) - 14L(x2) - 6L(x3) + 4L(x4) = -pi^2/6
+PASS  [num] the five instances (r1)-(r5) of the five-term relation
+PASS  [num] L(x) + L(1-x) = pi^2/6, L(1/2) = pi^2/12; Landen: Li2(-y) = -Li2(y/(1+y)) - log^2(1+y)/2
+verify_C.py: ALL PASS
+
+################################################################################
+### ../paper_check.py
+################################################################################
+extracted 60 marked formulas from paper/sun_harmonic.tex
+PASS  all 60 expected marked formulas are present, and no others
+== Section 1 (statements, as typeset; numerical confirmation)
+PASS  [num] (1.1) [Sun (4.23)]: series - typeset value  (N = 50 terms, ratio 27/512)   [diff -1.64e-33, last term 2.26e-64]
+PASS  [num] (1.2) [Sun (4.24)]: series - typeset value  (N = 50 terms, ratio 27/512)   [diff 6.36e-33, last term 7.05e-64]
+PASS  [num] (1.3) [Sun (4.21)]: series - typeset value  (N = 1700 terms, ratio 243/256)   [diff 1.35e-33, last term -1.67e-40]
+PASS  [num] (1.4) [Sun (4.22)]: series - typeset value  (N = 1700 terms, ratio 243/256)   [diff -1.11e-31, last term -8.93e-41]
+PASS  [num] (1.5) [Sun (4.8)]: series - typeset value  (N = 220 terms, ratio 16/27)   [diff -8.79e-33, last term 1.1e-51]
+PASS  [num] (1.9) [Sun (4.25)]: series - typeset value  (N = 40 terms, ratio 27/2048)   [diff -2.99e-33, last term 1.4e-74]
+PASS  [num] (3.3): S_A = 3 Li_2(1/2) = typeset value
+PASS  [num] K = L(2,(./3)) = 0.7813024128...; g_0 = 0.2955977425...; nu = 0.5436890126... as printed
+== Section 2 (preliminaries)
+PASS  Lemma 2.1: B(3k-2+j,k) = rho_j(k) B_k (j = 0..3), symbolic and exact for k = 1..12
+PASS  B_k = (k-1)!(3k)!/(4k)! = 1/(k binom(4k,k)), k = 1..30;  max mu = mu(3/4) = 27/256
+PASS  Lemma 2.1: H_{4k-3+j} = H_{4k-1} - e_j(k), k = 1..8
+PASS  [num] Lemma 2.1, eq. (2.2) at k = 1 for a test cubic
+PASS  [num] Lemma 2.1, eq. (2.2) at k = 3 for a test cubic
+PASS  [num] (D1) at a = (2.0 + 0.0j)
+PASS  [num] (D1) at a = (-0.3 + 0.4j)
+PASS  [num] (D1) at a = (0.6 - 0.2j)
+PASS  [num] (D1) at a = (-1.0 + 0.0j)
+PASS  [num] (D2): Li2(1/2); duplication; Landen
+PASS  [num] (D3): reflection and five-term relation (2.3) for Rogers' L
+PASS  [num] (D4): symmetries of D and five-term relation (2.5)
+PASS  [num] (D5): D(e^{i th}) = Cl2(th); int_0^phi log(2 sin) = -Cl2(2 phi)/2; duplication; (2.6)
+PASS  [num] (2.7): A(-y^2) = arctan(y)/y, A(y^2) = artanh(y)/y
+== Section 3 (the family)
+PASS  (3.1): alpha_T(m) (m - (1-T)) = 3 (c - mu)
+PASS  (3.2): sum_j alpha_{T,j} rho_j = P_T/d   (T, k symbolic)
+PASS  (3.2): sum_j alpha_{T,j} e_j rho_j = -Q_T/d   (T, k symbolic)
+PASS  T = 2: c = -2, P_2, Q_2 as printed; summand of (3.3) = family summand
+PASS  T = -1: c = -8, P_{-1}, Q_{-1} as printed; summand of (1.9) = family summand; 3 Li2(-1) = -pi^2/4 = typeset value
+PASS  [num] Theorem 1.1 at T = 3.0
+PASS  [num] Theorem 1.1 at T = (0.5 + 0.6j)
+PASS  [num] Theorem 1.1 at T = (-2.0 + 3.0j)
+PASS  [num] Theorem 1.1 at T = -0.2
+== Section 4 (Theorem A)
+PASS  alpha = alpha_T at T = 2;  1 - z = (2+mu)/2 = typeset factorisation;  3(1-z)/(1+m) = x alpha
+PASS  (4.1): sum_j alpha_j rho_j = -P(k)/d(k)
+PASS  (4.2): (209k^2-113k+18)/(2k d) = typeset split;  (64k-16)/d = 18 rho_0 - 24 rho_1
+PASS  h_1 - h_0 = 1, h_{n+1} - h_n = 1/(2n+1) - 1/(2n), 0 <= h_k <= 1  (k <= 8)
+PASS  (4.6): mu/2 = y^2; dm/(1+m); dm/(1-m)  under m = 1/(1+2t^2)
+PASS  (4.7): r(t) as typeset (m = 1/(1+2t^2)) = (24m-18)/(2+mu) * (-dm/dt) = 12 t theta'
+PASS  Y_1 weight: (1/y) * 2t/((1+2t^2)(1+t^2)) = 2 (1+2t^2)/(1+t^2)
+PASS  (4.9): the two typeset forms of h agree, and h = -(3/2)*[2t/((1+2t^2)(1+t^2))] + (9/2)*[2/(t(1+2t^2))]
+PASS  (4.10): 1 + i y = (1 + i t)(1 - U);  (1+it)(1+4t^2-4it^3) = (1+2t^2)^2 + it
+PASS  (4.11): U'/U as typeset; Re U'/U = h/3 = typeset bracket; Im U'/U = -1/(1+t^2) = (1+2t^2)/(1+t^2) - 2
+PASS  (4.12): (1+2t^2)^4 - 16 t^6 (t^2+1) = typeset polynomial (so |U| < 1)
+PASS  L' = i y'/(1+iy) = ell'/2 + i theta'
+PASS  typeset bracket in y: 3/y + 1/(1+y) - 4/(y+1/2) = 3[1/y - 1/(y+1)] - 4[1/(y+1/2) - 1/(y+1)];  y = t^2 change of variable
+PASS  final arithmetic: 3 pi^2/6 - 4(pi^2/12 - log^2 2/2) = pi^2/6 + 2 log^2 2;  -pi^2 + 6[(1/4)(pi^2/6 + 2 l^2) + pi^2/8] = 3 l^2
+PASS  Section 4.6: N_(1.1) + N_(1.2) = 2P(H_{4k-1}-H_{k-1}) - (187k-59)/2 - 3/k = -2 N_(3.3);  -2 S_A - 3 log^2 2 = -pi^2/2
+PASS  [num] (4.1): 3(b_{k-1} - b_k) = -P(k) t_k, k = 1..4;  (4.3): x^k B_k = int z^k/(1-m)
+PASS  [num] (4.4): LHS(1.1) = -3 Y_1 + (3/2) Lambda_0 - (9/2) L_0 - R_1
+PASS  [num] t-integrals for Y_1, Lambda_0, L_0, R_1
+PASS  [num] (4.8): int_0^inf G = LHS(1.1) = 3 log^2 2
+PASS  [num] (4.14),(4.15): Log(1-U) = L - Log(1+it); int_a^b G = Re[prim]_a^b + int_a^b remainder  (a = 0.2, b = 3)
+PASS  [num] boundary values: Re prim(0+) = 0, Re prim(inf) = -pi^2
+PASS  [num] int arctan t/(1+t^2) = pi^2/8;  H(b) = Li2(1-b) at b = 0, 1/2, 0.3;  (4.16) remainder integral = pi^2 + 3 log^2 2
+PASS  [num] Remark 4.1 (unproved observation): P_{3/2} as printed, c = -3/16, and the numerical agreement (series ratio 9/16, 139 terms)
+== Section 5 (Theorem B)
+PASS  (5.1): 1 - 9 mu = 9m^4 - 9m^3 + 1 = 9 Phi conj(Phi); Im Phi = (1-m)/(2 sqrt3); Phi(0) = omega/3, Phi(1) = 1/3
+PASS  alpha = 3 Phi' conj(Phi) = typeset cubic
+PASS  (5.3): sum_j alpha_j rho_j = -(2i/(3 sqrt3)) P/d
+PASS  (5.3): Im sum_j alpha_j e_j rho_j = typeset (12-4k)/(3 sqrt3 d)
+PASS  (4k-1)/d = (18 rho_0 - 24 rho_1)/16;  (9/16)*(18-24m) = (27/8)(3-4m);  (27/8)(2/3) = 9/4
+PASS  sqrt z = Z: Z^2 = 9 mu(m(sigma))
+PASS  (5.12): 1+Z, 1-Z, conj(u) = 1 - u^-, Phi(m) = -omega u u^-/(1+sigma^2)^2
+PASS  (5.13): (1/Z) dlog Phi/dsigma = u'/u - (u^-)'/u^- + kappa, kappa as typeset
+PASS  (5.14): u(0) = 1/(1-omega);  sigma dZ/dsigma = -(3/2)(4m-3) dm/dsigma
+PASS  Lemma 5.1: numerator of u has Im = sqrt3(1/2 - sigma), Re = sigma^2 - 1/2; at sigma = 1/2 the real part is -1/4
+PASS  (5.18): (X-1)^2 Phi(X/(X-1)) = (1/3)(X^2 + b_0 X + omega);  Im(-b_0) = sqrt3/2
+PASS  (5.21)-(5.22): orbit of (b, Pi) as typeset, ending at (p, q); 1 - Pi != 0 at each step; 1 + w^2 = -w, 1 + w = -w^2
+PASS  (5.10)-(5.11): 4 lam/3 - 2<log|Phi|> = typeset Im Lambda_0
+PASS  (5.16): -2 c_2 - <log|Phi|> + 2 X_0 + (2/sqrt3) J = typeset Im Y_1
+PASS  assembly for (1.3): 9 Im Y_1 - (15/2) Im Lambda_0 = typeset bracket; J cancels: -(3 sqrt3/2)(6 sqrt3) + 27 = 0
+PASS  assembly for (1.3): result 27 sqrt3 c_1 = (243/4) K, and /9 = typeset value 27K/4
+PASS  assembly for (1.4): -24 X_1 - 27 Im Y_1 + (21/2) Im Lambda_0 = typeset bracket
+PASS  assembly for (1.4): -(3 sqrt3/2)(-18 sqrt3) J = 81 J = 36 (9/4) J;  12 sqrt3 Im E_k = 4(12-4k) s_k;  typeset polynomial vanishes
+PASS  assembly for (1.4): bracket = 62 c_1 - 8 lam; result 12 sqrt3 pi log 3 - (837/4) K; /9 = typeset value
+PASS  8H_{4k-1}-9H_{2k-1} = 8(H_{4k-1}-H_{k-1}) - 9(H_{2k-1}-H_{k-1}) - H_{k-1};  3H_{2k-1}-4H_{k-1} = 3(H_{2k-1}-H_{k-1}) - H_{k-1}
+PASS  [num] theta(0) = 2pi/3, theta(1) = 0, <1> = -2pi/3
+PASS  [num] (5.10): <log|Phi|> = X_1 + lam/3 + c_2/2
+PASS  [num] (5.11): Im Lambda_0 = typeset expression
+PASS  [num] (5.16): Im Y_1 = typeset expression
+PASS  [num] J = (3/2) int_0^1 (3-4m)/(1-z) dm
+PASS  [num] Lemma 5.2: 3 X_0 + X_1 = 4 lam/3 - (4/3) c_1
+PASS  [num] m_1, m_2, arg eta_1, arg eta_2 as printed; eta_1 eta_2 = omega; (5.19): arg eta_1 + arg eta_2 = 2pi/3
+PASS  [num] Im[3 Li2(1/m_i) - Li2(1/(1-m_i))] = -4 D(m_i) + log 9 * arg eta_i  (i = 1, 2); D(eta_i) = -D(m_i)
+PASS  [num] S_0 = c_2 - c_1 = -c_1/3;  D(1-w) = -c_2, D(-w) = -c_1, D(-w^2) = c_1, D(1-w^2) = c_2;  D(u(0)) = c_2
+PASS  [num] (5.6): sum P H_{k-1} s_k = -(3 sqrt3/2) * 3 Im Lambda_0
+PASS  [num] (5.7): sum P (H_{2k-1}-H_{k-1}) s_k = -(3 sqrt3/2) * 3 (Im Y_1 - Im Lambda_0/2)
+PASS  [num] (5.8)-(5.9): sum P (H_{4k-1}-H_{k-1}) s_k = -(3 sqrt3/2)(-3 X_1 + sum Im E_k)
+PASS  [num] (5.17): sum (4k-1) s_k = (9/4) J;  Remark 5.3(c): sum P s_k = 9 pi/sqrt3
+== Section 6 (Theorem C)
+PASS  G = 1 + x G^4: [x^k]G = binom(4k,k)/(3k+1), [x^k]G^2 = 2(4k+1)binom(4k,k)/((3k+1)(3k+2)) = (2/(4k+2)) binom(4k+2,k)  (k < 13)
+PASS  G' = G^4/(1-4xG^3);  3xG' + G = G/(4-3G);  G^2/2 = -(1/3)G + (5/3)(3G^2+2G)/10
+PASS  partial fractions as typeset
+PASS  (6.2): (11/9) G/(4-3G) - (4/9) G - (5/9)(3G^2+2G)/10 = typeset F; Taylor coefficients (k < 12)
+PASS  tau' as typeset; (1+g^2)^2 - 4g = (g-1)(cubic); tau(1/sqrt3) = 3 sqrt3/4; cubic < 0 at 0, > 0 at 1/sqrt3, increasing
+PASS  Lemma 6.1: xi' = (4-3 gamma)/gamma^5; xi(4/3) = 27/256; xi(1+g^2) = g^2/(1+g^2)^4 = tau^2/16
+PASS  (6.3): 1 - F~(g) = typeset numerator / (2(3g^2-1))
+PASS  (6.4): 1/(1-tau) + (3/4) 4 tau/(1-tau^2) = (1+4tau)/(1-tau^2);  -(1-F~) tau' (1+4 tau)/(1-tau^2) = typeset w
+PASS  (6.5): (1+g^2)^2 tau = 4g; d/dg[(1/2)(1+g^2)^2 tau - 8g + 8 arctan g] = (1/2)(1+g^2)^2 tau'
+PASS  W' = w;  dlog tau = (1/g - 4g/(1+g^2)) dg;  d/dg(-6g + 8 arctan g) = 2g(1/g - 4g/(1+g^2))
+PASS  (6.7): 1 - V, 1 + V, tau = V^2/g;  hence dlog tau = 2 dlog V - dlog g
+PASS  nu: v^4 - 2v + 1 = (v-1)(v^3+v^2+v-1); g_0 = nu^2 is a root of the cubic; V(nu^2) = nu  (in Q(nu))
+PASS  (6.12) as typeset: 1-\nu=\nu^2(1+\nu)
+PASS  (6.12) as typeset: 1-\nu^2=\nu^2(1+\nu)^2
+PASS  (6.12) as typeset: 1-\nu^3=\nu(1+\nu)
+PASS  (6.12) as typeset: 1-\nu^4=\nu^3(1+\nu)^4
+PASS  (6.12) as typeset: 2=\nu(1+\nu)^3
+PASS  (6.12) as typeset: 1+\nu^2=\frac{2}{1+\nu}
+PASS  (6.12) as typeset: 1+\nu^4=2\nu
+PASS  (6.12) as typeset: 1-\frac{\nu}{(1+\nu)^2}=\frac{1}{\nu(1+\nu)^2}
+PASS  (6.12) as typeset: 1-\frac{\nu^2}{(1+\nu)^3}=\frac{1}{\nu^2(1+\nu)^3}
+PASS  x_3 = (1-nu)/2 = nu/(1+nu)^2;  x_4 = nu^3/2 = nu^2/(1+nu)^3
+PASS  log-products cancel: -5a(2a+b) - 7ab - 6a(a+2b) + 8a(2a+3b) = 0
+PASS  (r_1)-(r_5): right-hand arguments as typeset (exact in Q(nu))
+PASS  -14 r_1 - 10 r_2 + 12 r_3 + 10 r_4 + 6 r_5 = 6L(nu) - 4L(1-nu) - 14L(x_2) - 6L(x_3) + 4L(x_4) + 10L(1/2);  4/6 - 10/12 = -1/6
+PASS  [num] sum a_k = 1;  G(1/16) = 1 + g_0^2  (Lemma 6.1 at g = g_0)
+PASS  [num] (6.4): S_P = int_0^{g_0} log tau * w dg;  (6.5): S_C = 8 arctan g_0 - 6 g_0
+PASS  [num] (6.6): S_P + S_C = -Q
+PASS  [num] nu = V(g_0), nu^2 = g_0, nu^3+nu^2+nu = 1;  Q = -10Li2(nu) - 6Li2(-nu) + 10Li2(g_0) + 6Li2(-g_0) - 4Li2(-g_0^2)
+PASS  [num] (6.8): Q = 10Li2(nu) + 14Li2(-nu) + 6Li2(-nu^2) - 4Li2(-nu^4);  (6.9): = -pi^2/6;  (1.3): S_P + S_C = pi^2/6
+PASS  [num] Lewin (6.10), (6.11) as typeset
+PASS  Section 6.4 (formal): duplication gives -4Li2(nu) + Li2(nu^2) + 7Li2(nu^4) - 2Li2(nu^8); after (6.11): 4Li2(nu) + 3Li2(nu^2) - Li2(nu^4) - 2pi^2/3 + 4log^2 nu; after (6.10): -pi^2/6
+PASS  [num] (6.13): LHS(6.9) = 10L(nu) - 14L(x_2) - 6L(x_3) + 4L(x_4);  Landen in Rogers form
+PASS  [num] (r_1)-(r_5) hold numerically
+
+paper_check.py: ALL PASS -- the formulas of the paper, as typeset, re-verified
+
+SUMMARY: all scripts passed
+PASS lines: 245    FAIL lines: 0
