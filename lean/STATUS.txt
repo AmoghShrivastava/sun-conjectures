@@ -1,4 +1,4 @@
-STATUS of the Lean 4 formalisation (updated 2026-12-08)
+STATUS of the Lean 4 formalisation (updated 2026-12-09)
 
 FULLY PROVED (no sorry, no extra axioms, no hypotheses)
   Sun's Conjecture 4.23:
@@ -24,9 +24,28 @@ FULLY PROVED (no sorry, no extra axioms, no hypotheses)
     Zeta.lean       int_0^1 log t/(1+t) dt = -pi^2/12 from hasSum_zeta_two.
   (Variable t here is 1-m in the paper's notation.)
 
+ALSO FULLY PROVED (no hypotheses)
+  Sun423.integral_log_div_two_sub   int_0^1 log t/(2-t) dt = log^2 2/2 - pi^2/12
+                                    (substitution t = 2s/(1+s); file LogTwo.lean)
+  Sun423.family_two                 family S(T) = 3 Li_2(1/T) at T = 2 (paper eq. (SA)):
+      sum_{k>=1} [-(77k^2-53k+10)(H_{4k-1}-H_{k-1}) + (187k-59)/4 + 3/(2k)]
+                 / (k(3k-1)(3k-2)(-2)^k C(4k,k)) = pi^2/4 - (3/2) log^2 2
+                                    (file FamilyTwo.lean)
+  Sun423.eq424_of_eq423             Conjecture 4.21, eq. (4.24) = -pi^2/2, PROVED FROM
+                                    eq. (4.23) (summand identity N424 = -2 N_SA - N423).
+
+CONJECTURE 4.21 (file Conj421.lean): PARTIAL
+  Sun423.sun_conjecture_4_21 (h423 : HasSum term423 (3 * log 2 ^ 2)) :
+      HasSum term423 (3 * log 2 ^ 2) /\ HasSum term424 (-(pi^2)/2)
+  Remaining hypothesis: h423, i.e. eq. (4.23)
+      sum_{k>=1} [(77k^2-53k+10)(H_{2k-1}-H_{k-1}) - (209k^2-113k+18)/(2k)]
+                 / (k(3k-1)(3k-2)(-2)^k C(4k,k)) = 3 log^2 2.
+  (The paper's proof of (4.23) uses a complex dilogarithm Li_2(U(t)) on the unit disc.)
+
 REMAINING HYPOTHESES
   Conjecture 4.23: none.
-  Conjectures 4.21, 4.19, 4.3(i): not yet formalised.
+  Conjecture 4.21: one, eq. (4.23) itself (h423 above).
+  Conjectures 4.19, 4.3(i): not yet formalised.
 
 NOT PART OF THE BUILD
   Sun423/Certificates.lean (Hermite-reduction certificates of the long proof)
@@ -34,6 +53,10 @@ NOT PART OF THE BUILD
 
 TOOLCHAIN
   leanprover/lean4:v4.36.0, Mathlib tag v4.36.0 (rev fc4f59e5, see lake-manifest.json)
+
+MATHLIB BUILD CACHE (temporary)
+  https://github.com/AmoghShrivastava/sun-conjectures/releases/tag/mathlib-cache-v4.36.0
+  cat mathlib-cache.tar.part-* | tar -xf - -C ~/.cache/mathlib
 
 REPRODUCE
   cd lean

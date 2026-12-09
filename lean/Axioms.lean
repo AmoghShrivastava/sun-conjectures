@@ -1,4 +1,8 @@
-import Sun423.Main
+import Sun423
 #print axioms Sun423.sun_conjecture_4_23
 #print axioms Sun423.sun_conjecture_4_23_tsum
 #print axioms Sun423.sun_conjecture_4_23_explicit
+#print axioms Sun423.integral_log_div_two_sub
+#print axioms Sun423.family_two
+#print axioms Sun423.eq424_of_eq423
+#print axioms Sun423.sun_conjecture_4_21
