@@ -53,7 +53,7 @@ The proof writes the summand through the Beta function, removes the factor $(3k-
 (Gosper-type) step, and evaluates the remaining integral by an explicit Hermite reduction; all certificates are printed
 and are verified by short computer-algebra scripts.
 \emph{This proof was found and checked by AI agents directed by the author; it has not yet been reviewed by a
-human expert and has not been fully formalised. See Section~\ref{sec:ai}.}
+human expert. The main identity has been formalised in Lean~4 (see the accompanying repository and Section~\ref{sec:ai}).}
 \end{abstract}
 
 \maketitle
@@ -891,8 +891,10 @@ differentiation and of the interchange of sum and integral, the boundary terms, 
 and the honest scope of the specialisations) are incorporated in the text.
 \item \textbf{Computer algebra.} All certificate identities are verified by the scripts of Section~\ref{sec:verification}.
 These verifications rely on the correctness of \texttt{sympy}'s rational-function arithmetic.
-\item \textbf{What has not been done.} This note has \emph{not} yet been reviewed by a human expert, and the proof
-has \emph{not} been fully formalised in a proof assistant. The literature search behind the novelty statement in the
+\item \textbf{What has not been done.} This note has \emph{not} yet been reviewed by a human expert.
+The conjectured identity itself (Theorem~\ref{thm:main}, the case $T=-1$) has been formalised in Lean~4 with Mathlib, with no
+\texttt{sorry} and only the standard axioms; the formal proof follows the short route of the companion note and is in the
+\texttt{lean/} directory of the accompanying repository. The general family (Theorem~\ref{thm:family}) has not been formalised. The literature search behind the novelty statement in the
 Introduction was also carried out by AI agents. Readers should treat the result accordingly until it has been
 independently refereed; corrections are welcome.
 \end{itemize}

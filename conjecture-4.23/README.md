@@ -53,7 +53,7 @@ explicit rational functions ("certificates"), all printed in the paper.
   (Appendix A of the paper), and an audit of the general-`T` statement.
 * All certificate identities are verified by computer algebra (the scripts below).
 * It has **not yet been reviewed by a human expert**.
-* It has **not been formalised** in a proof assistant (see "Lean" below).
+* The identity itself **has been formalised in Lean 4** (see "Lean" below); the general family (Theorem 2) has not.
 * Novelty: we found no prior proof after checking the 27 Google Scholar citations of Sun's paper, arXiv searches
   and Sun's homepage, as of 8 December 2026. That search was also done by AI agents and may have missed something.
 
@@ -83,7 +83,7 @@ To rebuild the PDF: `cd paper && pdflatex sun423.tex && pdflatex sun423.tex`.
 
 ## Lean
 
-Formalisation is in progress. Nothing in `lean/` should currently be regarded as a formal proof of the theorem.
+The conjectured identity is formally verified in Lean 4 + Mathlib: `Sun423.sun_conjecture_4_23` in [`../lean/`](../lean/) (no `sorry`, standard axioms only). See [`../lean/STATUS.txt`](../lean/STATUS.txt).
 
 ## How to cite
 

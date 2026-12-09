@@ -54,7 +54,7 @@ uniformise the resulting algebraic curve by a rational parameter, and reduce eve
 are evaluated by the five-term relation. We also give a three-line proof of a one-parameter family
 $\sum_k[\,P_T(k)(H_{4k-1}-H_{k-1})+Q_T(k)]/(k(3k-1)(3k-2)\binom{4k}{k}(T(1-T)^3)^k)=3\Li_2(1/T)$.
 \emph{The proofs were found and checked by AI agents directed by the author; they have not yet been reviewed by a
-human expert and have not been formalised. See Section~\ref{sec:ai}.}
+human expert. The five conjectured identities have been formalised in Lean~4 (see the accompanying repository and Section~\ref{sec:ai}).}
 \end{abstract}
 
 \maketitle
@@ -225,8 +225,8 @@ function for Theorem~\ref{thm:B}, and by Lewin's results or the five-term relati
 
 \subsection{Use of AI}
 The proofs in this note were found and checked by AI agents (Claude, Anthropic) directed by the author; each proof was
-independently refereed by a separate AI agent with its own code. They have not yet been reviewed by a human expert and
-have not been formalised. Details are in Section~\ref{sec:ai}.
+independently refereed by a separate AI agent with its own code. They have not yet been reviewed by a human expert.
+The five identities of Theorems A, B and C have been formalised in Lean~4. Details are in Section~\ref{sec:ai}.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -1068,7 +1068,7 @@ the certification of \eqref{eq:B-arg}, the identification of the branch of $G$ i
 Section~\ref{sec:verification}; these verifications rely on the correctness of \texttt{sympy}.
 \item \textbf{Statements and literature.} The statements of Sun's conjectures were transcribed from \cite{Sun} (v10) and the literature search behind the novelty statement in the Introduction was carried out by AI agents. The attribution of \eqref{eq:trib} to
 Lewin \cite{Lewin82} is based on the two identities \eqref{eq:lewin-b}, \eqref{eq:lewin-c}, which we have confirmed numerically.
-\item \textbf{What has not been done.} This note has \emph{not} yet been reviewed by a human expert, and the proofs have \emph{not} been formalised in a proof assistant. Readers should treat the results accordingly until they have been independently refereed; corrections are welcome.
+\item \textbf{What has not been done.} This note has \emph{not} yet been reviewed by a human expert. The five conjectured identities (4.21)--(4.24) and (4.8), and the case $T=-1$ of the family (Sun's (4.25)), have been formalised in Lean~4 with Mathlib, with no \texttt{sorry} and only the standard axioms; see the \texttt{lean/} directory of the accompanying repository. The general family for arbitrary $T$ has not been formalised. Readers should treat the results accordingly until they have been independently refereed; corrections are welcome.
 \end{itemize}
 
 \begin{thebibliography}{9}

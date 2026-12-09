@@ -91,7 +91,7 @@ dilogarithm identity for the tribonacci constant (C).
   `arg(eta_1) + arg(eta_2) = 2 pi/3`, the branch of `G = 1 + xG^4`, the symbolic general-`T` check of
   `P_T`, `Q_T`) are incorporated in the paper.
 * They have **not yet been reviewed by a human expert**.
-* They have **not been formalised** in a proof assistant.
+* The five conjectured identities **have been formalised in Lean 4** + Mathlib (no `sorry`, standard axioms only): see [`../lean/`](../lean/) and [`../lean/STATUS.txt`](../lean/STATUS.txt).
 * The exact identities are verified with `sympy`; the numerical checks are confirmations, not proofs.
 * Novelty: we found no prior proof of (4.21)-(4.24) or (4.8) as of 8 December 2026, after checking the papers
   citing Sun's article, arXiv and Sun's homepage. That search was also carried out by AI agents and may have

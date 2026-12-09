@@ -51,7 +51,6 @@ C(4k,k) = Nat.choose (4(n+1)) (n+1)); Sun's 4.3(i) sum starts at k = 0 and is in
 
 NOT PART OF THE BUILD
   Sun423/Certificates.lean (Hermite-reduction certificates of the older, longer route to 4.23) and
-  lean/cloud-drafts/ (earlier drafts) are not imported by Sun423.lean and are not checked.
 
 TOOLCHAIN
   leanprover/lean4:v4.36.0, Mathlib tag v4.36.0 (rev fc4f59e5, see lake-manifest.json).
