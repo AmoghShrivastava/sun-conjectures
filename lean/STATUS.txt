@@ -50,7 +50,8 @@ C(4k,k) = Nat.choose (4(n+1)) (n+1)); Sun's 4.3(i) sum starts at k = 0 and is in
    C Q(nu) = -pi^2/6 via Rogers' five-term relation, Euler reflection and Landen's formula.
 
 NOT PART OF THE BUILD
-  Sun423/Certificates.lean (Hermite-reduction certificates of the older, longer route to 4.23) and
+  Sun423/Certificates.lean (Hermite-reduction certificates of the older, longer route to 4.23) is not
+  imported by Sun423.lean and is not checked.
 
 TOOLCHAIN
   leanprover/lean4:v4.36.0, Mathlib tag v4.36.0 (rev fc4f59e5, see lake-manifest.json).
