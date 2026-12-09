@@ -59,7 +59,19 @@ REMAINING HYPOTHESES
   Conjecture 4.23: none.
   Conjecture 4.21: none.
   Conjecture 4.19: none.
-  Conjecture 4.3(i): not yet formalised.
+  Conjecture 4.3(i): one (Hyp48B), see below.
+
+CONJECTURE 4.3(i): PARTIAL (file Conj43.lean)
+  Sun423.sun_conjecture_4_3_i_of (hB : Hyp48B) : HasSum term48 (pi^2/6)
+    (4.8) sum_{k>=0} C(4k,k)/((3k+1)(3k+2)16^k) [(11k^2+8k+1)(H2_{2k} + 3/4 H2_k) + (4k+1)/(2k+1)] = pi^2/6
+    H2_n = sum_{j=1}^n 1/j^2 (Eq48Defs.lean)
+  Fully proved ingredients:
+    piece48A  GenFun48: Fuss-Catalan generating functions at x = tau(g)^2/16 (binomial convolution
+              identity + Cauchy product; no Lagrange inversion)
+    piece48C  Q(nu) = 10Li2(nu)+14Li2(-nu)+6Li2(-nu^2)-4Li2(-nu^4) = -pi^2/6 for nu^3+nu^2+nu = 1
+              (Rogers' five-term relation, Euler reflection, Landen; real analysis only)
+  Open hypothesis (in progress):
+    Hyp48B : for such nu, HasSum term48 (-Q(nu))   (Tonelli, substitution, integration by parts)
 
 CONJECTURE 4.19: FULLY PROVED (no hypotheses; file Conj419.lean)
   Sun423.sun_conjecture_4_19 :
