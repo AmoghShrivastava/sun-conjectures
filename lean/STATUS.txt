@@ -1,106 +1,61 @@
 STATUS of the Lean 4 formalisation (updated 2026-12-09)
 
-FULLY PROVED (no sorry, no extra axioms, no hypotheses)
-  Sun's Conjecture 4.23:
-    sum_{k>=1} [(415k^2-343k+62)(H_{4k-1}-H_{k-1}) - (581k^2-229k-6)/(4k)]
-               / (k(3k-1)(3k-2)(-8)^k C(4k,k)) = -pi^2/4
-  Lean statements (file Sun423/Main.lean):
-    Sun423.sun_conjecture_4_23          HasSum (fun n => sunTerm (n+1)) (-(pi^2)/4)
-    Sun423.sun_conjecture_4_23_tsum     the same as a tsum equality
-    Sun423.sun_conjecture_4_23_explicit summand written out with index k = 0,1,2,...
-                                        standing for Sun's k+1, i.e. H_{4k+3}, H_k,
-                                        Nat.choose (4*(k+1)) (k+1); no Nat subtraction.
-  #print axioms (see Axioms.lean) for all three:
-    [propext, Classical.choice, Quot.sound]
+SUMMARY: all four targets are FULLY PROVED: no sorry, no extra axioms, no hypotheses.
+`#print axioms` (run `lake env lean Axioms.lean`) gives [propext, Classical.choice, Quot.sound]
+for every main theorem below.
 
-  Proof route (short proof, family S(T) at T=-1):
-    Integrals.lean  Beta integrals  int_0^1 t^m (1-t)^n log t = -B * (H_{m+n+1} - H_m),
-                    by induction on n (no Gamma-function derivatives).
-    Finite.lean     algebraic rewriting of the summand via factorials (b, h).
-    Main.lean       termwise integral = -summand; pointwise geometric sum
-                    -3 log t/(1+t); interchange via Mathlib's
-                    intervalIntegral.hasSum_integral_of_dominated_convergence
-                    (majorant 24 * 8^{-(n+1)} |log t|).
-    Zeta.lean       int_0^1 log t/(1+t) dt = -pi^2/12 from hasSum_zeta_two.
-  (Variable t here is 1-m in the paper's notation.)
+In all statements the summation index n : ℕ stands for Sun's k = n + 1 when Sun's sum starts at
+k = 1 (so H_{4k-1} = harmonic (4n+3), H_{2k-1} = harmonic (2n+1), H_{k-1} = harmonic n,
+C(4k,k) = Nat.choose (4(n+1)) (n+1)); Sun's 4.3(i) sum starts at k = 0 and is indexed by k.
+`harmonic` is Mathlib's (ℚ-valued, cast to ℝ); π is Real.pi; sums are Mathlib `HasSum`.
 
-ALSO FULLY PROVED (no hypotheses)
-  Sun423.integral_log_div_two_sub   int_0^1 log t/(2-t) dt = log^2 2/2 - pi^2/12
-                                    (substitution t = 2s/(1+s); file LogTwo.lean)
-  Sun423.family_two                 family S(T) = 3 Li_2(1/T) at T = 2 (paper eq. (SA)):
-      sum_{k>=1} [-(77k^2-53k+10)(H_{4k-1}-H_{k-1}) + (187k-59)/4 + 3/(2k)]
-                 / (k(3k-1)(3k-2)(-2)^k C(4k,k)) = pi^2/4 - (3/2) log^2 2
-                                    (file FamilyTwo.lean)
-  Sun423.eq424_of_eq423             Conjecture 4.21, eq. (4.24) = -pi^2/2, PROVED FROM
-                                    eq. (4.23) (summand identity N424 = -2 N_SA - N423).
+1. Conjecture 4.23  (file Sun423/Main.lean)
+   sum_{k>=1} [(415k^2-343k+62)(H_{4k-1}-H_{k-1}) - (581k^2-229k-6)/(4k)]
+              / (k(3k-1)(3k-2)(-8)^k C(4k,k)) = -pi^2/4
+   Sun423.sun_conjecture_4_23, Sun423.sun_conjecture_4_23_tsum,
+   Sun423.sun_conjecture_4_23_explicit (summand written out, no Nat subtraction).
+   Route: family S(T) = 3 Li_2(1/T) at T = -1: log-Beta integrals (Integrals.lean), geometric
+   series, dominated convergence, int_0^1 log t/(1+t) = -pi^2/12 from zeta(2) (Zeta.lean).
 
-CONJECTURE 4.21: FULLY PROVED (no hypotheses)
-  Sun423.sun_conjecture_4_21_full :
-      HasSum term423 (3 * log 2 ^ 2) /\ HasSum term424 (-(pi^2)/2)
-  term423 n, term424 n are Sun's summands at k = n+1 (H_{2k-1} = H_{2n+1}, H_{4k-1} = H_{4n+3},
-  H_{k-1} = H_n, (-2)^k, Nat.choose (4k) k), see Conj421.lean.
-    (4.23) sum_{k>=1} [(77k^2-53k+10)(H_{2k-1}-H_{k-1}) - (209k^2-113k+18)/(2k)]
-                      / (k(3k-1)(3k-2)(-2)^k C(4k,k)) = 3 log^2 2
-    (4.24) sum_{k>=1} [(77k^2-53k+10)(2H_{4k-1}-H_{2k-1}-H_{k-1}) + 11k - 27 + 6/k]
-                      / (k(3k-1)(3k-2)(-2)^k C(4k,k)) = -pi^2/2
-  Proof of (4.23) (paper sun_harmonic.tex, section 4), files:
-    Eq423Defs.lean  definitions of the auxiliary integrals and integrands
-    PieceA.lean     telescoping, summation by parts, termwise integration:
-                    sum = -3 Y1 + 3/2 Lam0 - 9/2 L0 - R1 (four integrals over [0,1])
-    PieceB.lean     substitution m = 1/(1+2t^2): the combination = int_0^oo G(t) dt
-    PieceC.lean     complex dilogarithm Li2(U(t)) (power series on the closed unit disc),
-                    branch analysis of log(1-U): int G = -pi^2 + 6 int K
-    PieceD.lean     int_0^oo K = (pi^2/6 + 2 log^2 2)/4 + pi^2/8 (substitution s = 1/(1+t^2),
-                    zeta(2), int log t/(2-t))
-    Eq423.lean      assembly: Sun423.eq423, Sun423.sun_conjecture_4_21_full
-  (4.24) follows from (4.23) and the T = 2 family (Conj421.lean, FamilyTwo.lean).
+2. Conjecture 4.21  (files Conj421.lean, Eq423*.lean, Piece{A,B,C,D}.lean)
+   (4.23) sum_{k>=1} [(77k^2-53k+10)(H_{2k-1}-H_{k-1}) - (209k^2-113k+18)/(2k)]
+                     / (k(3k-1)(3k-2)(-2)^k C(4k,k)) = 3 log^2 2
+   (4.24) sum_{k>=1} [(77k^2-53k+10)(2H_{4k-1}-H_{2k-1}-H_{k-1}) + 11k - 27 + 6/k]
+                     / (k(3k-1)(3k-2)(-2)^k C(4k,k)) = -pi^2/2
+   Sun423.sun_conjecture_4_21_full : HasSum term423 (3 log^2 2) /\ HasSum term424 (-pi^2/2)
+   Route: (4.24) from (4.23) and the T = 2 family (FamilyTwo.lean, LogTwo.lean);
+   (4.23): A series -> four integrals; B substitution m = 1/(1+2t^2); C complex dilogarithm
+   Li_2(U(t)) (power series on the closed unit disc, branch analysis); D elementary integrals.
 
-REMAINING HYPOTHESES
-  Conjecture 4.23: none.
-  Conjecture 4.21: none.
-  Conjecture 4.19: none.
-  Conjecture 4.3(i): one (Hyp48B), see below.
+3. Conjecture 4.19  (files Conj419.lean, Eq419Defs.lean, Piece419{R,E1,E2,E3}.lean)
+   (4.21) sum_{k>=1} 9^{k-1}[(13k^2-15k+2)(3H_{2k-1}-4H_{k-1}) + 12(4k-1)] / (k(3k-1)(3k-2)C(4k,k))
+          = 27K/4
+   (4.22) sum_{k>=1} 9^{k-1}[(13k^2-15k+2)(8H_{4k-1}-9H_{2k-1}) - 160k + 84] / (k(3k-1)(3k-2)C(4k,k))
+          = 4 pi log 3/sqrt 3 - 93K/4
+   K = Kc = L(2,(./3)) = sum_{n>=0} (1/(3n+1)^2 - 1/(3n+2)^2)
+   Sun423.sun_conjecture_4_19 : HasSum term421 (27/4 Kc) /\ HasSum term422 (4 pi log 3/sqrt 3 - 93/4 Kc)
+   Route: R series -> five real integrals (real weight om9 = (2/sqrt3) Im(Phi'/Phi));
+   E1 Clausen integral F(2pi/3) = (sqrt3/4)K (elementary: duplication, K = -int log x/(1+x+x^2));
+   E2 Bloch-Wigner function along a path inside the unit disc (power-series Li_2);
+   E3 paper's Lemma B-dilog: real-variable Bloch-Wigner D, functional equations, special values,
+   five-term relation along explicit paths, four-step orbit with explicit radical roots.
 
-CONJECTURE 4.3(i): PARTIAL (file Conj43.lean)
-  Sun423.sun_conjecture_4_3_i_of (hB : Hyp48B) : HasSum term48 (pi^2/6)
-    (4.8) sum_{k>=0} C(4k,k)/((3k+1)(3k+2)16^k) [(11k^2+8k+1)(H2_{2k} + 3/4 H2_k) + (4k+1)/(2k+1)] = pi^2/6
-    H2_n = sum_{j=1}^n 1/j^2 (Eq48Defs.lean)
-  Fully proved ingredients:
-    piece48A  GenFun48: Fuss-Catalan generating functions at x = tau(g)^2/16 (binomial convolution
-              identity + Cauchy product; no Lagrange inversion)
-    piece48C  Q(nu) = 10Li2(nu)+14Li2(-nu)+6Li2(-nu^2)-4Li2(-nu^4) = -pi^2/6 for nu^3+nu^2+nu = 1
-              (Rogers' five-term relation, Euler reflection, Landen; real analysis only)
-  Open hypothesis (in progress):
-    Hyp48B : for such nu, HasSum term48 (-Q(nu))   (Tonelli, substitution, integration by parts)
-
-CONJECTURE 4.19: FULLY PROVED (no hypotheses; file Conj419.lean)
-  Sun423.sun_conjecture_4_19 :
-      HasSum term421 (27/4 * Kc) /\ HasSum term422 (4 pi log 3/sqrt 3 - 93/4 * Kc)
-    (4.21) sum_{k>=1} 9^{k-1}[(13k^2-15k+2)(3H_{2k-1}-4H_{k-1}) + 12(4k-1)] / (k(3k-1)(3k-2)C(4k,k)) = 27K/4
-    (4.22) sum_{k>=1} 9^{k-1}[(13k^2-15k+2)(8H_{4k-1}-9H_{2k-1}) - 160k + 84] / (k(3k-1)(3k-2)C(4k,k))
-           = 4 pi log 3/sqrt 3 - 93K/4
-    K = Kc = L(2,(./3)) = sum_{n>=0} (1/(3n+1)^2 - 1/(3n+2)^2)   (Eq419Defs.lean)
-  Fully proved ingredients:
-    piece419R   both series = explicit combinations of five integrals IA9, IL9, IM9, IX0, IJ9
-                (telescoping with the real weight om9 = Im(Phi'/Phi)*2/sqrt3, summation by parts,
-                log-Beta integrals, dominated convergence)
-    piece419E1  IL9 = 2 IM9 - 4 pi log 3/(3 sqrt 3) + K   (paper (B-ImLam); elementary Clausen
-                integral F(2pi/3) = (sqrt3/4)K via duplication and K = -int_0^1 log x/(1+x+x^2))
-    piece419E2  IA9 = 2 IX0 - IM9 - 2 pi log 3/(3 sqrt 3) - 5K/2 + 2 IJ9   (paper (B-ImY), (B-J):
-                Bloch-Wigner function along the path v(m) = u/(u-1) inside the closed unit disc,
-                power-series Li2, boundary value Im Li2(conj omega) = -(sqrt3/2) K.
-                Piece419E2.lean contains a private copy of the E1 argument in namespace Sun423.E1c.)
-    piece419E3  3 IX0 + IM9 = 8 pi log 3/(3 sqrt 3) - 2K   (paper Lemma B-dilog): Bloch-Wigner D defined
-                via Clausen-type integrals of log(2 sin), its differential along paths, functional
-                equations, special values D(omega), D(e^{i pi/3}) in terms of K, the five-term relation
-                along explicit paths, and the four-step orbit with explicit radical roots of Phi.
+4. Conjecture 4.3(i)  (files Conj43.lean, Eq48Defs.lean, Piece48{A,B,C}.lean)
+   sum_{k>=0} C(4k,k)/((3k+1)(3k+2)16^k) [(11k^2+8k+1)(H2_{2k} + (3/4)H2_k) + (4k+1)/(2k+1)] = pi^2/6
+   with H2_n = sum_{j=1}^n 1/j^2.
+   Sun423.sun_conjecture_4_3_i : HasSum term48 (pi^2/6)
+   Route: A Fuss-Catalan generating functions (binomial convolution identity + Cauchy product);
+   B reduction to Q(nu) = 10Li2(nu)+14Li2(-nu)+6Li2(-nu^2)-4Li2(-nu^4), nu^3+nu^2+nu = 1
+   (monotone convergence and an explicit antiderivative in the parameter g);
+   C Q(nu) = -pi^2/6 via Rogers' five-term relation, Euler reflection and Landen's formula.
 
 NOT PART OF THE BUILD
-  Sun423/Certificates.lean (Hermite-reduction certificates of the long proof)
-  is not imported by Sun423.lean and is not checked by `lake build`.
+  Sun423/Certificates.lean (Hermite-reduction certificates of the older, longer route to 4.23) and
+  lean/cloud-drafts/ (earlier drafts) are not imported by Sun423.lean and are not checked.
 
 TOOLCHAIN
-  leanprover/lean4:v4.36.0, Mathlib tag v4.36.0 (rev fc4f59e5, see lake-manifest.json)
+  leanprover/lean4:v4.36.0, Mathlib tag v4.36.0 (rev fc4f59e5, see lake-manifest.json).
+  Only specific Mathlib modules are imported (no `import Mathlib`). No native_decide.
 
 MATHLIB BUILD CACHE (temporary)
   https://github.com/AmoghShrivastava/sun-conjectures/releases/tag/mathlib-cache-v4.36.0

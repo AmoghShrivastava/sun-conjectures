@@ -15,4 +15,5 @@ import Sun423
 #print axioms Sun423.piece419E3
 #print axioms Sun423.piece48A
 #print axioms Sun423.piece48C
-#print axioms Sun423.sun_conjecture_4_3_i_of
+#print axioms Sun423.sun_conjecture_4_3_i
+#print axioms Sun423.piece48B
