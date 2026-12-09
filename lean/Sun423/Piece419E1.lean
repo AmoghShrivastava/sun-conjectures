@@ -366,6 +366,20 @@ private lemma HH_zero : HH 0 = -(2 * IM9 - 4 / (3 * √3) * (π * log 3) + Kc) +
   field_simp
   ring
 
+/-- `∫₀¹ om9 = -4π/(3√3)`, from `ϑ(1) - ϑ(0) = -2π/3`. -/
+theorem integral_om9 : ∫ m in (0:ℝ)..1, om9 m = -4 * π / (3 * √3) := by
+  have hom : Continuous om9 := by
+    unfold om9
+    exact (by fun_prop : Continuous fun m : ℝ => 3 * m ^ 2 - 6 * m + 2).div
+      (by unfold mu; fun_prop) (fun m => (q_pos m).ne')
+  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le zero_le_one
+    th_cont.continuousOn (fun m hm => th_deriv hm.2)
+    ((hom.intervalIntegrable 0 1).const_mul (√3 / 2))
+  rw [intervalIntegral.integral_const_mul, th_one, th_zero] at h
+  have h3 : (0 : ℝ) < √3 := sqrt3_pos
+  field_simp
+  nlinarith [h, sqrt3_sq]
+
 /-- Piece E1. -/
 theorem piece419E1 : IL9 = 2 * IM9 - 4 / (3 * √3) * (π * log 3) + Kc := by
   have hc1 : Continuous fun m => log (1 - 9 * mu m) * om9 m := by
