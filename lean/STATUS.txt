@@ -34,18 +34,31 @@ ALSO FULLY PROVED (no hypotheses)
   Sun423.eq424_of_eq423             Conjecture 4.21, eq. (4.24) = -pi^2/2, PROVED FROM
                                     eq. (4.23) (summand identity N424 = -2 N_SA - N423).
 
-CONJECTURE 4.21 (file Conj421.lean): PARTIAL
-  Sun423.sun_conjecture_4_21 (h423 : HasSum term423 (3 * log 2 ^ 2)) :
+CONJECTURE 4.21: FULLY PROVED (no hypotheses)
+  Sun423.sun_conjecture_4_21_full :
       HasSum term423 (3 * log 2 ^ 2) /\ HasSum term424 (-(pi^2)/2)
-  Remaining hypothesis: h423, i.e. eq. (4.23)
-      sum_{k>=1} [(77k^2-53k+10)(H_{2k-1}-H_{k-1}) - (209k^2-113k+18)/(2k)]
-                 / (k(3k-1)(3k-2)(-2)^k C(4k,k)) = 3 log^2 2.
-  (The paper's proof of (4.23) uses a complex dilogarithm Li_2(U(t)) on the unit disc.)
+  term423 n, term424 n are Sun's summands at k = n+1 (H_{2k-1} = H_{2n+1}, H_{4k-1} = H_{4n+3},
+  H_{k-1} = H_n, (-2)^k, Nat.choose (4k) k), see Conj421.lean.
+    (4.23) sum_{k>=1} [(77k^2-53k+10)(H_{2k-1}-H_{k-1}) - (209k^2-113k+18)/(2k)]
+                      / (k(3k-1)(3k-2)(-2)^k C(4k,k)) = 3 log^2 2
+    (4.24) sum_{k>=1} [(77k^2-53k+10)(2H_{4k-1}-H_{2k-1}-H_{k-1}) + 11k - 27 + 6/k]
+                      / (k(3k-1)(3k-2)(-2)^k C(4k,k)) = -pi^2/2
+  Proof of (4.23) (paper sun_harmonic.tex, section 4), files:
+    Eq423Defs.lean  definitions of the auxiliary integrals and integrands
+    PieceA.lean     telescoping, summation by parts, termwise integration:
+                    sum = -3 Y1 + 3/2 Lam0 - 9/2 L0 - R1 (four integrals over [0,1])
+    PieceB.lean     substitution m = 1/(1+2t^2): the combination = int_0^oo G(t) dt
+    PieceC.lean     complex dilogarithm Li2(U(t)) (power series on the closed unit disc),
+                    branch analysis of log(1-U): int G = -pi^2 + 6 int K
+    PieceD.lean     int_0^oo K = (pi^2/6 + 2 log^2 2)/4 + pi^2/8 (substitution s = 1/(1+t^2),
+                    zeta(2), int log t/(2-t))
+    Eq423.lean      assembly: Sun423.eq423, Sun423.sun_conjecture_4_21_full
+  (4.24) follows from (4.23) and the T = 2 family (Conj421.lean, FamilyTwo.lean).
 
 REMAINING HYPOTHESES
   Conjecture 4.23: none.
-  Conjecture 4.21: one, eq. (4.23) itself (h423 above).
-  Conjectures 4.19, 4.3(i): not yet formalised.
+  Conjecture 4.21: none.
+  Conjectures 4.19, 4.3(i): not yet formalised (in progress).
 
 NOT PART OF THE BUILD
   Sun423/Certificates.lean (Hermite-reduction certificates of the long proof)
