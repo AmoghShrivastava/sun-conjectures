@@ -1,0 +1,1029 @@
+% A proof of a conjecture of Z.-W. Sun on a series involving binom(4k,k) and harmonic numbers
+%
+% NOTE ON THE "%%CHECK name ... %%END" COMMENT LINES.
+% Every certificate formula in this file is enclosed between such a pair of comment lines.
+% The script paper_check.py extracts the TeX source between the markers, converts it to a
+% computer-algebra expression and re-verifies every identity of the paper from the formulas
+% exactly as they are typeset here.  The markers are TeX comments and do not affect the output.
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem*{conjecture*}{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\allowdisplaybreaks
+
+\begin{document}
+
+\title[A conjecture of Z.-W. Sun on a series with $\binom{4k}{k}$ and harmonic numbers]{A proof of a conjecture of Z.-W. Sun on a series involving $\binom{4k}{k}$ and harmonic numbers}
+
+\author{Amogh Shrivastava}
+\address{Purdue University, West Lafayette, Indiana, USA}
+
+\date{8 December 2026}
+
+\subjclass[2020]{Primary 11B65, 33B15; Secondary 05A19, 11M06, 33B30}
+\keywords{binomial coefficients, harmonic numbers, series for $\pi^2$, dilogarithm, Beta function, Gosper summation, Hermite reduction}
+
+\begin{abstract}
+We prove the identity
+\[
+\sum_{k=1}^{\infty}\frac{(415k^2-343k+62)\,(H_{4k-1}-H_{k-1})-\dfrac{581k^2-229k-6}{4k}}{k(3k-1)(3k-2)(-8)^k\binom{4k}{k}}=-\frac{\pi^2}{4},
+\]
+conjectured by Z.-W. Sun (Conjecture~4.23 of \emph{New series involving binomial coefficients (II)}).
+It is the case $T=-1$ of a one-parameter family
+$\sum_{k\ge1}\bigl[P_T(k)(H_{4k-1}-H_{k-1})+Q_T(k)\bigr]\big/\bigl(k(3k-1)(3k-2)\binom{4k}{k}\,(T(1-T)^3)^k\bigr)=3\Li_2(1/T)$,
+valid for all complex $T$ with $|T(1-T)^3|>27/256$, which we also prove.
+The proof writes the summand through the Beta function, removes the factor $(3k-1)(3k-2)$ by a telescoping
+(Gosper-type) step, and evaluates the remaining integral by an explicit Hermite reduction; all certificates are printed
+and are verified by short computer-algebra scripts.
+\emph{This proof was found and checked by AI agents directed by the author; it has not yet been reviewed by a
+human expert and has not been fully formalised. See Section~\ref{sec:ai}.}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Throughout, $H_n=\sum_{0<j\le n}1/j$ denotes the $n$-th harmonic number ($H_0=0$) and
+$\Li_2(z)=\sum_{n\ge1}z^n/n^2$ the dilogarithm, continued analytically to $\mathbb{C}\setminus[1,\infty)$.
+
+\subsection{The conjecture}
+In \cite{Sun}, Z.-W. Sun proved and conjectured a large number of series identities whose summands involve binomial
+coefficients such as $\binom{4k}{k}$, many of them with harmonic numbers. The following is
+\cite[Conjecture~4.23, eq.~(4.25)]{Sun} (in version~10 of the arXiv preprint; it was Conjecture~4.12 in version~9);
+the conjecture is dated 2025-02-17 there.
+
+\begin{conjecture*}[Sun]
+We have
+\begin{equation}\label{eq:sun}
+\sum_{k=1}^{\infty}\frac{(415k^2-343k+62)\,(H_{4k-1}-H_{k-1})-\dfrac{581k^2-229k-6}{4k}}{k(3k-1)(3k-2)(-8)^k\binom{4k}{k}}=-\frac{\pi^2}{4}.
+\end{equation}
+\end{conjecture*}
+
+Our first result confirms it.
+
+\begin{theorem}\label{thm:main}
+The identity \eqref{eq:sun} holds.
+\end{theorem}
+
+\subsection{Context}
+According to the remark following the conjecture in \cite{Sun}, the conjecture was motivated by the harmonic-number-free
+identity \cite[(1.6)]{Sun}; in our reading this is the evaluation
+\[
+\sum_{k=1}^{\infty}\frac{415k^2-343k+62}{k(3k-1)(3k-2)(-8)^k\binom{4k}{k}}=-3\log 2 ,
+\]
+which has the same polynomial $415k^2-343k+62$ (we have confirmed this evaluation numerically to 50 digits, but it plays no
+role in our proof).
+
+B.~Jiang and Sun \cite{JiangSun} proved more than ten conjectural identities of Sun involving $\binom{4k}{k}$
+and harmonic numbers; to our knowledge \eqref{eq:sun} is not among the identities proved there.
+R.~Le~Lan \cite{LeLan} proved several further conjectures of Sun by Beta-function transformations and symbolic
+integration, including \cite[(4.19)]{Sun} (see Corollary~\ref{cor:419} below), and explicitly lists \eqref{eq:sun}
+as a conjecture which his method could not prove \cite[Conjecture~1]{LeLan}.
+(We note that the restatement of the conjecture in \cite{LeLan} appears to omit the factor $H_{4k-1}-H_{k-1}$; the series
+without that factor does not have the value $-\pi^2/4$, and we work with Sun's original statement \eqref{eq:sun}.)
+
+\smallskip
+\noindent\textbf{Novelty.}
+We found no prior proof of \eqref{eq:sun} after checking the 27 Google Scholar citations of Sun's paper \cite{Sun},
+arXiv searches and Sun's homepage, as of 8 December 2026. We cannot exclude that a proof exists that these searches did not find.
+
+\subsection{A one-parameter family}
+The proof of Theorem~\ref{thm:main} works without change for a one-parameter family. Put
+\begin{equation}\label{eq:Omega}
+w=w(T):=T(1-T)^3,\qquad \Omega:=\Bigl\{T\in\mathbb{C}:\ |T(1-T)^3|>\tfrac{27}{256}\Bigr\},
+\end{equation}
+and, for $T\in\Omega$ and $k\ge1$,
+\begin{align}
+P_T(k)&:=
+%%CHECK PT
+-(4T-1)(16T^{2}-40T+27)k^{2}+(48T^{3}-140T^{2}+128T-27)k\notag\\
+&\qquad-2(4T^{3}-12T^{2}+12T-3)
+%%END
+,\label{eq:PT}\\
+Q_T(k)&:=
+%%CHECK QT
+\frac{(8T+1)(16T^{2}-40T+27)k-(48T^{3}-128T^{2}+80T+27)}{4}+\frac{3}{2k}
+%%END
+.\label{eq:QT}
+\end{align}
+
+\begin{theorem}\label{thm:family}
+For every $T\in\Omega$ the series
+\begin{equation}\label{eq:family}
+S(T):=\sum_{k=1}^{\infty}\frac{P_T(k)\,(H_{4k-1}-H_{k-1})+Q_T(k)}{k(3k-1)(3k-2)\binom{4k}{k}\,\bigl(T(1-T)^3\bigr)^{k}}
+\end{equation}
+converges absolutely, and
+\[
+S(T)=3\,\Li_2\!\Bigl(\frac1T\Bigr).
+\]
+\end{theorem}
+
+For $T=-1$ we have $T(1-T)^3=-8$, $P_{-1}(k)=415k^2-343k+62$, $Q_{-1}(k)=-(581k^2-229k-6)/(4k)$ and
+$3\Li_2(-1)=-\pi^2/4$, so Theorem~\ref{thm:family} contains Theorem~\ref{thm:main}.
+
+\begin{remark}[The domain $\Omega$]\label{rem:Omega}
+(a) On $[0,1]$ the function $t(1-t)^3$ takes values in $[0,\frac{27}{256}]$, with maximum at $t=\frac14$. Hence
+$\Omega\cap[0,1]=\emptyset$; in particular $T\ne0,1$ and $1/T\notin[1,\infty)$ for $T\in\Omega$, so every term in
+\eqref{eq:family} and the value $\Li_2(1/T)$ are well defined. No separate hypothesis ``$T\notin[0,1]$'' is needed.
+
+(b) $\Omega$ is open, contains a neighbourhood of $\infty$, and is connected: a bounded connected component $U$ of
+$\Omega$ would be a bounded open set with $|w|=\frac{27}{256}$ on $\partial U$ and $|w|>\frac{27}{256}$ in $U$,
+contradicting the maximum principle for the polynomial $w$. Thus $\Omega$ is the exterior of the level curve
+$|T(1-T)^3|=\frac{27}{256}$, a lemniscate-type curve which has a node at the critical point $T=\frac14$ of $w$ and
+the compact region bounded by it contains the segment $[0,1]$. The real points of $\Omega$ are $T<T_-$ and $T>T_+$, where
+$T_-=-0.0830\ldots$ and $T_+=1.4203\ldots$ are the real roots of $256\,T(1-T)^3=-27$.
+
+(c) The condition $T\in\Omega$ is the natural one: the ratio of consecutive terms of \eqref{eq:family} tends to
+$27/(256\,w)$, so the series converges absolutely for $T\in\Omega$ and has unbounded terms when
+$0<|w|<\frac{27}{256}$ (the leading coefficient $-(4T-1)(16T^2-40T+27)$ of $P_T$ vanishes only at points with
+$w=\frac{27}{256}$, because $256w-27=-(4T-1)^2(16T^2-40T+27)$). We do not discuss the boundary $|w|=\frac{27}{256}$.
+\end{remark}
+
+Two further specialisations are worked out in Section~\ref{sec:cor}, with an honest account of what they do and do not give:
+$T=2$ yields the \emph{sum} of the two identities of \cite[Conjecture~4.21]{Sun} (so the two halves of that conjecture
+are equivalent, but neither is proved here), and $T=i/\sqrt3$ recovers \cite[(4.19)]{Sun}, which was already proved
+by Le~Lan \cite{LeLan}.
+
+\subsection{Method}
+Write $B_k(a)=B(k+a,3k+1)$ for the Beta integral, so that $1/(k\binom{4k}{k})=B_k(0)$ and the harmonic numbers
+arise from $\frac{\dd}{\dd a}B_k(a)$ at $a=0$. The obstacle to summing under the integral sign is the factor
+$1/((3k-1)(3k-2))$. We remove it by a telescoping step in $k$ that keeps the parameter $a$ to first order
+(a parametrised Gosper step, cf.\ \cite{AeqB}); after that the sum over $k$ is a rational function of the
+integration variable $t$, and the resulting integral $\int_0^1(L\log t+M)\,\dd t$ with explicit rational functions $L,M$
+is evaluated by Hermite reduction \cite{Bronstein}: it turns out that
+$L=V'+4/(t-T)$ with a rational function $V$, and that all remaining terms integrate to rational numbers that cancel.
+What is left is $4\int_0^1\frac{\log t}{t-T}\,\dd t=4\Li_2(1/T)$.
+All certificates ($s,p_0,p_1,p_2,V,V_3,\dots$ below) are explicit; verifying them is a finite computation with rational
+functions, performed by the scripts described in Section~\ref{sec:verification}.
+
+\subsection{Use of AI}
+The proof in this note was found and checked by Claude (Anthropic) AI agents directed by the author; see
+Section~\ref{sec:ai} for a precise statement of what was and was not done. In particular, this note
+has \emph{not} yet been reviewed by a human expert.
+
+\section{Preliminaries}
+
+\begin{lemma}[Beta integrals]\label{lem:beta}
+For an integer $k\ge1$ and $a\in\mathbb{C}$ with $\re a>-k$ let
+\[
+B_k(a):=\int_0^1t^{k+a-1}(1-t)^{3k}\,\dd t=\frac{\Gamma(k+a)\Gamma(3k+1)}{\Gamma(4k+a+1)} .
+\]
+\begin{enumerate}
+\item[(i)] $B_k$ is analytic in $\re a>-k$, and $B_k(0)=\dfrac{(k-1)!\,(3k)!}{(4k)!}=\dfrac{1}{k\binom{4k}{k}}$.
+\item[(ii)] $B_k'(0)=\displaystyle\int_0^1t^{k-1}(1-t)^{3k}\log t\,\dd t=-(H_{4k}-H_{k-1})\,B_k(0)$.
+\item[(iii)] $\dfrac{B_{k+1}(a)}{B_k(a)}=\dfrac{(k+a)(3k+1)(3k+2)(3k+3)}{(4k+a+1)(4k+a+2)(4k+a+3)(4k+a+4)}$.
+\item[(iv)] For $|a|\le\frac12$ we have $|B_k(a)|\le B(k-\tfrac12,3k+1)\le\dfrac{32}{35}\Bigl(\dfrac{27}{256}\Bigr)^{k-1}$.
+\item[(v)] The function $\tau_k(a):=\dfrac{\Gamma(k+a)\Gamma(3k-2)}{\Gamma(4k+a)}$ satisfies
+$\tau_k(a)=\dfrac{(4k+a)\,B_k(a)}{3k(3k-1)(3k-2)}$,
+\[
+\tau_k(0)=\frac{4}{3}\cdot\frac{1}{k(3k-1)(3k-2)\binom{4k}{k}},\qquad \tau_k'(0)=-(H_{4k-1}-H_{k-1})\,\tau_k(0).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The Gamma-function expression is Euler's Beta integral; it shows analyticity and, at $a=0$, gives (i).
+(iii) and the first formula in (v) follow from $\Gamma(z+1)=z\Gamma(z)$; the value $\tau_k(0)$ then follows from (i).
+For the logarithmic derivatives we use $\psi=\Gamma'/\Gamma$ and $\psi(n)=-\gamma+H_{n-1}$ for integers $n\ge1$:
+$B_k'(0)/B_k(0)=\psi(k)-\psi(4k+1)=H_{k-1}-H_{4k}$ and $\tau_k'(0)/\tau_k(0)=\psi(k)-\psi(4k)=H_{k-1}-H_{4k-1}$.
+The integral formula in (ii) is differentiation under the integral sign, which is legitimate for real $|a|\le\frac12$ since
+$|\partial_a t^{k+a-1}(1-t)^{3k}|\le t^{-1/2}|\log t|$, which is integrable on $(0,1)$.
+(iv) For $|a|\le\frac12$ and $0<t<1$ we have $|t^{k+a-1}|=t^{k+\re a-1}\le t^{k-3/2}$, hence
+$|B_k(a)|\le B(k-\frac12,3k+1)$, and
+\[
+t^{k-3/2}(1-t)^{3k}=\bigl(t(1-t)^3\bigr)^{k-1}\,t^{-1/2}(1-t)^3\le\Bigl(\frac{27}{256}\Bigr)^{k-1}t^{-1/2}(1-t)^3 ,
+\]
+because $0\le t(1-t)^3\le\frac{27}{256}$ on $[0,1]$ (the maximum is attained at $t=\frac14$).
+Finally $\int_0^1t^{-1/2}(1-t)^3\,\dd t=B(\frac12,4)=\frac{32}{35}$.
+\end{proof}
+
+\begin{lemma}[Power sums]\label{lem:sigma}
+For $u\in\mathbb{C}$, $|u|<1$,
+\[
+\sum_{k\ge1}u^k=\sigma_0(u):=\frac{u}{1-u},\qquad
+\sum_{k\ge1}k\,u^k=\sigma_1(u):=\frac{u}{(1-u)^2},\qquad
+\sum_{k\ge1}k^2u^k=\sigma_2(u):=\frac{u(1+u)}{(1-u)^3},
+\]
+and $\sum_{k\ge1}u^k/k=-\Log(1-u)$ with the principal branch of the logarithm.
+\end{lemma}
+\begin{proof}
+Apply $u\frac{\dd}{\dd u}$ to the geometric series (resp.\ integrate it) inside the unit disc.
+\end{proof}
+
+In the next lemma $x$ is a complex parameter; for Theorem~\ref{thm:main} we need $x=-\frac18$, for
+Theorem~\ref{thm:family} $x=1/w$.
+
+\begin{lemma}[Summation under the integral sign]\label{lem:interchange}
+Let $x\in\mathbb{C}$ with $\rho:=\frac{27}{256}|x|<1$, and put
+\[
+u(t):=x\,t(1-t)^3,\qquad D(t):=1-u(t)\qquad(0\le t\le1).
+\]
+Then $|1-D(t)|=|u(t)|\le\rho<1$ on $[0,1]$; in particular $D$ has no zero on $[0,1]$, $D(0)=D(1)=1$, and
+$\Log D(t)$ (principal branch) is a smooth function on $[0,1]$ with derivative $D'/D$.
+For a polynomial $q(k)=q_0+q_1k+q_2k^2$ define the rational function
+\begin{equation}\label{eq:W}
+W_q(t):=\frac{q_0\,\sigma_0(u(t))+q_1\,\sigma_1(u(t))+q_2\,\sigma_2(u(t))}{t},
+\end{equation}
+whose denominator is a power of $D$ (note that $u(t)/t=x(1-t)^3$ is a polynomial), so that $W_q$ is continuous on $[0,1]$.
+Then, with $h_k:=H_{4k}-H_{k-1}$,
+\begin{align}
+\sum_{k\ge1}q(k)\,x^kB_k(0)&=\int_0^1W_q(t)\,\dd t,\label{eq:int-a}\\
+\sum_{k\ge1}q(k)\,h_k\,x^kB_k(0)&=-\int_0^1W_q(t)\log t\,\dd t,\label{eq:int-b}\\
+\sum_{k\ge1}\frac{x^kB_k(0)}{k}&=-\int_0^1\frac{\Log D(t)}{t}\,\dd t=\int_0^1\log t\,\frac{D'(t)}{D(t)}\,\dd t,\label{eq:int-c}
+\end{align}
+all series being absolutely convergent.
+\end{lemma}
+
+\begin{proof}
+For $0<t\le1$ and $k\ge1$,
+\[
+\bigl|q(k)\,x^kt^{k-1}(1-t)^{3k}\bigr|=|q(k)|\,|x|\,|u(t)|^{k-1}(1-t)^3\le|q(k)|\,|x|\,\rho^{k-1}.
+\]
+Hence $\sum_{k\ge1}\bigl|q(k)x^kt^{k-1}(1-t)^{3k}\bigr|\,(1+|\log t|)\le C\,(1+|\log t|)$ with
+$C:=|x|\sum_{k\ge1}|q(k)|\rho^{k-1}<\infty$, and $C(1+|\log t|)$ is integrable on $(0,1)$. By dominated convergence we
+may sum under the integral sign in $\int_0^1\sum_kq(k)x^kt^{k-1}(1-t)^{3k}\,\dd t$ and in
+$\int_0^1\sum_kq(k)x^kt^{k-1}(1-t)^{3k}\log t\,\dd t$. By Lemma~\ref{lem:sigma} the sum over $k$ equals $W_q(t)$, and by
+Lemma~\ref{lem:beta}(i),(ii) the termwise integrals are $q(k)x^kB_k(0)$ and $-q(k)h_kx^kB_k(0)$. This proves
+\eqref{eq:int-a} and \eqref{eq:int-b}.
+
+The same domination with $|q(k)|$ replaced by $1/k$ gives, by Lemma~\ref{lem:sigma},
+\[
+\sum_{k\ge1}\frac{x^kB_k(0)}{k}=\int_0^1\frac1t\sum_{k\ge1}\frac{u(t)^k}{k}\,\dd t=-\int_0^1\frac{\Log D(t)}{t}\,\dd t .
+\]
+Finally, for $0<\varepsilon<1$, integration by parts gives
+\[
+-\int_\varepsilon^1\frac{\Log D(t)}{t}\,\dd t=\log\varepsilon\cdot\Log D(\varepsilon)+\int_\varepsilon^1\log t\,\frac{D'(t)}{D(t)}\,\dd t ,
+\]
+the boundary term at $t=1$ being $0$ because $\log1=0$. Since $\Log D(\varepsilon)=O(\varepsilon)$ as $\varepsilon\to0$,
+the boundary term $\log\varepsilon\cdot\Log D(\varepsilon)$ tends to $0$, and since $D'/D$ is bounded on $[0,1]$ the last
+integral converges to $\int_0^1\log t\,D'/D\,\dd t$. This proves \eqref{eq:int-c}.
+\end{proof}
+
+\begin{lemma}[A dilogarithm integral]\label{lem:li2}
+For $T\in\mathbb{C}\setminus[0,1]$,
+\[
+\int_0^1\frac{\log t}{t-T}\,\dd t=\Li_2\!\Bigl(\frac1T\Bigr).
+\]
+In particular $\displaystyle\int_0^1\frac{\log t}{1+t}\,\dd t=-\frac{\pi^2}{12}$.
+\end{lemma}
+
+\begin{proof}
+We first prove the special case $T=-1$ directly, since it is all that Theorem~\ref{thm:main} needs.
+For $N\ge1$ and $0\le t\le1$ we have $\frac1{1+t}=\sum_{n=0}^{N-1}(-t)^n+\frac{(-t)^N}{1+t}$, and
+$\int_0^1t^n\log t\,\dd t=-1/(n+1)^2$. Hence
+\[
+\int_0^1\frac{\log t}{1+t}\,\dd t=-\sum_{n=0}^{N-1}\frac{(-1)^n}{(n+1)^2}+R_N,\qquad
+|R_N|\le\int_0^1t^N|\log t|\,\dd t=\frac1{(N+1)^2}\longrightarrow0 .
+\]
+Therefore the integral equals $-\sum_{m\ge1}(-1)^{m-1}/m^2=-\bigl(\zeta(2)-2\cdot\tfrac14\zeta(2)\bigr)=-\tfrac12\zeta(2)=-\pi^2/12$,
+by Euler's $\zeta(2)=\pi^2/6$.
+
+In general, let first $|T|>1$. Then $\frac1{t-T}=-\sum_{n\ge0}t^n/T^{n+1}$ uniformly on $[0,1]$, and since $\log t$ is
+integrable, termwise integration gives $\sum_{n\ge0}T^{-n-1}/(n+1)^2=\Li_2(1/T)$.
+Both sides of the asserted identity are analytic functions of $T$ on the connected open set $\mathbb{C}\setminus[0,1]$:
+the left-hand side by differentiation under the integral sign, the right-hand side because $T\mapsto1/T$ maps
+$\mathbb{C}\setminus[0,1]$ into $\mathbb{C}\setminus[1,\infty)$. By the identity theorem they agree on all of
+$\mathbb{C}\setminus[0,1]$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Throughout this section
+\[
+x:=-\frac18,\quad P(k):=415k^2-343k+62,\quad Q(k):=-\frac{581k^2-229k-6}{4k},\quad h_k:=H_{4k}-H_{k-1},
+\]
+and $S$ denotes the left-hand side of \eqref{eq:sun}. We use the notation of Lemmas~\ref{lem:beta}--\ref{lem:interchange}
+with this $x$; thus $\rho=\frac{27}{2048}$, $u(t)=-\frac18t(1-t)^3$ and $D(t)=1+\frac18t(1-t)^3\ge1$ on $[0,1]$.
+
+\subsection*{Step 0: reformulation}
+By Lemma~\ref{lem:beta}(v),
+\[
+\frac{1}{k(3k-1)(3k-2)(-8)^k\binom{4k}{k}}=\frac34\,x^k\tau_k(0)\qquad\text{and}\qquad(H_{4k-1}-H_{k-1})\,\tau_k(0)=-\tau_k'(0).
+\]
+Hence the $k$-th term of \eqref{eq:sun} equals
+$\frac34\bigl[-P(k)x^k\tau_k'(0)+Q(k)x^k\tau_k(0)\bigr]$. Define
+\[
+\Phi(a):=\sum_{k\ge1}P(k)\,x^k\tau_k(a)\quad(|a|<\tfrac12),\qquad\Psi:=\sum_{k\ge1}Q(k)\,x^k\tau_k(0).
+\]
+By Lemma~\ref{lem:beta}(iv),(v), for complex $|a|\le\frac12$,
+\begin{equation}\label{eq:Mtest}
+\bigl|P(k)x^k\tau_k(a)\bigr|\le\frac{|P(k)|\,(4k+1)}{3k(3k-1)(3k-2)}\cdot\frac{32}{35}\,|x|^k\Bigl(\frac{27}{256}\Bigr)^{k-1}
+=\frac{32\,|x|}{35}\cdot\frac{|P(k)|\,(4k+1)}{3k(3k-1)(3k-2)}\,\rho^{k-1},
+\end{equation}
+which is summable because $\rho<1$. Each term $P(k)x^k\tau_k(a)$ is analytic in $|a|<\frac12$, so by the Weierstrass
+$M$-test and Weierstrass' theorem on uniformly convergent series of analytic functions, $\Phi$ is analytic in
+$|a|<\frac12$ and may be differentiated termwise: $\Phi'(0)=\sum_kP(k)x^k\tau_k'(0)$. All series below converge
+absolutely by the same bound. Consequently
+\begin{equation}\label{eq:step0}
+S=\frac34\bigl(-\Phi'(0)+\Psi\bigr).
+\end{equation}
+
+\subsection*{Step 1: telescoping in \texorpdfstring{$k$}{k}}
+Define
+\begin{align}
+s(k,a)&:=
+%%CHECK s
+\frac{468k-72}{5}+a\,\frac{4374k-1836}{25}
+%%END
+,\label{eq:s}\\
+g(k,a)&:=\frac{(4k+a-3)(4k+a-2)(4k+a-1)(4k+a)}{3k(3k-1)(3k-2)}\,s(k,a),\quad G(k,a):=g(k,a)\,x^kB_k(a),\notag\\
+p(k,a)&:=\frac{P(k)\,(4k+a)}{3k(3k-1)(3k-2)}-x\,(k+a)\,s(k+1,a)+g(k,a).\label{eq:p}
+\end{align}
+By Lemma~\ref{lem:beta}(iii) and the definition of $g$ we have $g(k+1,a)B_{k+1}(a)=(k+a)s(k+1,a)B_k(a)$, that is,
+$G(k+1,a)=x^{k+1}(k+a)s(k+1,a)B_k(a)$. Together with Lemma~\ref{lem:beta}(v) and \eqref{eq:p} this gives, for all
+$k\ge1$ and $|a|<\frac12$,
+\begin{equation}\label{eq:tele}
+P(k)\,x^k\tau_k(a)=p(k,a)\,x^kB_k(a)+G(k+1,a)-G(k,a).
+\end{equation}
+Identity \eqref{eq:tele} holds for any choice of $s$; the point of the particular choice \eqref{eq:s} is the following
+\emph{certificate}, which is an identity of rational functions in $k$ and is verified by direct expansion:
+\begin{equation}\label{eq:cert1}
+p(k,0)=p_0(k),\qquad\frac{\partial p}{\partial a}(k,0)=p_1(k)+\frac{c}{k},
+\end{equation}
+where
+\begin{align*}
+p_0(k)&:=
+%%CHECK p0
+\frac{5395}{6}k^{2}-\frac{17111}{30}k+\frac{1484}{15}
+%%END
+,\\
+p_1(k)&:=
+%%CHECK p1
+\frac{6723}{4}k^{2}-\frac{184171}{300}k+\frac{7949}{150}
+%%END
+,\qquad c:=
+%%CHECK c
+\frac{371}{15}
+%%END
+.
+\end{align*}
+That is, the poles of $p(k,a)$ at $k=\frac13,\frac23$ cancel to first order in $a$, and only a simple pole at $k=0$
+remains in $\partial_ap$.
+
+For fixed $k$ the functions $p(k,\cdot)$ and $g(k,\cdot)$ are polynomials in $a$, and their coefficients are rational
+functions of $k$ whose denominator $3k(3k-1)(3k-2)$ is at least $6$ for integers $k\ge1$. Hence there are constants
+$C,m>0$ with $|p(k,a)|+|g(k,a)|\le Ck^m$ for all $k\ge1$ and $|a|\le\frac12$. Summing \eqref{eq:tele} over
+$1\le k\le N$ gives
+\[
+\sum_{k=1}^NP(k)x^k\tau_k(a)=\sum_{k=1}^Np(k,a)x^kB_k(a)+G(N+1,a)-G(1,a),
+\]
+and by Lemma~\ref{lem:beta}(iv), $|G(N+1,a)|\le C(N+1)^m\,\frac{32}{35}|x|\rho^{N}\to0$ uniformly for $|a|\le\frac12$
+as $N\to\infty$. Therefore
+\begin{equation}\label{eq:Phi}
+\Phi(a)=\sum_{k\ge1}p(k,a)\,x^kB_k(a)-G(1,a)\qquad(|a|<\tfrac12),
+\end{equation}
+where the series converges uniformly on $|a|\le\frac12$ (again by Lemma~\ref{lem:beta}(iv)) and has analytic terms; so it
+may be differentiated termwise at $a=0$. Using \eqref{eq:cert1} and Lemma~\ref{lem:beta}(ii),
+\begin{align*}
+\Phi'(0)&=\sum_{k\ge1}\Bigl[\Bigl(p_1(k)+\frac ck\Bigr)B_k(0)+p_0(k)B_k'(0)\Bigr]x^k-\frac{\partial G}{\partial a}(1,0)\\
+&=\sum_{k\ge1}\Bigl[p_1(k)+\frac ck-p_0(k)h_k\Bigr]x^kB_k(0)-\frac{\partial G}{\partial a}(1,0),
+\end{align*}
+that is,
+\begin{equation}\label{eq:Phiprime}
+-\Phi'(0)=\sum_{k\ge1}\Bigl[p_0(k)h_k-p_1(k)-\frac ck\Bigr]x^kB_k(0)+\delta,\qquad
+\delta:=+\frac{\partial G}{\partial a}(1,a)\Big|_{a=0}.
+\end{equation}
+(Note the sign: the telescoping contributes $-G(1,a)$ to $\Phi(a)$, and the outer minus sign in $-\Phi'(0)$ turns
+this into $+\partial_aG(1,a)|_{a=0}$.) Since $B_1(a)=6/((a+1)(a+2)(a+3)(a+4))$ and
+$g(1,a)=(a+1)(a+2)(a+3)(a+4)s(1,a)/6$, we have $G(1,a)=x\,s(1,a)$, i.e.
+\[
+G(1,a)=
+%%CHECK G1a
+-\frac{9(141a+110)}{100}
+%%END
+,\qquad\delta=
+%%CHECK delta
+-\frac{1269}{100}
+%%END
+.
+\]
+
+The sum $\Psi$ is treated in the same way, at $a=0$ only. Define
+\begin{align*}
+s_2(k)&:=
+%%CHECK s2
+\frac{144-972k}{5}
+%%END
+,\quad
+g_2(k):=\frac{4(4k-1)(4k-2)(4k-3)}{3(3k-1)(3k-2)}\,s_2(k),\quad G_2(k):=g_2(k)\,x^kB_k(0),\\
+p_2(k)&:=
+%%CHECK p2
+-\frac{3735}{2}k^{2}+\frac{35219}{30}k-\frac{1088}{15}
+%%END
+.
+\end{align*}
+As before, Lemma~\ref{lem:beta}(iii) at $a=0$ gives $G_2(k+1)=x^{k+1}k\,s_2(k+1)B_k(0)$, and the second certificate is the
+rational-function identity
+\begin{equation}\label{eq:cert2}
+\frac{4\,Q(k)}{3(3k-1)(3k-2)}=p_2(k)+\frac1k+x\,k\,s_2(k+1)-g_2(k).
+\end{equation}
+Since $\tau_k(0)=\frac{4}{3(3k-1)(3k-2)}B_k(0)$, \eqref{eq:cert2} says
+$Q(k)x^k\tau_k(0)=\bigl(p_2(k)+\frac1k\bigr)x^kB_k(0)+G_2(k+1)-G_2(k)$. Summing over $k$ and using $G_2(N+1)\to0$ we get
+\begin{equation}\label{eq:Psi}
+\Psi=\sum_{k\ge1}\Bigl[p_2(k)+\frac1k\Bigr]x^kB_k(0)-G_2(1),\qquad G_2(1)=x\,s_2(1)=
+%%CHECK G21
+\frac{207}{10}
+%%END
+.
+\end{equation}
+Inserting \eqref{eq:Phiprime} and \eqref{eq:Psi} into \eqref{eq:step0}, and using $1-c=-\frac{356}{15}$ and
+$\delta-G_2(1)=-\frac{3339}{100}$:
+\begin{equation}\label{eq:step1}
+S=\frac34\,\Bigl\{\sum_{k\ge1}\Bigl[p_0(k)\,h_k+p_2(k)-p_1(k)-\frac{356}{15}\cdot\frac1k\Bigr]x^kB_k(0)-\frac{3339}{100}\Bigr\}.
+\end{equation}
+
+\subsection*{Step 2: summation under the integral}
+By Lemma~\ref{lem:interchange}, applied with $q=p_0$ in \eqref{eq:int-b}, with $q=p_2-p_1$ in \eqref{eq:int-a}, and
+\eqref{eq:int-c}, the sum in \eqref{eq:step1} equals $\int_0^1\bigl(L(t)\log t+M(t)\bigr)\,\dd t$, where
+\begin{equation}\label{eq:LM}
+L:=-W_{p_0}-\frac{356}{15}\,\frac{D'}{D},\qquad M:=W_{p_2-p_1}
+\end{equation}
+are rational functions of $t$, continuous on $[0,1]$, defined through \eqref{eq:W}. Thus
+\begin{equation}\label{eq:step2}
+S=\frac34\,\Bigl\{\int_0^1\bigl(L(t)\log t+M(t)\bigr)\,\dd t-\frac{3339}{100}\Bigr\}.
+\end{equation}
+
+\subsection*{Step 3: Hermite reduction}
+Let
+\[
+\Delta(t):=-8D(t)=-8-t(1-t)^3=(t+1)(t^3-4t^2+7t-8).
+\]
+Since $D\ge1$ on $[0,1]$, $\Delta$ has no zero on $[0,1]$. Define the rational functions
+\[
+V(t):=\frac{4\,N_V(t)}{15\,\Delta(t)^2},\qquad V_3(t):=\frac{2\,N_3(t)}{75\,\Delta(t)^2},
+\]
+where
+\begin{align*}
+N_V(t)&:=
+%%CHECK NV
+252t^{7}-1371t^{6}+3018t^{5}-14410t^{4}+38028t^{3}-42411t^{2}+19270t+32440
+%%END
+,\\
+N_3(t)&:=
+%%CHECK N3
+9852t^{7}-54741t^{6}+124278t^{5}-563510t^{4}+1462668t^{3}-1621221t^{2}\\
+&\qquad+722810t+1152760
+%%END
+,
+\end{align*}
+which are smooth on $[0,1]$. The third and fourth certificates are the following identities of rational functions of $t$:
+\begin{align}
+L(t)&=V'(t)+\frac{4}{t+1},\label{eq:cert3}\\
+M(t)-\frac{V(t)-V(0)}{t}&=V_3'(t)+\kappa\,\frac{\Delta'(t)}{\Delta(t)},\qquad\kappa:=
+%%CHECK kappa
+\frac{4888}{75}
+%%END
+,\label{eq:cert4}
+\end{align}
+together with the values
+\begin{equation}\label{eq:values}
+V(0)=
+%%CHECK V0
+\frac{811}{6}
+%%END
+,\qquad V_3(0)=
+%%CHECK V30
+\frac{28819}{60}
+%%END
+,\qquad V_3(1)=
+%%CHECK V31
+\frac{38528}{75}
+%%END
+,\qquad V_3(1)-V_3(0)=\frac{3339}{100}.
+\end{equation}
+Note that $(V(t)-V(0))/t$ is a rational function without pole at $t=0$ (its numerator vanishes at $0$ and
+$\Delta(0)=-8\ne0$), hence continuous on $[0,1]$.
+
+By \eqref{eq:cert3},
+$\int_0^1L\log t\,\dd t=\int_0^1V'(t)\log t\,\dd t+4\int_0^1\frac{\log t}{1+t}\,\dd t$.
+For $0<\varepsilon<1$, integrating by parts,
+\[
+\int_\varepsilon^1V'(t)\log t\,\dd t=-\bigl(V(\varepsilon)-V(0)\bigr)\log\varepsilon-\int_\varepsilon^1\frac{V(t)-V(0)}{t}\,\dd t ;
+\]
+the boundary term at $t=1$ vanishes because $\log1=0$, and $(V(\varepsilon)-V(0))\log\varepsilon=O(\varepsilon\log\varepsilon)\to0$.
+Hence
+\[
+\int_0^1L(t)\log t\,\dd t=-\int_0^1\frac{V(t)-V(0)}{t}\,\dd t+4\int_0^1\frac{\log t}{1+t}\,\dd t .
+\]
+Adding $\int_0^1M$ and using \eqref{eq:cert4},
+\[
+\int_0^1\bigl(L\log t+M\bigr)\dd t=4\int_0^1\frac{\log t}{1+t}\,\dd t+V_3(1)-V_3(0)+\kappa\int_0^1\frac{\Delta'(t)}{\Delta(t)}\,\dd t .
+\]
+Since $\Delta'/\Delta=D'/D=(\Log D)'$ on $[0,1]$ and $D(0)=D(1)=1$, the last integral is $\Log D(1)-\Log D(0)=0$.
+By \eqref{eq:values} and Lemma~\ref{lem:li2},
+\[
+\int_0^1\bigl(L\log t+M\bigr)\dd t=-\frac{\pi^2}{3}+\frac{3339}{100}.
+\]
+
+\subsection*{Step 4: conclusion}
+Inserting this into \eqref{eq:step2}, the rational numbers cancel and
+\[
+S=\frac34\Bigl\{-\frac{\pi^2}{3}+\frac{3339}{100}-\frac{3339}{100}\Bigr\}=-\frac{\pi^2}{4}.
+\]
+This proves Theorem~\ref{thm:main}, given the certificates \eqref{eq:cert1}, \eqref{eq:cert2}, \eqref{eq:cert3},
+\eqref{eq:cert4}, \eqref{eq:values}. Each of them is an identity between explicit rational functions with rational
+coefficients (in $k$, resp.\ $t$) and can be checked by hand in principle; we have verified them by exact computer
+algebra (Section~\ref{sec:verification}). \qed
+
+\section{Proof of Theorem~\ref{thm:family}}\label{sec:family}
+
+Let $T\in\Omega$, $w=T(1-T)^3$, $x:=1/w$ and $\rho:=\frac{27}{256}|x|=\frac{27}{256|w|}<1$. By
+Remark~\ref{rem:Omega}(a), $T\notin[0,1]$. The proof is the proof of Section~\ref{sec:proof}, word for word, with $P,Q$
+replaced by $P_T,Q_T$ and with the certificates below; Lemmas~\ref{lem:beta}--\ref{lem:li2} were stated in the
+generality needed. We list the certificates and indicate the (few) places where the argument uses more than before.
+
+\subsection*{Step 0}
+As before, $S(T)=\frac34\bigl(-\Phi'(0)+\Psi\bigr)$, where now
+\[
+\Phi(a)=\sum_{k\ge1}P_T(k)\,x^k\tau_k(a),\qquad\Psi=\sum_{k\ge1}Q_T(k)\,x^k\tau_k(0);
+\]
+the bound \eqref{eq:Mtest} holds verbatim (with $P_T$ in place of $P$) and shows
+the absolute convergence of \eqref{eq:family} as well as the analyticity of $\Phi$ in $|a|<\frac12$.
+
+\subsection*{Step 1}
+With $g,G,p,g_2,G_2$ defined from $s,s_2$ by the same formulas as in Section~\ref{sec:proof} (with $P_T$ in \eqref{eq:p}), take
+\begin{align*}
+s(k,a)&:=
+%%CHECK sT
+-\frac{9}{25}T(T-1)\bigl(10(8T-5)k-20T+a\,(27(4T-5)k-42T+60)\bigr)
+%%END
+,\\
+s_2(k)&:=
+%%CHECK s2T
+\frac{18}{5}T(T-1)\bigl(9(2T-1)k-5T-1\bigr)
+%%END
+.
+\end{align*}
+The certificates \eqref{eq:cert1} and \eqref{eq:cert2} (the latter with $Q_T$ in place of $Q$) hold with
+\begin{align*}
+p_0(k)&:=
+%%CHECK p0T
+\frac{1}{15(T-1)^{2}}\Bigl(-2(4T-1)^{2}(8T-5)(16T^{2}-40T+27)k^{2}\\
+&\qquad\qquad+2(1536T^{5}-5248T^{4}+6528T^{3}-3456T^{2}+478T+135)k\Bigr)\\
+&\qquad-\frac{4(128T^{3}-168T^{2}+60T-15)}{15}
+%%END
+,\\
+p_1(k)&:=
+%%CHECK p1T
+\frac{1}{75(T-1)^{2}}\Bigl(-27(4T-5)(4T-1)^{2}(16T^{2}-40T+27)k^{2}\\
+&\qquad\qquad+(4096T^{5}-32128T^{4}+71808T^{3}-63616T^{2}+15898T+3375)k\\
+&\qquad\qquad+2(1632T^{5}-2456T^{4}-2424T^{3}+5688T^{2}-3250T+675)\Bigr)
+%%END
+,\\
+p_2(k)&:=
+%%CHECK p2T
+\frac{1}{15(T-1)^{2}}\Bigl(18(2T-1)(4T-1)^{2}(16T^{2}-40T+27)k^{2}\\
+&\qquad\qquad-2(3584T^{5}-11648T^{4}+13440T^{3}-6272T^{2}+545T+270)k\Bigr)\\
+&\qquad+\frac{32T(T-1)(30T+13)}{15}
+%%END
+,\\
+c&:=
+%%CHECK cT
+-\frac{128T^{3}-168T^{2}+60T-15}{15}
+%%END
+,
+\end{align*}
+and the boundary terms are
+\begin{align*}
+G(1,a)&=x\,s(1,a)=
+%%CHECK G1aT
+\frac{9\bigl((66T-75)a+60T-50\bigr)}{25(T-1)^{2}}
+%%END
+,\\
+\delta&=\frac{\partial G}{\partial a}(1,a)\Big|_{a=0}=
+%%CHECK deltaT
+\frac{27(22T-25)}{25(T-1)^{2}}
+%%END
+,\qquad
+G_2(1)=x\,s_2(1)=
+%%CHECK G21T
+-\frac{18(13T-10)}{5(T-1)^{2}}
+%%END
+.
+\end{align*}
+The polynomial bound $|p(k,a)|+|g(k,a)|\le Ck^m$ and the vanishing of $G(N+1,a)$, $G_2(N+1)$ as $N\to\infty$ hold for the
+same reasons ($T\ne0,1$ is fixed and $\rho<1$). We obtain
+\begin{equation}\label{eq:step1T}
+S(T)=\frac34\,\Bigl\{\sum_{k\ge1}\Bigl[p_0(k)\,h_k+p_2(k)-p_1(k)+\frac{1-c}{k}\Bigr]x^kB_k(0)+\delta-G_2(1)\Bigr\}.
+\end{equation}
+
+\subsection*{Step 2}
+Lemma~\ref{lem:interchange} applies since $\rho<1$, and gives
+$S(T)=\frac34\bigl\{\int_0^1(L\log t+M)\,\dd t+\delta-G_2(1)\bigr\}$ with
+\[
+L:=-W_{p_0}+(1-c)\frac{D'}{D},\qquad M:=W_{p_2-p_1},\qquad u(t)=\frac{t(1-t)^3}{T(1-T)^3},\quad D=1-u .
+\]
+
+\subsection*{Step 3}
+Let
+\[
+\Delta(t):=w\,D(t)=T(1-T)^3-t(1-t)^3=(t-T)\bigl(t^3+(T-3)t^2+(T^2-3T+3)t+(T-1)^3\bigr).
+\]
+By Lemma~\ref{lem:interchange}, $\Delta$ has no zero on $[0,1]$, and $\Delta(0)=\Delta(1)=w$. Define
+\[
+V(t):=-\frac{2T(T-1)}{15}\cdot\frac{N_V(t)}{\Delta(t)^2},\qquad V_3(t):=-\frac{T(T-1)}{75}\cdot\frac{N_3(t)}{\Delta(t)^2},
+\]
+where $N_V(t)=\sum_{j=0}^7v_jt^j$ and $N_3(t)=\sum_{j=0}^7y_jt^j$
+with the following coefficients $v_j=v_j(T)$, $y_j=y_j(T)$:
+\begin{align*}
+v_7&=
+%%CHECK v7
+12(16T-5)
+%%END
+,\qquad v_6=
+%%CHECK v6
+-3(352T-105)
+%%END
+,\qquad v_5=
+%%CHECK v5
+6(393T-110)
+%%END
+,\\
+v_4&=
+%%CHECK v4
+-2(448T^{5}-1584T^{4}+2064T^{3}-1168T^{2}+1596T-345)
+%%END
+,\\
+v_3&=
+%%CHECK v3
+12(240T^{5}-855T^{4}+1125T^{3}-645T^{2}+274T-30)
+%%END
+,\\
+v_2&=
+%%CHECK v2
+-3(1088T^{5}-3919T^{4}+5229T^{3}-3053T^{2}+823T-25)
+%%END
+,\\
+v_1&=
+%%CHECK v1
+2T(721T^{4}-2643T^{3}+3603T^{2}-2161T+507)
+%%END
+,\\
+v_0&=
+%%CHECK v0
+T(T-1)^{3}(384T^{5}-1312T^{4}+1632T^{3}-864T^{2}-2T+135)
+%%END
+,
+\end{align*}
+\begin{align*}
+y_7&=
+%%CHECK y7
+12(496T-325)
+%%END
+,\qquad y_6=
+%%CHECK y6
+-3(11072T-7175)
+%%END
+,\qquad y_5=
+%%CHECK y5
+6(12638T-8075)
+%%END
+,\\
+y_4&=
+%%CHECK y4
+-2(14848T^{5}-55744T^{4}+78144T^{3}-48448T^{2}+56296T-28275)
+%%END
+,\\
+y_3&=
+%%CHECK y3
+12(8080T^{5}-30415T^{4}+42765T^{3}-26605T^{2}+11049T-2975)
+%%END
+,\\
+y_2&=
+%%CHECK y2
+-3(37248T^{5}-140769T^{4}+198819T^{3}-124323T^{2}+35473T-3775)
+%%END
+,\\
+y_1&=
+%%CHECK y1
+2(24886T^{5}-94708T^{4}+134808T^{3}-85036T^{2}+21292T-675)
+%%END
+,\\
+y_0&=
+%%CHECK y0
+T(T-1)^{3}(11264T^{5}-41792T^{4}+57792T^{3}-35264T^{2}+2708T+4725)
+%%END
+.
+\end{align*}
+Then the following are identities in $\mathbb{Q}(T)(t)$:
+\begin{align}
+L(t)&=V'(t)+\frac{4}{t-T},\label{eq:cert3T}\\
+M(t)-\frac{V(t)-V(0)}{t}&=V_3'(t)+\kappa\,\frac{\Delta'(t)}{\Delta(t)},\qquad\kappa:=
+%%CHECK kappaT
+-\frac{4T(T-1)(336T-275)}{75}
+%%END
+,\label{eq:cert4T}
+\end{align}
+and
+\begin{equation}\label{eq:valuesT}
+\begin{gathered}
+V(0)=
+%%CHECK V0T
+-\frac{2(384T^{5}-1312T^{4}+1632T^{3}-864T^{2}-2T+135)}{15(T-1)^{2}}
+%%END
+,\\
+V_3(0)=
+%%CHECK V30T
+-\frac{11264T^{5}-41792T^{4}+57792T^{3}-35264T^{2}+2708T+4725}{75(T-1)^{2}}
+%%END
+,\\
+V_3(1)=
+%%CHECK V31T
+-\frac{64T(T-1)(176T-125)}{75}
+%%END
+,\qquad
+V_3(1)-V_3(0)+\delta-G_2(1)=0 .
+\end{gathered}
+\end{equation}
+For $T=-1$ all these data reduce to those of Section~\ref{sec:proof}.
+
+The functions $V,V_3$ are smooth on $[0,1]$ and $(V(t)-V(0))/t$ has no pole at $t=0$ because $\Delta(0)=w\ne0$. Exactly as in
+Section~\ref{sec:proof} (integration by parts with vanishing boundary terms) we get from \eqref{eq:cert3T} and \eqref{eq:cert4T}
+\[
+\int_0^1\bigl(L\log t+M\bigr)\dd t=4\int_0^1\frac{\log t}{t-T}\,\dd t+V_3(1)-V_3(0)+\kappa\int_0^1\frac{\Delta'(t)}{\Delta(t)}\,\dd t .
+\]
+Here one point needs care for complex $T$: $\Delta'/\Delta=D'/D$ is the derivative of the \emph{principal} branch
+$\Log D(t)$, which is well defined and smooth along the whole path $t\in[0,1]$ because $|1-D(t)|\le\frac{27}{256|w|}=\rho<1$
+(Lemma~\ref{lem:interchange}); hence $\int_0^1\Delta'/\Delta\,\dd t=\Log D(1)-\Log D(0)=\Log1-\Log1=0$, with no
+winding contribution. Here $T\notin[0,1]$, so the integral $\int_0^1\frac{\log t}{t-T}\dd t$ converges and equals
+$\Li_2(1/T)$ by Lemma~\ref{lem:li2}.
+
+\subsection*{Step 4}
+By \eqref{eq:valuesT} the rational terms cancel, and
+$S(T)=\frac34\cdot4\,\Li_2(1/T)=3\Li_2(1/T)$. \qed
+
+\begin{remark}[How the family was found]
+The certificates were obtained by undetermined coefficients: $s$ and $s_2$ are the unique polynomials of the indicated
+shape that cancel the poles at $k=\frac13,\frac23$, and $V,V_3$ come from Hermite (Ostrogradsky) reduction, which is linear
+algebra. For general polynomials $P,Q$ in place of $P_T,Q_T$ the logarithmic part of $L$ is a combination of
+$1/(t-r)$ over all four roots $r$ of $\Delta$, and the integral involves dilogarithms at algebraic arguments. Requiring
+the logarithmic part of $L$ to be a multiple of $1/(t-T)$, the logarithmic part in \eqref{eq:cert4T} to be a multiple of
+$\Delta'/\Delta$, and the rational remainder to vanish determines $P_T,Q_T$ up to a common factor. This linear
+system was solved for several rational $T$, the solutions were interpolated in $T$, and the result was then proved
+symbolically in $T$ as above.
+\end{remark}
+
+\section{Specialisations}\label{sec:cor}
+
+Besides $T=-1$ (Theorem~\ref{thm:main}), two specialisations of Theorem~\ref{thm:family} are related to other statements in \cite{Sun}.
+We are explicit about what they do and do not prove.
+
+\begin{corollary}[$T=2$]\label{cor:T2}
+We have
+\begin{equation}\label{eq:T2}
+\sum_{k=1}^\infty\frac{-(77k^2-53k+10)(H_{4k-1}-H_{k-1})+\dfrac{187k-59}{4}+\dfrac{3}{2k}}{k(3k-1)(3k-2)(-2)^k\binom{4k}{k}}
+=3\Li_2\Bigl(\frac12\Bigr)=\frac{\pi^2}{4}-\frac32\log^22 .
+\end{equation}
+Consequently, if $\Sigma_1$ and $\Sigma_2$ denote the series
+\begin{align*}
+\Sigma_1&:=\sum_{k=1}^\infty\frac{(77k^2-53k+10)(H_{2k-1}-H_{k-1})-\dfrac{209k^2-113k+18}{2k}}{k(3k-1)(3k-2)(-2)^k\binom{4k}{k}},\\
+\Sigma_2&:=\sum_{k=1}^\infty\frac{(77k^2-53k+10)(2H_{4k-1}-H_{2k-1}-H_{k-1})+11k-27+\dfrac6k}{k(3k-1)(3k-2)(-2)^k\binom{4k}{k}},
+\end{align*}
+then
+\[
+\Sigma_1+\Sigma_2=3\log^22-\frac{\pi^2}{2}.
+\]
+\end{corollary}
+\begin{proof}
+$T=2$ lies in $\Omega$ ($w=-2$), $P_2(k)=-(77k^2-53k+10)$ and $Q_2(k)=\frac{187k-59}{4}+\frac{3}{2k}$, so \eqref{eq:T2}
+is Theorem~\ref{thm:family} together with the classical value $\Li_2(\frac12)=\frac{\pi^2}{12}-\frac12\log^22$ \cite{Lewin}.
+Adding the numerators of $\Sigma_1$ and $\Sigma_2$, the terms with $H_{2k-1}$ cancel and one finds exactly $-2$ times the numerator
+of \eqref{eq:T2}; hence $\Sigma_1+\Sigma_2=-2S(2)=-6\Li_2(\frac12)$.
+\end{proof}
+
+\begin{remark}[What Corollary~\ref{cor:T2} does not prove]
+$\Sigma_1$ and $\Sigma_2$ are the series in \cite[Conjecture~4.21, eqs.~(4.23) and (4.24)]{Sun}, where Sun conjectures
+$\Sigma_1=3\log^22$ and $\Sigma_2=-\pi^2/2$. Corollary~\ref{cor:T2} proves only the \emph{sum} of these two
+conjectural identities; equivalently, it shows that (4.23) and (4.24) are equivalent to each other. Neither identity is
+proved in this note: the family \eqref{eq:family} does not involve $H_{2k-1}$.
+\end{remark}
+
+\begin{corollary}[$T=i/\sqrt3$]\label{cor:419}
+Let $K:=L(2,(\frac{\cdot}{3}))=\sum_{n\ge1}(\frac n3)/n^2$. Then
+\begin{align}
+\sum_{k=1}^\infty\frac{(95k^2-84k+16)(H_{4k-1}-H_{k-1})-25k+12}{k(3k-1)(3k-2)\binom{4k}{k}}\Bigl(\frac98\Bigr)^{k-1}
+&=\frac{\pi\log3}{\sqrt3}+\frac{15}{4}K,\label{eq:419}\\
+\sum_{k=1}^\infty\frac{(95k^2-59k+6)(H_{4k-1}-H_{k-1})-\dfrac{385k^2-209k+18}{4k}}{k(3k-1)(3k-2)\binom{4k}{k}}\Bigl(\frac98\Bigr)^{k-1}
+&=-2\Li_2(-3).\label{eq:419re}
+\end{align}
+\end{corollary}
+\begin{proof}
+For $T=i/\sqrt3$ one computes $w=T(1-T)^3=\frac89$, so $T\in\Omega$ and $(1/w)^k=(9/8)^k$ is real. With $h=H_{4k-1}-H_{k-1}$,
+\begin{align*}
+\im\bigl(P_T(k)h+Q_T(k)\bigr)&=-\frac{4\sqrt3}{9}\bigl((95k^2-84k+16)h-25k+12\bigr),\\
+\re\bigl(P_T(k)h+Q_T(k)\bigr)&=-\frac13\Bigl((95k^2-59k+6)h-\frac{385k^2-209k+18}{4k}\Bigr).
+\end{align*}
+Taking imaginary and real parts in $S(T)=3\Li_2(1/T)=3\Li_2(-i\sqrt3)$ and using the classical evaluations
+\[
+\re\Li_2(-i\sqrt3)=\tfrac14\Li_2(-3),\qquad
+\im\Li_2(-i\sqrt3)=-\mathrm{Ti}_2(\sqrt3)=-\frac{\pi}{6}\log3-\frac{5\sqrt3}{8}K
+\]
+(the first from $\Li_2(z)+\Li_2(-z)=\frac12\Li_2(z^2)$, the second from the formula for the inverse tangent integral
+$\mathrm{Ti}_2(\tan\theta)=\theta\log\tan\theta+\frac12\mathrm{Cl}_2(2\theta)+\frac12\mathrm{Cl}_2(\pi-2\theta)$ at $\theta=\frac\pi3$
+with $\mathrm{Cl}_2(\frac{2\pi}3)=\frac{\sqrt3}{2}K$, $\mathrm{Cl}_2(\frac\pi3)=\frac{3\sqrt3}{4}K$; see \cite{Lewin})
+gives the two identities after multiplying by $-\frac{9}{4\sqrt3}\cdot\frac89$ and $-3\cdot\frac89$, respectively.
+\end{proof}
+
+\begin{remark}[Status of Corollary~\ref{cor:419}]
+Identity \eqref{eq:419} is \cite[(4.19)]{Sun} (part of Conjecture~4.15 there). It is \emph{not} new: it was proved by
+Le~Lan \cite[Theorem~2(i)]{LeLan}. Theorem~\ref{thm:family} merely gives another proof. The companion identity
+\eqref{eq:419re} is the real part of the same specialisation; we have not searched the literature for it and make no claim
+of novelty. Both identities, and the classical dilogarithm evaluations used, have been checked numerically to 45 digits.
+\end{remark}
+
+\begin{remark}
+Any other $T\in\Omega$ gives an identity of the same shape; for instance rational $T$ gives rational $P_T$, $Q_T$,
+e.g.\ $T=3$ ($w=-24$, value $3\Li_2(\frac13)$) or $T=-2$ ($w=-54$, value $3\Li_2(-\frac12)$).
+\end{remark}
+
+\section{Verification}\label{sec:verification}
+
+The proofs above reduce the theorems to finitely many identities between explicit rational functions.
+These, and numerical confirmations of every analytic step, are checked by Python scripts (requiring only
+\texttt{sympy} and \texttt{mpmath}) in the public repository accompanying this note:
+\begin{itemize}
+\item \texttt{verify/verify\_conjecture.py}: evaluates the series \eqref{eq:sun} by exact rational partial sums and
+independently in floating point, and compares with $-\pi^2/4$ to more than 50 digits. (A sanity check, not a proof.)
+\item \texttt{verify/verify\_proof\_T\_minus1.py}: verifies exactly (as identities of rational functions) Lemma~\ref{lem:beta}(iii),(v),
+the certificates \eqref{eq:cert1}, \eqref{eq:cert2}, \eqref{eq:cert3}, \eqref{eq:cert4}, \eqref{eq:values} and the values of
+$G(1,a)$, $\delta$, $G_2(1)$; verifies in exact rational arithmetic, with genuine harmonic numbers, the telescoped
+partial-sum identity underlying \eqref{eq:step1} for $N\le30$; and confirms numerically (to 40 digits) each of the
+equalities \eqref{eq:step0}, \eqref{eq:Phi}, \eqref{eq:step1}, \eqref{eq:int-a}--\eqref{eq:int-c}, \eqref{eq:step2} and the
+integrations by parts.
+\item \texttt{verify/verify\_family.py}: verifies all certificates of Section~\ref{sec:family} exactly with $T$ as a symbol,
+the specialisations of Section~\ref{sec:cor}, and Theorem~\ref{thm:family} numerically (45 digits) at fifteen real and complex
+values of $T$, including points near $\partial\Omega$.
+\item \texttt{verify/verify\_independent.py}: verifies the certificates of the second derivation (Appendix~\ref{app:second}).
+\item \texttt{paper\_check.py}: extracts every certificate formula from the \LaTeX{} source of this note (between the
+\texttt{\%\%CHECK} markers) and re-verifies all the identities from the formulas exactly as typeset, to guard against
+transcription errors.
+\end{itemize}
+The output of a complete run is included in the repository (\texttt{verify/output.txt}).
+
+\section{Use of AI and status of this note}\label{sec:ai}
+
+\begin{itemize}
+\item \textbf{Discovery.} The proof strategy, the certificates and the one-parameter family were found by Claude
+(Anthropic) AI agents, working with computer algebra (\texttt{sympy}) and high-precision numerics (\texttt{mpmath}),
+directed by the author. The author selected the problem and directed the work, but did not derive the proof by hand.
+\item \textbf{Checking.} The proof was checked by further AI agents acting as referees: one re-verified every step of
+the $T=-1$ proof exactly and numerically; one produced an \emph{independent re-derivation} of \eqref{eq:sun} with different
+certificates (Appendix~\ref{app:second}); one audited the general-$T$ statement symbolically and numerically, including the
+branch and domain questions. Their findings (the sign convention for $\delta$, the justification of termwise
+differentiation and of the interchange of sum and integral, the boundary terms, the cleaner form of the hypothesis on $T$,
+and the honest scope of the specialisations) are incorporated in the text.
+\item \textbf{Computer algebra.} All certificate identities are verified by the scripts of Section~\ref{sec:verification}.
+These verifications rely on the correctness of \texttt{sympy}'s rational-function arithmetic.
+\item \textbf{What has not been done.} This note has \emph{not} yet been reviewed by a human expert, and the proof
+has \emph{not} been fully formalised in a proof assistant. The literature search behind the novelty statement in the
+Introduction was also carried out by AI agents. Readers should treat the result accordingly until it has been
+independently refereed; corrections are welcome.
+\end{itemize}
+
+\appendix
+\section{A second derivation of Theorem~\ref{thm:main}}\label{app:second}
+
+We sketch a second derivation of \eqref{eq:sun}, obtained independently of Section~\ref{sec:proof}. It differs in three
+respects: the summand is split differently, the telescoping step is exact in $a$ (not only to first order), and the
+Hermite reduction is applied to different rational functions. Notation: $x=-\frac18$, $B_k(a)$, $u$, $D$ as in
+Section~\ref{sec:proof}, $C(t):=t^3-4t^2+7t-8$ (so that $-8D=(t+1)C$), and $a$ is real with $|a|\le\frac14$.
+
+\subsection*{Step 0} By Lemma~\ref{lem:beta}(i),(ii), $B_k'(0)=-B_k(0)(H_{4k-1}-H_{k-1})-B_k(0)/(4k)$. With
+$P(k)=415k^2-343k+62$ and $P_2(k):=\frac14\bigl(P(k)+581k^2-229k-6\bigr)=249k^2-143k+14$ the $k$-th term of \eqref{eq:sun} is
+$\bigl[-P(k)B_k'(0)-\frac{P_2(k)}{k}B_k(0)\bigr]x^k/((3k-1)(3k-2))$. Hence, with
+\[
+F(a):=\sum_{k\ge1}\frac{P(k)\,x^kB_k(a)}{(3k-1)(3k-2)},\qquad G:=\sum_{k\ge1}\frac{P_2(k)\,x^kB_k(0)}{k(3k-1)(3k-2)},
+\]
+we have $S=-F'(0)-G$; termwise differentiation is justified by the bounds $|x^kB_k(a)|\le\frac{4}{3}\,8^{-k}$ and
+$|x^k\partial_aB_k(a)|\le\frac{16}{9}\,8^{-k}$ for $|a|\le\frac14$ (from $t^{k-1}(1-t)^{3k}\le1$ and
+$\int_0^1t^{-1/4}\dd t=\frac{4}{3}$, $\int_0^1t^{-1/4}|\log t|\dd t=\frac{16}{9}$).
+
+\subsection*{Step 1} Let $Z(a):=(3a-5)(3a-2)(3a-1)(3a+1)(3a+2)(3a+4)(3a+5)(3a+8)$, which has no zero in $|a|\le\frac14$, and
+\begin{align*}
+d_P(k,a)&:=-\frac{72}{Z(a)}\Bigl(
+%%CHECK dPnum
+(6561a^{4}+4698a^{3}-1701a^{2}+4842a+720)k\\
+&\qquad\qquad-2754a^{4}-4212a^{3}-2646a^{2}-1908a+320
+%%END
+\Bigr),\\
+d_L(k,a)&:=-\frac{162}{Z(a)}\Bigl(
+%%CHECK dLnum
+(7533a^{4}+6642a^{3}-81a^{2}+5490a+480)k\\
+&\qquad\qquad-3240a^{4}-5616a^{3}-4104a^{2}-2208a+560
+%%END
+\Bigr).
+\end{align*}
+For $\bullet\in\{P,L\}$ put $g_\bullet(k,a):=d_\bullet(k,a)\,\dfrac{(4k+a)(4k+a-1)(4k+a-2)(4k+a-3)}{(3k-1)(3k-2)}$ and let
+$r(k,a):=x\,B_{k+1}(a)/B_k(a)$. Then there are \emph{polynomials} $q_P(k,a),q_L(k,a)$ of degree $3$ in $k$, whose
+coefficients are rational functions of $a$ with denominators dividing $Z(a)$, such that
+\begin{equation}\label{eq:E3}
+\begin{aligned}
+\frac{P(k)}{(3k-1)(3k-2)}&=q_P(k,a)+g_P(k+1,a)\,r(k,a)-g_P(k,a),\\
+\frac{186k-80}{(3k-1)(3k-2)}&=q_L(k,a)+g_L(k+1,a)\,r(k,a)-g_L(k,a),
+\end{aligned}
+\end{equation}
+and moreover $\dfrac{P_2(k)}{k(3k-1)(3k-2)}=\dfrac7k+\dfrac{186k-80}{(3k-1)(3k-2)}$. Summing over $k$ (the telescoping tails vanish as before),
+\begin{align*}
+F(a)&=\sum_{k\ge1}q_P(k,a)x^kB_k(a)-g_P(1,a)xB_1(a),\\
+G&=7\sum_{k\ge1}\frac{x^kB_k(0)}{k}+\sum_{k\ge1}q_L(k,0)x^kB_k(0)-g_L(1,0)xB_1(0).
+\end{align*}
+
+\subsection*{Step 2} Write $q_\bullet(k,a)=\sum_{j=0}^3q_{\bullet,j}(a)k^j$ and
+$\sigma_3(u):=u(1+4u+u^2)/(1-u)^4=\sum_kk^3u^k$, and define the rational functions
+\[
+\cU(t):=\sum_{j=0}^3q_{P,j}(0)\frac{\sigma_j(u(t))}{t},\qquad\cV(t):=\sum_{j=0}^3q_{P,j}'(0)\frac{\sigma_j(u(t))}{t},\qquad
+\cW(t):=\sum_{j=0}^3q_{L,j}(0)\frac{\sigma_j(u(t))}{t}.
+\]
+Summation under the integral sign and differentiation in $a$ under the integral sign (dominating functions
+$\mathrm{const}\cdot t^{-1/4}$ and $\mathrm{const}\cdot t^{-1/4}|\log t|$) give, with \eqref{eq:int-c},
+\[
+F'(0)=\int_0^1\cU\log t\,\dd t+\int_0^1\cV\,\dd t-c_P,\qquad G=7\int_0^1\log t\,\frac{D'}{D}\,\dd t+\int_0^1\cW\,\dd t-c_L,
+\]
+\[
+c_P:=\frac{\partial}{\partial a}\bigl[g_P(1,a)xB_1(a)\bigr]_{a=0}=
+%%CHECK cP
+-\frac{11907}{800}
+%%END
+,\qquad c_L:=g_L(1,0)xB_1(0)=
+%%CHECK cL
+-\frac{3159}{160}
+%%END
+.
+\]
+
+\subsection*{Step 3} Let
+\begin{align*}
+\cA(t)&:=-\frac{2}{5(t+1)^3C(t)^3}\Bigl(
+%%CHECK Anum
+45t^{11}-375t^{10}+1365t^{9}-995t^{8}-9477t^{7}+36183t^{6}\\
+&\qquad\qquad-61157t^{5}+83703t^{4}-123324t^{3}+128236t^{2}-65436t-26656
+%%END
+\Bigr),\\
+\cA_2(t)&:=-\frac{2}{25(t+1)^3C(t)^3}\Bigl(
+%%CHECK A2num
+75t^{11}-600t^{10}+2100t^{9}-143440t^{8}+923946t^{7}-2566374t^{6}\\
+&\qquad\qquad+3889946t^{5}-3553004t^{4}+2406207t^{3}-1710838t^{2}+973598t-801712
+%%END
+\Bigr).
+\end{align*}
+Then the following identities of rational functions hold:
+\begin{equation}\label{eq:E58}
+\cU=\cA'-\frac{10}{t+1}-7\frac{C'}{C},\qquad\frac{D'}{D}=\frac1{t+1}+\frac{C'}{C},\qquad
+\frac{\cA(t)-\cA(0)}{t}-\cV-\cW=\cA_2'-8\frac{D'}{D},
+\end{equation}
+and $\cA_2(1)-\cA_2(0)=\frac{13851}{400}=-(c_P+c_L)$. From the first two, $-\cU-7D'/D=-\cA'+3/(t+1)$: the logarithmic
+terms belonging to the cubic $C$ cancel.
+
+\subsection*{Step 4} Combining the above and integrating by parts as in Section~\ref{sec:proof},
+\begin{align*}
+S&=-F'(0)-G=\int_0^1\log t\Bigl(-\cA'+\frac{3}{t+1}\Bigr)\dd t-\int_0^1(\cV+\cW)\,\dd t+c_P+c_L\\
+&=3\int_0^1\frac{\log t}{1+t}\,\dd t+\int_0^1\Bigl(\frac{\cA(t)-\cA(0)}{t}-\cV-\cW\Bigr)\dd t+c_P+c_L\\
+&=3\cdot\Bigl(-\frac{\pi^2}{12}\Bigr)+\frac{13851}{400}-\frac{13851}{400}=-\frac{\pi^2}{4}.
+\end{align*}
+The script \texttt{verify/verify\_independent.py} re-derives $q_P,q_L,\cU,\cV,\cW$ from $d_P,d_L$ and verifies
+\eqref{eq:E3}, \eqref{eq:E58} and all the constants exactly; the explicit forms of $q_P,q_L,\cU,\cV,\cW$ are recorded in
+\texttt{verify/certificates\_independent.txt}.
+
+\begin{thebibliography}{9}
+
+\bibitem{Bronstein}
+M.~Bronstein, \emph{Symbolic Integration I: Transcendental Functions}, 2nd ed., Springer, Berlin, 2005.
+
+\bibitem{JiangSun}
+B.~Jiang and Z.-W.~Sun, \emph{On series identities involving $\binom{4k}{k}$ and harmonic numbers}, preprint,
+\href{https://arxiv.org/abs/2601.18645}{arXiv:2601.18645}, 2026.
+
+\bibitem{LeLan}
+R.~Le~Lan, \emph{Evaluations of series using the Beta function}, preprint,
+\href{https://arxiv.org/abs/2609.22304}{arXiv:2609.22304}, 2026.
+
+\bibitem{Lewin}
+L.~Lewin, \emph{Polylogarithms and Associated Functions}, North-Holland, New York, 1981.
+
+\bibitem{AeqB}
+M.~Petkov\v{s}ek, H.~S.~Wilf and D.~Zeilberger, \emph{$A=B$}, A K Peters, Wellesley, MA, 1996.
+
+\bibitem{Sun}
+Z.-W.~Sun, \emph{New series involving binomial coefficients (II)}, Acta Math. Sin. (Engl. Ser.) \textbf{42} (2026), accepted;
+preprint, \href{https://arxiv.org/abs/2307.03086}{arXiv:2307.03086} (version 10).
+
+\end{thebibliography}
+
+\end{document}

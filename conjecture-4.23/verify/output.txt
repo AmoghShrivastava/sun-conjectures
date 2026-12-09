@@ -1,0 +1,239 @@
+# Verification run for 'A proof of a conjecture of Z.-W. Sun on a series involving binom(4k,k) and harmonic numbers'
+# Python 3.13.18, sympy 1.14.0, mpmath 1.3.0
+
+################################################################################
+### verify_conjecture.py
+################################################################################
+partial sum (60 terms, exact rational -> 80 digits):
+    -2.46740110027233965470862274996903778382842485181019765660334
+-pi^2/4:
+    -2.46740110027233965470862274996903778382842485181019765660334
+PASS  exact partial sum agrees with -pi^2/4 to 50 digits   [|difference| = 4.22e-81]
+PASS  last term used is below 1e-100   [|term_60| = 2.87e-112]
+PASS  mpmath evaluation agrees with -pi^2/4 to 50 digits   [|difference| = 0.0]
+PASS  context: harmonic-free companion series equals -3 log 2 to 50 digits   [|difference| = 0.0]
+verify_conjecture.py: ALL PASS
+
+################################################################################
+### verify_proof_T_minus1.py
+################################################################################
+== Step 0: Beta-function facts
+PASS  B_{k+1}(a)/B_k(a) = (k+a)(3k+1)(3k+2)(3k+3)/((4k+a+1)...(4k+a+4))
+PASS  tau_k(a) = (4k+a) B_k(a) / (3k(3k-1)(3k-2))
+PASS  B_k(0) = 1/(k binom(4k,k)) for k = 1..40
+PASS  B_1(a) = 6/((a+1)(a+2)(a+3)(a+4))
+PASS  Sun's summand: P = 415k^2-343k+62 and Q = -(581k^2-229k-6)/(4k) are P_T, Q_T at T=-1
+== Step 1: telescoping certificates
+PASS  g(k+1,a) B_{k+1}(a)/B_k(a) = (k+a) s(k+1,a)
+PASS  p(k,0) = p0(k)   (polynomial in k)
+PASS  d/da p(k,a)|_{a=0} = p1(k) + c/k
+PASS  G(1,a) = -9(141a+110)/100
+PASS  dG1 := + d/da G(1,a)|_{a=0} = -1269/100
+PASS  g2(k+1) B_{k+1}(0)/B_k(0) = k s2(k+1)
+PASS  4Q(k)/(3(3k-1)(3k-2)) = p2(k) + 1/k + x k s2(k+1) - g2(k)
+PASS  G2(1) = g2(1) x B_1(0) = 207/10
+PASS  dG1 - G2(1) = -3339/100,  1 - c = -356/15
+PASS  p2 - p1 = -14193k^2/4 + 178787k/100 - 18829/150
+PASS  telescoped partial-sum identity holds EXACTLY (rational arithmetic) for N = 1..30
+PASS  dG(1) = dG1 and G2(1) recomputed in rational arithmetic
+== Step 2: generating functions
+PASS  sigma_j(u) = sum_k k^j u^k: sigma_{j+1} = u d/du sigma_j and sigma_0 = u/(1-u)
+PASS  sigma_j Taylor coefficients equal k^j for k = 1..12
+PASS  Delta(t) = -8 - t(1-t)^3 = -8 D(t)
+PASS  Delta has no zero on [0,1] (Sturm), Delta(0) = Delta(1) = -8
+== Step 3: Hermite-reduction certificates
+PASS  L = V' + 4/(t+1)
+PASS  V(0) = 811/6
+PASS  (V - V(0))/t has no pole at t = 0
+PASS  M - (V-V(0))/t = V3' + (4888/75) Delta'/Delta
+PASS  V3(0) = 28819/60, V3(1) = 38528/75, V3(1) - V3(0) = 3339/100
+PASS  rational remainder V3(1) - V3(0) + dG1 - G2(1) = 0
+== Numerical confirmation of each analytic step (40 digits)
+PASS  d/da B_k(a)|_0 = -(H_{4k}-H_{k-1}) B_k(0), k=1,2,5   [|difference| = 0.0]
+PASS  int_0^1 t^{k-1}(1-t)^{3k} log t dt = -(H_{4k}-H_{k-1}) B_k(0), k=1,2,5   [|difference| = 4.18e-53]
+PASS  S = (3/4)( -Phi'(0) + Psi )   [|difference| = 0.0]
+PASS  Phi(a) = sum p(k,a) x^k B_k(a) - G(1,a) at a = 0.2 (true Gamma functions)   [|difference| = 5.35e-51]
+PASS  S = (3/4){ sum[p0 h + p2 - p1 + (1-c)/k] x^k B_k + dG1 - G2(1) }   [|difference| = 9.09e-50]
+PASS  sum p0(k) h_k x^k B_k = - int_0^1 W_{p0}(t) log t dt   [|difference| = 0.0]
+PASS  sum (p2-p1)(k) x^k B_k = int_0^1 W_{p2-p1}(t) dt   [|difference| = 8.55e-50]
+PASS  sum x^k B_k/k = - int_0^1 log D(t)/t dt   [|difference| = 8.35e-53]
+PASS  - int_0^1 log D/t dt = int_0^1 log t D'/D dt   [|difference| = 8.35e-53]
+PASS  int_0^1 L log t dt = - int_0^1 (V-V(0))/t dt + 4 int_0^1 log t/(1+t) dt   [|difference| = 0.0]
+PASS  int_0^1 [M - (V-V(0))/t] dt = V3(1) - V3(0) = 3339/100   [|difference| = 0.0]
+PASS  {...} = int_0^1 (L log t + M) dt + dG1 - G2(1)   [|difference| = 1.28e-49]
+PASS  int_0^1 (L log t + M) dt - 3339/100 = 4 int_0^1 log t/(1+t) dt   [|difference| = 1.07e-50]
+PASS  int_0^1 log t/(1+t) dt = -pi^2/12   [|difference| = 1.34e-51]
+PASS  S = -pi^2/4   [|difference| = 5.35e-51]
+verify_proof_T_minus1.py: ALL PASS
+
+################################################################################
+### verify_family.py
+################################################################################
+== Part 1: exact identities, symbolic in T
+PASS  256 w - 27 = -(4T-1)^2 (16T^2-40T+27)
+PASS  g(k+1,a) B_{k+1}(a)/B_k(a) = (k+a) s(k+1,a)
+PASS  p(k,0) = p0(k)   (polynomial in k)
+PASS  d/da p(k,a)|_{a=0} = p1(k) + c/k
+PASS  G(1,a) = 9((66T-75)a + 60T - 50)/(25(T-1)^2)
+PASS  dG1 := + d/da G(1,a)|_{a=0} = 27(22T-25)/(25(T-1)^2)
+PASS  g2(k+1) B_{k+1}(0)/B_k(0) = k s2(k+1)
+PASS  4 Q_T(k)/(3(3k-1)(3k-2)) = p2(k) + 1/k + x k s2(k+1) - g2(k)
+PASS  G2(1) = g2(1) x B_1(0) = -18(13T-10)/(5(T-1)^2)
+PASS  Delta = T(1-T)^3 - t(1-t)^3 = (t-T) * cubic = w D
+PASS  Delta(0) = Delta(1) = w,  Delta(T) = 0
+PASS  L = V' + 4/(t-T)
+PASS  V(0) = -2(384T^5-1312T^4+1632T^3-864T^2-2T+135)/(15(T-1)^2)
+PASS  M - (V-V(0))/t = V3' + kappa Delta'/Delta
+PASS  V3(0) = -(11264T^5-41792T^4+57792T^3-35264T^2+2708T+4725)/(75(T-1)^2),  V3(1) = -64T(T-1)(176T-125)/75
+PASS  rational remainder V3(1) - V3(0) + dG1 - G2(1) = 0
+== Part 2: specialisations
+PASS  T = -1: w = -8 and the numerator is Sun's (415k^2-343k+62)h - (581k^2-229k-6)/(4k)
+PASS  T = -1: certificates specialise to those of Theorem 1 (s, p0, p1, c, s2, p2, dG1, G2(1), kappa)
+PASS  T = -1: V, V3 specialise to those of Theorem 1
+PASS  T = 2: w = -2, P_2 = -(77k^2-53k+10), Q_2 = (187k-59)/4 + 3/(2k)
+PASS  T = 2: [summand of Sun (4.23)] + [summand of Sun (4.24)] = -2 [summand of S(2)]
+PASS  T = 2: -6 Li_2(1/2) = 3 log^2 2 - pi^2/2   (using Li_2(1/2) = pi^2/12 - log^2(2)/2)
+PASS  T = i/sqrt3: w = 8/9
+PASS  T = i/sqrt3: Im numerator = -(4 sqrt3/9) [ (95k^2-84k+16) h - 25k + 12 ]
+PASS  T = i/sqrt3: Re numerator = -(1/3) [ (95k^2-59k+6) h - (385k^2-209k+18)/(4k) ]
+== Part 3: numerics
+PASS  T = -1 (Sun's Conjecture 4.23)   S(T) = 3 Li_2(1/T) and int_0^1 log t/(t-T) dt = Li_2(1/T)   [27/(256|w|) = 0.01318, 31 terms, |S-3Li2| = 1.77e-59]
+PASS  T = 2                            S(T) = 3 Li_2(1/T) and int_0^1 log t/(t-T) dt = Li_2(1/T)   [27/(256|w|) = 0.05273, 44 terms, |S-3Li2| = 1.14e-57]
+PASS  T = i/sqrt3                      S(T) = 3 Li_2(1/T) and int_0^1 log t/(t-T) dt = Li_2(1/T)   [27/(256|w|) = 0.1187, 60 terms, |S-3Li2| = 1.32e-56]
+PASS  T = 3                            S(T) = 3 Li_2(1/T) and int_0^1 log t/(t-T) dt = Li_2(1/T)   [27/(256|w|) = 0.004395, 25 terms, |S-3Li2| = 2.33e-60]
+PASS  T = -2                           S(T) = 3 Li_2(1/T) and int_0^1 log t/(t-T) dt = Li_2(1/T)   [27/(256|w|) = 0.001953, 22 terms, |S-3Li2| = 4.67e-61]
+PASS  T = 3/2                          S(T) = 3 Li_2(1/T) and int_0^1 log t/(t-T) dt = Li_2(1/T)   [27/(256|w|) = 0.5625, 219 terms, |S-3Li2| = 2.31e-56]
+PASS  T = -1/2                         S(T) = 3 Li_2(1/T) and int_0^1 log t/(t-T) dt = Li_2(1/T)   [27/(256|w|) = 0.0625, 47 terms, |S-3Li2| = 1.11e-57]
+PASS  T = 1+i                          S(T) = 3 Li_2(1/T) and int_0^1 log t/(t-T) dt = Li_2(1/T)   [27/(256|w|) = 0.07458, 50 terms, |S-3Li2| = 1.09e-57]
+PASS  T = 3i                           S(T) = 3 Li_2(1/T) and int_0^1 log t/(t-T) dt = Li_2(1/T)   [27/(256|w|) = 0.001112, 21 terms, |S-3Li2| = 0.0]
+PASS  T = 1/4+i/10                     S(T) = 3 Li_2(1/T) and int_0^1 log t/(t-T) dt = Li_2(1/T)   [27/(256|w|) = 0.9043, 1232 terms, |S-3Li2| = 9.07e-55]
+PASS  T = 1/2+i/2                      S(T) = 3 Li_2(1/T) and int_0^1 log t/(t-T) dt = Li_2(1/T)   [27/(256|w|) = 0.4219, 147 terms, |S-3Li2| = 2.65e-56]
+PASS  T = 0.11i (near boundary)        S(T) = 3 Li_2(1/T) and int_0^1 log t/(t-T) dt = Li_2(1/T)   [27/(256|w|) = 0.9417, 2082 terms, |S-3Li2| = 8.12e-56]
+PASS  T = 1.43 (near boundary)         S(T) = 3 Li_2(1/T) and int_0^1 log t/(t-T) dt = Li_2(1/T)   [27/(256|w|) = 0.9276, 1656 terms, |S-3Li2| = 4.54e-56]
+PASS  T = -0.085 (near boundary)       S(T) = 3 Li_2(1/T) and int_0^1 log t/(t-T) dt = Li_2(1/T)   [27/(256|w|) = 0.9714, 4317 terms, |S-3Li2| = 4.83e-56]
+PASS  T = -50+20i                      S(T) = 3 Li_2(1/T) and int_0^1 log t/(t-T) dt = Li_2(1/T)   [27/(256|w|) = 1.191e-8, 21 terms, |S-3Li2| = 4.86e-63]
+PASS  T = 1.2                          outside the domain (27/(256|w|) = 10.99 > 1): terms do not tend to 0   [|term_200| = 2.71e+207]
+PASS  T = 1/2                          outside the domain (27/(256|w|) = 1.688 > 1): terms do not tend to 0   [|term_200| = 7.3e+44]
+PASS  Im Li_2(-i sqrt3) = -(pi/6) log 3 - (5 sqrt3/8) K,   Re Li_2(-i sqrt3) = Li_2(-3)/4
+PASS  Corollary (T=2): Sun's (4.23) + (4.24) series sum to 3 log^2 2 - pi^2/2
+PASS     (numerical only, NOT proved here: (4.23) = 3 log^2 2 and (4.24) = -pi^2/2 individually)
+PASS  Corollary (T=i/sqrt3, Im): Sun's (4.19) series = pi log 3/sqrt3 + 15K/4
+PASS  Corollary (T=i/sqrt3, Re): companion series = -2 Li_2(-3)
+verify_family.py: ALL PASS
+
+################################################################################
+### verify_independent.py
+################################################################################
+== exact identities
+PASS  (P+Q)/4 = 249k^2-143k+14 =: P2
+PASS  (E1) P2/(k den) = 7/k + (186k-80)/den
+PASS  (E2) T_{k+1}(a)/T_k(a) = x(k+a)(3k+3)(3k+2)(3k+1)/((4k+a+4)...(4k+a+1))
+PASS  (E3) Gosper step for P(k): numerator/den = q_P(k,a) + [g(k+1,a)T_{k+1}/T_k - g(k,a)], q_P a cubic POLYNOMIAL in k
+PASS        a-denominators of q_P divide Z(a), whose zeros are a = -8/3, -5/3, -4/3, -2/3, -1/3, 1/3, 2/3, 5/3 (none in |a| <= 1/4)
+PASS  (E3) Gosper step for 186k-80: numerator/den = q_L(k,a) + [g(k+1,a)T_{k+1}/T_k - g(k,a)], q_L a cubic POLYNOMIAL in k
+PASS        a-denominators of q_L divide Z(a), whose zeros are a = -8/3, -5/3, -4/3, -2/3, -1/3, 1/3, 2/3, 5/3 (none in |a| <= 1/4)
+PASS  (E4) sigma_j(z) = (z d/dz)^j [z/(1-z)] has Taylor coefficients k^j (k = 1..12, j = 0..3)
+PASS  D = 8 + t(1-t)^3 = -(t+1) C(t);  1 - z(t) = D/8
+PASS  T_1(a) = -(6/8)/((a+1)(a+2)(a+3)(a+4))
+PASS  cP = d/da G^P_1(a)|_0 = -11907/800,  cL = G^L_1(0) = -3159/160
+PASS  (E5) U = A' - 10/(t+1) - 7 C'/C
+PASS  (E6) D'/D = 1/(t+1) + C'/C
+PASS  (E7) -U - 7 D'/D = -A' + 3/(t+1)
+PASS  A(0) = -833/40; (A - A(0))/t has no pole at t = 0
+PASS  (E8) (A - A(0))/t - V - W = A2' - 8 D'/D
+PASS  (E9) A2(1) - A2(0) = 13851/400 = -(cP + cL);  D(0) = D(1) = 8
+PASS  C has no zero in [0,1] (Sturm)
+PASS  certificates_independent.txt (Z, d_P, d_L, q_P, q_L, sigma_j, U, V, W, A, A2) agrees with the re-derived objects
+== numerical confirmation of every intermediate equality (40 digits)
+PASS  (0)  S = -F'(0) - G   [|difference| = 8.02e-51]
+PASS  (1a) Gosper-summed identity (P) at a = 0.13, true Gamma functions   [|difference| = 9.62e-50]
+PASS  (1b) Gosper-summed identity (L) at a = 0.13, true Gamma functions   [|difference| = 2.94e-50]
+PASS  (2a) F'(0) = int log t U + int V - cP   [|difference| = 4.28e-50]
+PASS  (2c) sum_k T_k(0)/k = - int log(D/8)/t   [|difference| = 8.35e-53]
+PASS  (2b) G = 7 sum_k T_k(0)/k + int W - cL   [|difference| = 3.47e-50]
+PASS  (3a) int log(D/8)/t = - int log t D'/D   [|difference| = 8.35e-53]
+PASS  (3c) int log t A' = - int (A-A(0))/t   [|difference| = 0.0]
+PASS  (3d) int [(A-A(0))/t - V - W] = 13851/400   [|difference| = 0.0]
+PASS  (4)  3 int log t/(1+t) = -pi^2/4   [|difference| = 0.0]
+PASS       S = -pi^2/4   [|difference| = 5.35e-51]
+verify_independent.py: ALL PASS
+
+################################################################################
+### ../paper_check.py
+################################################################################
+extracted 52 marked formulas from paper/sun423.tex
+PASS  all 52 expected marked formulas are present, and no others
+== Section 2 (preliminaries)
+PASS  Lemma 2.1(iii): ratio B_{k+1}(a)/B_k(a)
+PASS  Lemma 2.1(v): tau_k(a) = (4k+a) B_k(a)/(3k(3k-1)(3k-2))
+PASS  Lemma 2.1(i): B_k(0) = (k-1)!(3k)!/(4k)! = 1/(k binom(4k,k)), k = 1..30
+PASS  Lemma 2.1(iv): B(1/2,4) = 32/35 and max_{[0,1]} t(1-t)^3 = 27/256 at t = 1/4
+PASS  Lemma 2.2: sigma_0..sigma_3 (Taylor coefficients k^j, k = 1..12; sigma_{j+1} = u sigma_j')
+PASS  Lemma 2.4: zeta(2) - 2 zeta(2)/4 = zeta(2)/2 = pi^2/12
+PASS  Lemma 2.4 numerically: int_0^1 log t/(1+t) dt = -pi^2/12
+PASS  Appendix bounds: int_0^1 t^(-1/4) dt = 4/3, int_0^1 t^(-1/4)|log t| dt = 16/9   (= 1/s and 1/s^2 at s = 3/4)
+== Section 3 (Theorem 1, T = -1), formulas as typeset
+PASS  Delta = -8 - t(1-t)^3 = (t+1)(t^3-4t^2+7t-8); no zero on [0,1]
+PASS  [T=-1] g(k+1,a) B_{k+1}(a)/B_k(a) = (k+a) s(k+1,a)
+PASS  [T=-1] certificate (15)/Step 1: p(k,0) = p0(k)
+PASS  [T=-1] certificate (15)/Step 1: d/da p(k,a)|_0 = p1(k) + c/k
+PASS  [T=-1] p0, p1, p2 are polynomials in k of degree 2
+PASS  [T=-1] G(1,a) = x s(1,a) = typeset value
+PASS  [T=-1] delta = + d/da G(1,a)|_0 = typeset value
+PASS  [T=-1] g2(k+1) B_{k+1}(0)/B_k(0) = k s2(k+1)
+PASS  [T=-1] certificate (18)/Step 1: 4Q/(3(3k-1)(3k-2)) = p2 + 1/k + x k s2(k+1) - g2
+PASS  [T=-1] G2(1) = g2(1) x B_1(0) = x s2(1) = typeset value
+PASS  [T=-1] Delta = D/x, Delta(0) = Delta(1) = 1/x
+PASS  [T=-1] certificate (23)/(27): L = V' + 4/(t - T)
+PASS  [T=-1] V(0) = typeset value (25)/(29)
+PASS  [T=-1] certificate (24)/(28): M - (V-V(0))/t = V3' + kappa Delta'/Delta
+PASS  [T=-1] V3(0), V3(1) = typeset values (25)/(29)
+PASS  [T=-1] rational remainder: V3(1) - V3(0) + delta - G2(1) = 0
+PASS  [T=-1] 1 - c = -356/15, delta - G2(1) = -3339/100, V3(1) - V3(0) = 3339/100, rho = 27/2048
+PASS  [T=-1] (V - V(0))/t has no pole at t = 0
+== Section 4 (Theorem 2, general T), formulas as typeset
+PASS  Delta = T(1-T)^3 - t(1-t)^3 = (t-T)(t^3+(T-3)t^2+(T^2-3T+3)t+(T-1)^3)
+PASS  [general T] g(k+1,a) B_{k+1}(a)/B_k(a) = (k+a) s(k+1,a)
+PASS  [general T] certificate (15)/Step 1: p(k,0) = p0(k)
+PASS  [general T] certificate (15)/Step 1: d/da p(k,a)|_0 = p1(k) + c/k
+PASS  [general T] p0, p1, p2 are polynomials in k of degree 2
+PASS  [general T] G(1,a) = x s(1,a) = typeset value
+PASS  [general T] delta = + d/da G(1,a)|_0 = typeset value
+PASS  [general T] g2(k+1) B_{k+1}(0)/B_k(0) = k s2(k+1)
+PASS  [general T] certificate (18)/Step 1: 4Q/(3(3k-1)(3k-2)) = p2 + 1/k + x k s2(k+1) - g2
+PASS  [general T] G2(1) = g2(1) x B_1(0) = x s2(1) = typeset value
+PASS  [general T] Delta = D/x, Delta(0) = Delta(1) = 1/x
+PASS  [general T] certificate (23)/(27): L = V' + 4/(t - T)
+PASS  [general T] V(0) = typeset value (25)/(29)
+PASS  [general T] certificate (24)/(28): M - (V-V(0))/t = V3' + kappa Delta'/Delta
+PASS  [general T] V3(0), V3(1) = typeset values (25)/(29)
+PASS  [general T] rational remainder: V3(1) - V3(0) + delta - G2(1) = 0
+PASS  256 w - 27 = -(4T-1)^2 (16T^2-40T+27)
+PASS  real roots of 256 T(1-T)^3 = -27 are -0.0830..., 1.4203...
+== Section 4 at T = -1 agrees with Section 3
+PASS  P_T, Q_T, s, p0, p1, c, s2, p2, G(1,a), delta, G2(1), kappa, V(0), V3(0), V3(1) specialise correctly
+PASS  V, V3, Delta specialise correctly
+== Section 5 (specialisations)
+PASS  T = 2: w = -2; typeset numerator of (30) = P_2 h + Q_2
+PASS  T = 2: numerator(Sigma_1) + numerator(Sigma_2) = -2 numerator(30)
+PASS  T = 2: 3 Li_2(1/2) = pi^2/4 - (3/2) log^2 2 and -6 Li_2(1/2) = 3 log^2 2 - pi^2/2
+PASS  T = i/sqrt3: w = 8/9; Im and Re of the numerator as typeset
+PASS  T = i/sqrt3: Re Li2(-i sqrt3) = Li2(-3)/4; Im Li2(-i sqrt3) = -Ti2(sqrt3) = -(pi/6)log 3 - (5 sqrt3/8)K; Cl2 values
+PASS  T = i/sqrt3: multipliers: -3 Ti2 * (-9/(4 sqrt3)) * (8/9) = pi log3/sqrt3 + 15K/4;  (3/4)Li2(-3) * (-3)(8/9) = -2 Li2(-3)
+PASS  numerics: (1) = -pi^2/4;  harmonic-free companion = -3 log 2
+PASS  numerics: (30) = pi^2/4 - (3/2)log^2 2;  Sigma_1 + Sigma_2 = 3 log^2 2 - pi^2/2
+PASS  numerics: (31) = pi log3/sqrt3 + 15K/4;  (32) = -2 Li_2(-3)   [(9/8)^(k-1) normalisation]
+== Appendix A (second derivation), formulas as typeset
+PASS  P_2 = (P + 581k^2-229k-6)/4 and P_2/(k(3k-1)(3k-2)) = 7/k + (186k-80)/((3k-1)(3k-2))
+PASS  (33) for P: q_P is a cubic polynomial in k; denominators divide Z(a); Z has no zero in |a| <= 1/4
+PASS  (33) for L: q_L is a cubic polynomial in k; denominators divide Z(a); Z has no zero in |a| <= 1/4
+PASS  c_P, c_L = typeset values
+PASS  -8 D = (t+1) C
+PASS  (34a) U = A' - 10/(t+1) - 7 C'/C
+PASS  (34b) D'/D = 1/(t+1) + C'/C
+PASS  (34c) (A - A(0))/t - V - W = A2' - 8 D'/D
+PASS  A2(1) - A2(0) = 13851/400 = -(c_P + c_L)
+paper_check.py: ALL PASS -- every certificate formula, as typeset, re-verified
+
+SUMMARY: all scripts passed
+PASS lines: 188    FAIL lines: 0

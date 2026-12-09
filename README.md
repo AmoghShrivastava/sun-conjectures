@@ -1,0 +1,21 @@
+# Proofs of conjectures of Zhi-Wei Sun on series identities
+
+Write-ups, certificates and verification scripts for proofs of conjectural series identities posed by Z.-W. Sun.
+
+| Folder | Result | Source of the conjecture |
+| --- | --- | --- |
+| [`conjecture-4.23/`](conjecture-4.23/) | A series with `binom(4k,k)` and harmonic numbers equal to `-pi^2/4`, plus a one-parameter family `S(T) = 3 Li_2(1/T)` | Conjecture 4.23, eq. (4.25), of [arXiv:2307.03086v10](https://arxiv.org/abs/2307.03086) |
+
+More results (Conjectures 4.21, 4.19, 4.3(i) of the same paper, and the three "type X" series for 1/pi of [arXiv:2603.29973](https://arxiv.org/abs/2603.29973)) are being written up and will be added here.
+
+## Status and caveats (please read)
+
+* The proofs were **found by AI** (Claude, Anthropic) agents directed by the author and **checked by separate AI agents** and computer algebra.
+* They have **not yet been reviewed by a human expert** and are **not formalised** in a proof assistant.
+* Novelty: no prior proofs were found as of 8 December 2026 (papers citing Sun's articles on Google Scholar, arXiv searches, Sun's homepage). That search may have missed something.
+
+Corrections are very welcome: please open an issue.
+
+## License
+
+Code: MIT ([`LICENSE`](LICENSE)). Papers: CC BY 4.0.
