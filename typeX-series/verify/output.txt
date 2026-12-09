@@ -1,0 +1,316 @@
+# Verification run for "Proof of Z.-W. Sun's type X series for 1/pi"
+# Python 3.13.18, sympy 1.14.0, mpmath 1.3.0, python-flint 0.9.0
+# started 2026-12-09 02:13:16 UTC
+
+################################################################################
+### verify_statements.py
+################################################################################
+PASS  T_n(b,c): three-term recurrence agrees with the definition (coefficient extraction) for n <= 40, all six (b,c)
+PASS  (X1): |lhs - rhs| < 1e-60 with 420 exact terms   [|lhs-rhs| = 0.0, first omitted term 2.81e-183, rhs = 5.13388361305619060790251856163223096807273126]
+PASS  (X2): |lhs - rhs| < 1e-60 with 420 exact terms   [|lhs-rhs| = 0.0, first omitted term 1.73e-137, rhs = 72.0091845440280647259603099318958983087118765]
+PASS  (X3): |lhs - rhs| < 1e-60 with 420 exact terms   [|lhs-rhs| = 1.43e-101, first omitted term 5.86e-288, rhs = 1.83407886533560608035440754038155040729007472]
+PASS  (X1) summand equals C(2k,k) P_k(1/7) P_2k(y) (7/76)^k, y^2 = 16/19  (k < 12)
+PASS  (X2) summand equals C(2k,k) P_k(4/5) P_2k(y) (-2/17)^k, y^2 = 49/85  (k < 12)
+PASS  (X3) summand equals C(2k,k) P_k(19/21) P_2k(y) (-21/404)^k, y^2 = 81/101  (k < 12)
+PASS  Theorem 5.1(a): sum a_n (3n+1) (-1/20)^n = 5/(2 pi)   (700 terms)   [2.33e-70]
+PASS  Theorem 5.1(b): sum d_n (n + (3-sqrt3)/6) ((2-sqrt3)/8)^n = (3+sqrt3)/(3 pi)   (500 terms)   [7.14e-102]
+RESULT verify_statements.py: all checks passed
+### wall time for verify_statements.py: 0 s
+
+################################################################################
+### verify_certificates.py
+################################################################################
+verify_certificates.py: symbolic verification of the telescoping certificates (curves A, B)
+PASS  curve A: Lemma 3.1: e_{k+1} = S(k) e_k for explicit Legendre polynomials, k=0..3   [3s]
+PASS  curve A: Lemma 3.1: d/dp e_k = M(k) e_k for explicit Legendre polynomials, k=0..3   [3s]
+PASS  curve A: S(k,p) has no pole at any integer k >= 0   [denominator (k + 1)**2*(k + 2)*(2*k + 3)*(4*p**2 + 1)**2]
+PASS  curve A: M(k,p) is polynomial in k
+PASS  curve A: e_k = O(p^k): z(0)=0 and x, Y regular at p=0   [x(0)=1, Y(0)=1, z=-1 p+...]
+PASS  curve A: (T) certificate file: 4 telescoper coefficients, b_3 = 1
+PASS  curve A: (T) certificate identity  sum_j b_j l_j = c(k+1) S(k) - c(k)  exactly in Q(k,p)   [27s]
+PASS  curve A: (T) c(k,p) is a polynomial in k of degree <= 3
+PASS  curve A: (T) pole order of c at p=0 is <= 3 (so c(K).e_K = O(p^(K-3)))   [order 3]
+PASS  curve A: (T) boundary term c(0).e_0 = 0
+PASS  curve A: (T) direct check  L t_k = c(k+1).e_{k+1} - c(k).e_k  with explicit t_k, k=0..3   [32s]
+PASS  curve A: (T) p^(3-j) b_j regular at p=0 (regular singular point)
+PASS  curve A: (T) indicial polynomial of the telescoper at p=0 is s^3   [s**3]
+PASS  curve A: (T) telescoper annihilates sqrt(A2)*H(u(p)) modulo the classical operator (coefficients of H, theta H, theta^2 H vanish)   [33s]
+PASS  curve A: (T) sqrt(A2)(0) = 1, u(0) = 0
+PASS  curve A: (S) certificate file: 3 telescoper coefficients, b_2 = 1
+PASS  curve A: (S) certificate identity  sum_j b_j l_j = c(k+1) S(k) - c(k)  exactly in Q(k,p)   [58s]
+PASS  curve A: (S) c(k,p) is a polynomial in k of degree <= 3
+PASS  curve A: (S) pole order of c at p=0 is <= 2   [order 2]
+PASS  curve A: (S) boundary term c(0).e_0 = 0
+PASS  curve A: (S) a0, a1, den regular at p=0
+PASS  curve A: (S) p=0 is an ordinary point of f'' + b1 f' + b0 f = 0   [b0(0)=-32, b1(0)=0]
+PASS  curve A: (S) direct check of the telescoping relation with explicit Legendre polynomials, k=0..2   [62s]
+PASS  curve A: (S) f = c0 F + c1 (u/u')(F' - (A2'/2A2) F) - den F_1 is O(p^2)  [exact power series; in fact 0 mod p^59]   [valuation None]
+PASS  curve A: (T) as formal power series:  F - sqrt(A2) H(u) = O(p^60)
+PASS  curve A: (S) as formal power series:  F_1 - sqrt(A2)(c0 H + c1 theta H)(u)/den = O(p^60)
+PASS  curve A: sanity: a deliberately perturbed identity is detected
+PASS  curve A: remark (not used): Taylor coefficients of H agree with sum_j C(n,j)^4 for n < 200
+PASS  curve B: Lemma 3.1: e_{k+1} = S(k) e_k for explicit Legendre polynomials, k=0..3   [69s]
+PASS  curve B: Lemma 3.1: d/dp e_k = M(k) e_k for explicit Legendre polynomials, k=0..3   [69s]
+PASS  curve B: S(k,p) has no pole at any integer k >= 0   [denominator (k + 1)**2*(k + 2)*(2*k + 3)*(64*p**3 + 32*p**2 - 12*p + 1)**2]
+PASS  curve B: M(k,p) is polynomial in k
+PASS  curve B: e_k = O(p^k): z(0)=0 and x, Y regular at p=0   [x(0)=0, Y(0)=1, z=-2 p+...]
+PASS  curve B: (T) certificate file: 4 telescoper coefficients, b_3 = 1
+PASS  curve B: (T) certificate identity  sum_j b_j l_j = c(k+1) S(k) - c(k)  exactly in Q(k,p)   [145s]
+PASS  curve B: (T) c(k,p) is a polynomial in k of degree <= 3
+PASS  curve B: (T) pole order of c at p=0 is <= 3 (so c(K).e_K = O(p^(K-3)))   [order 3]
+PASS  curve B: (T) boundary term c(0).e_0 = 0
+PASS  curve B: (T) direct check  L t_k = c(k+1).e_{k+1} - c(k).e_k  with explicit t_k, k=0..3   [155s]
+PASS  curve B: (T) p^(3-j) b_j regular at p=0 (regular singular point)
+PASS  curve B: (T) indicial polynomial of the telescoper at p=0 is s^3   [s**3]
+PASS  curve B: (T) telescoper annihilates sqrt(A2)*H(u(p)) modulo the classical operator (coefficients of H, theta H, theta^2 H vanish)   [156s]
+PASS  curve B: (T) sqrt(A2)(0) = 1, u(0) = 0
+PASS  curve B: (S) certificate file: 3 telescoper coefficients, b_2 = 1
+PASS  curve B: (S) certificate identity  sum_j b_j l_j = c(k+1) S(k) - c(k)  exactly in Q(k,p)   [234s]
+PASS  curve B: (S) c(k,p) is a polynomial in k of degree <= 3
+PASS  curve B: (S) pole order of c at p=0 is <= 2   [order 2]
+PASS  curve B: (S) boundary term c(0).e_0 = 0
+PASS  curve B: (S) a0, a1, den regular at p=0
+PASS  curve B: (S) p=0 is an ordinary point of f'' + b1 f' + b0 f = 0   [b0(0)=-208, b1(0)=4]
+PASS  curve B: (S) direct check of the telescoping relation with explicit Legendre polynomials, k=0..2   [244s]
+PASS  curve B: (S) f = c0 F + c1 (u/u')(F' - (A2'/2A2) F) - den F_1 is O(p^2)  [exact power series; in fact 0 mod p^59]   [valuation None]
+PASS  curve B: (T) as formal power series:  F - sqrt(A2) H(u) = O(p^60)
+PASS  curve B: (S) as formal power series:  F_1 - sqrt(A2)(c0 H + c1 theta H)(u)/den = O(p^60)
+PASS  curve B: sanity: a deliberately perturbed identity is detected
+PASS  curve B: remark (not used): Taylor coefficients of H agree with Domb numbers for n < 200
+RESULT verify_certificates.py: all checks passed
+### wall time for verify_certificates.py: 246 s
+
+################################################################################
+### verify_modular.py
+################################################################################
+PASS  sanity: q dE2/dq = (E2^2 - E4)/12 and E4^3 - E6^2 = 1728 Delta to O(q^150)
+verify_modular.py: modular identities with valence bounds (q-expansions to O(q^150))
+PASS  level 10: index of Gamma_0(10) is 18
+PASS  level 10: Newman's conditions for the eta quotient t (weight 0, trivial character on Gamma_0(10))
+PASS  level 10: cusps of Gamma_0(10): 4 cusps 1/d (d | 10), widths sum to the index   [widths {'1/1': 10, '1/2': 5, '1/5': 2, '1/10': 1}]
+PASS  level 10: Ligozat: ord t = +1 at oo (=1/10), -1 at 0 (=1/1), 0 at the other cusps  => t is a Hauptmodul   [{'1/1': '-1', '1/2': '0', '1/5': '0', '1/10': '1'}]
+PASS  level 10: Z = sum c_d E2(d tau): sum c_d/d = 0 and sum c_d = 1
+PASS  level 10: (4.7)  theta_q t = Z G(t)   [weight 2, pole order at cusp 0 <= 3: need ord_oo > 6; q-expansion is 0 to O(q^150)]
+PASS  level 10: (4.8)  theta_q Z = E2 Z/6 + Z^2 R(t)   [weight 4, pole order at cusp 0 <= 4: need ord_oo > 10; q-expansion is 0 to O(q^150)]
+PASS  level 10: (4.9)  E4 = Z^2 e4(t)   [weight 4, pole order at cusp 0 <= 6: need ord_oo > 12; q-expansion is 0 to O(q^150)]
+PASS  level 10: (4.10)  j = Nj(t)/(t Dj(t))   [as Delta Nj(t) = E4^3 t Dj(t)]   [weight 12, pole order at cusp 0 <= 18: need ord_oo > 36; q-expansion is 0 to O(q^150)]
+PASS  level 10: W(t) = G(t) X'(t)/X(t)  (so theta_q X = X Z W)
+PASS  level 10: Proposition 4.4(ii): the classical operator annihilates Z as a function of X (exact, in Q(t)[Z,E2])
+PASS  level 10: Proposition 4.4(iii): theta_X Z = (E2/6 + Z R)/W
+PASS  level 10: X = 1 q + O(q^2);  q-expansion cross-check  Z = H(X) to O(q^150)
+PASS  level 10: (4.11)  5 E2(5 tau) - E2(tau) = Z r5(t)   [weight 2, pole order at cusp 0 <= 2: need ord_oo > 5; q-expansion is 0 to O(q^150)]
+PASS  level 10: (4.12)  Psi(t(tau), t(3 tau)) = 0   [function on X_0(30), [Gamma_0(10):Gamma_0(30)] = 4, bidegree (4,4): at most 4*4+4*4 = 32 poles; q-expansion is 0 to O(q^150)]
+PASS  level 10: Psi is symmetric
+PASS  level 10: j = Nj/(t (4t+1)^2 (5t+1)^5), deg Nj = 18: poles of orders 1, 10, 2, 5 at t = 0, oo, -1/4, -1/5 (Nj nonzero at -1/4, -1/5)
+PASS  level 10: Lemma 4.5  t o W_5 = t(1/5)(t - t(1/2))/(t - t(1/5)) = -(5t+1)/(5(4t+1)), an involution preserving X
+PASS  level 10: W_5 = [[5,-3],[10,-5]] has determinant 5 and W_5^2 = -5*Id (a scalar matrix)
+PASS  level 6: index of Gamma_0(6) is 12
+PASS  level 6: Newman's conditions for the eta quotient t (weight 0, trivial character on Gamma_0(6))
+PASS  level 6: cusps of Gamma_0(6): 4 cusps 1/d (d | 6), widths sum to the index   [widths {'1/1': 6, '1/2': 3, '1/3': 2, '1/6': 1}]
+PASS  level 6: Ligozat: ord t = +1 at oo (=1/6), -1 at 0 (=1/1), 0 at the other cusps  => t is a Hauptmodul   [{'1/1': '-1', '1/2': '0', '1/3': '0', '1/6': '1'}]
+PASS  level 6: Z = sum c_d E2(d tau): sum c_d/d = 0 and sum c_d = 1
+PASS  level 6: (4.7)  theta_q t = Z G(t)   [weight 2, pole order at cusp 0 <= 2: need ord_oo > 4; q-expansion is 0 to O(q^150)]
+PASS  level 6: (4.8)  theta_q Z = E2 Z/6 + Z^2 R(t)   [weight 4, pole order at cusp 0 <= 1: need ord_oo > 5; q-expansion is 0 to O(q^150)]
+PASS  level 6: (4.9)  E4 = Z^2 e4(t)   [weight 4, pole order at cusp 0 <= 4: need ord_oo > 8; q-expansion is 0 to O(q^150)]
+PASS  level 6: (4.10)  j = Nj(t)/(t Dj(t))   [as Delta Nj(t) = E4^3 t Dj(t)]   [weight 12, pole order at cusp 0 <= 12: need ord_oo > 24; q-expansion is 0 to O(q^150)]
+PASS  level 6: W(t) = G(t) X'(t)/X(t)  (so theta_q X = X Z W)
+PASS  level 6: Proposition 4.4(ii): the classical operator annihilates Z as a function of X (exact, in Q(t)[Z,E2])
+PASS  level 6: Proposition 4.4(iii): theta_X Z = (E2/6 + Z R)/W
+PASS  level 6: X = -1 q + O(q^2);  q-expansion cross-check  Z = H(X) to O(q^150)
+RESULT verify_modular.py: all checks passed
+### wall time for verify_modular.py: 9 s
+
+################################################################################
+### verify_cm.py
+################################################################################
+verify_cm.py: CM evaluations with ball arithmetic (400 bits) and exact algebra
+PASS  tau0 = (1+i)/2 is fixed by [[1,-1],[2,-1]] in SL2(Z), with (2 tau0 - 1)^2 = -1  (=> E2*(tau0) = 0, E2(tau0) = 6/pi)
+PASS  tau0 = (1+i)/2 is SL2(Z)-equivalent to i:  -1/(tau0 - 1) - 1 = i  (=> j(tau0) = 1728)
+PASS  tau0 = (5+i sqrt15)/10, tau1 = (tau0+1)/3:  W_5(tau1) = tau0 for W_5 = [[5,-3],[10,-5]]
+PASS  tau1 = g(5 tau0 - 2) for g = [[1,-1],[2,-1]], with (2(5 tau0 - 2) - 1)^2 = -15  (=> E2*(tau1) = -15 E2*(5 tau0))
+PASS  Im(tau1) = Im(tau0)/3 and Re(tau0) = Re(tau1) = 1/2
+PASS  ball check: E2((1+i)/2) - 6/pi contains 0   [radius [9.91e-81 +/- 1.56e-84]]
+PASS  (a) level 10, tau0=(1+i)/2: t(tau0) as a root of Nj - 1728 t Dj: exactly one of the 4 irreducible factors can vanish on the ball (radius [7.42e-85 +/- 2.81e-88])   [100*t**2 + 30*t + 1]
+PASS  (a) level 10, tau0=(1+i)/2: t(tau0) as a root of Nj - 1728 t Dj: the ball contains exactly one real root of that factor   [-3/20 + sqrt(5)/20]
+PASS  (a) level 10, tau0=(1+i)/2: t(tau0) = -3/20 + sqrt(5)/20
+PASS  (a) level 10, tau0=(1+i)/2: X0 = -1/20
+PASS  (a) level 10, tau0=(1+i)/2: W0 = 6/5 (nonzero)
+PASS  (a) level 10, tau0=(1+i)/2: lambda = -R0/W0 = 1/3   [R0 = -2/5]
+PASS  (a) level 10, tau0=(1+i)/2: 1/(2 y W0) = 5/6, i.e. theta H + lambda H = (5/6)/pi at X0
+PASS  (a) level 10, tau0=(1+i)/2: ball check: Z(tau0) is nonzero   [[0.9316916208323491681295846 +/- 4.92e-26]]
+PASS  (a) level 10, tau0=(1+i)/2: ball check: (E2/6 + Z R(t))/W(t) + lambda Z - rho/pi contains 0   [radius [1.94e-81 +/- 8.51e-85]]
+PASS  (b) level 6, tau0=(1+i)/2: t(tau0) as a root of Nj - 1728 t Dj: exactly one of the 2 irreducible factors can vanish on the ball (radius [1.14e-84 +/- 7.53e-88])   [216*t**2 + 36*t + 1]
+PASS  (b) level 6, tau0=(1+i)/2: t(tau0) as a root of Nj - 1728 t Dj: the ball contains exactly one real root of that factor   [-1/12 + sqrt(3)/36]
+PASS  (b) level 6, tau0=(1+i)/2: t(tau0) = -1/12 + sqrt(3)/36
+PASS  (b) level 6, tau0=(1+i)/2: X0 = 1/4 - sqrt(3)/8
+PASS  (b) level 6, tau0=(1+i)/2: W0 = 3/2 - sqrt(3)/2 (nonzero)
+PASS  (b) level 6, tau0=(1+i)/2: lambda = -R0/W0 = 1/2 - sqrt(3)/6   [R0 = -1 + sqrt(3)/2]
+PASS  (b) level 6, tau0=(1+i)/2: 1/(2 y W0) = sqrt(3)/3 + 1, i.e. theta H + lambda H = (sqrt(3)/3 + 1)/pi at X0
+PASS  (b) level 6, tau0=(1+i)/2: ball check: Z(tau0) is nonzero   [[1.180721641431191166530573 +/- 1.24e-25]]
+PASS  (b) level 6, tau0=(1+i)/2: ball check: (E2/6 + Z R(t))/W(t) + lambda Z - rho/pi contains 0   [radius [3.33e-81 +/- 2.42e-84]]
+PASS  (c) level 10, tau0=(5+i sqrt15)/10: ball check: t(tau1) - mu5(t(tau0)) contains 0   [radius [5.70e-22 +/- 2.80e-26]]
+      numerator of Psi(mu5(t), t) = -(5*t**2 + 5*t + 1)*(80*t**2 + 20*t + 1)*(400*t**4 + 300*t**3 + 95*t**2 + 15*t + 1)
+PASS  (c) level 10, tau0=(5+i sqrt15)/10: t(tau0) as a root of Psi(mu5(t), t): exactly one of the 3 irreducible factors can vanish on the ball (radius [8.49e-66 +/- 2.38e-69])   [80*t**2 + 20*t + 1]
+PASS  (c) level 10, tau0=(5+i sqrt15)/10: t(tau0) as a root of Psi(mu5(t), t): the ball contains exactly one real root of that factor   [-1/8 + sqrt(5)/40]
+PASS  (c) level 10, tau0=(5+i sqrt15)/10: t(tau0) = (-5+sqrt5)/40
+PASS  (c) level 10, tau0=(5+i sqrt15)/10: a = t(tau1) = mu5(t(tau0)) = (-5-sqrt5)/40 and Psi(a,b) = 0 exactly
+PASS  (c) level 10, tau0=(5+i sqrt15)/10: Psi_a(a,b) = 3(1+sqrt5)/640 != 0 and da/db = (3-sqrt5)/2 != 0
+PASS  (c) level 10, tau0=(5+i sqrt15)/10: G(a), G(b) finite and nonzero   [G(a) = -1/24 + sqrt(5)/120, G(b) = -1/24 - sqrt(5)/120]
+PASS  (c) level 10, tau0=(5+i sqrt15)/10: m = Z(tau0)/Z(tau1) = 1/3 exactly
+PASS  (c) level 10, tau0=(5+i sqrt15)/10: kappa = E2*(tau0)/Z(tau0) = (2 sqrt5 - 4)/3 exactly
+PASS  (c) level 10, tau0=(5+i sqrt15)/10: X0 = -1/9
+PASS  (c) level 10, tau0=(5+i sqrt15)/10: W0 = 5 sqrt5/9, R0 = 2/9 - sqrt5/3
+PASS  (c) level 10, tau0=(5+i sqrt15)/10: lambda = -(kappa/6 + R0)/W0 = 2/5
+PASS  (c) level 10, tau0=(5+i sqrt15)/10: 1/(2 y W0) = 3 sqrt3/5, i.e. theta H + (2/5) H = 3 sqrt3/(5 pi) at X0 = -1/9
+PASS  (c) level 10, tau0=(5+i sqrt15)/10: ball check: Z(tau0), Z(tau1) nonzero   [Z(tau0) = [0.897650577903185 +/- 3.48e-16], Z(tau1) = [2.69295173370955 +/- 3.96e-15]]
+PASS  (c) level 10, tau0=(5+i sqrt15)/10: ball check: 3 Z(tau0)/Z(tau1) - 1 contains 0   [radius [8.56e-20 +/- 2.79e-23]]
+PASS  (c) level 10, tau0=(5+i sqrt15)/10: ball check: (E2(tau0) - 3/(pi y))/Z(tau0) - (2 sqrt5-4)/3 contains 0   [radius [7.42e-62 +/- 1.13e-66]]
+PASS  (c) level 10, tau0=(5+i sqrt15)/10: ball check: (E2/6 + Z R(t))/W(t) + (2/5) Z - 3 sqrt3/(5 pi) contains 0   [radius [1.37e-62 +/- 4.19e-65]]
+      path enclosures along tau = 1/2 + iy  (q = -s, s = exp(-2 pi y))
+PASS  (c) path: level 10, -0.1113 < X(1/2+iy) < 0.0001 (inside (-1/4, 1/16)) for all y >= sqrt15/10   [s in [0, 0.087732], 4000 subintervals: X in [-0.111213, 2.16696e-09]; required: inside (-0.1113, 0.0001)]
+PASS  (a) path: level 10, -0.0501 < X(1/2+iy) < 0.0001 (inside |X| < 1/16) for all y >= 1/2   [s in [0, 0.043214], 2000 subintervals: X in [-0.0500246, 2.10301e-09]; required: inside (-0.0501, 0.0001)]
+PASS  (b) path: level 6, -0.0001 < X(1/2+iy) < 0.0336 (inside |X| < 1/16) for all y >= 1/2   [s in [0, 0.043214], 2000 subintervals: X in [-2.10258e-09, 0.0335065]; required: inside (-0.0001, 0.0336)]
+RESULT verify_cm.py: all checks passed
+### wall time for verify_cm.py: 14 s
+
+################################################################################
+### verify_assembly.py
+################################################################################
+verify_assembly.py: exact assembly of the three series
+PASS  (X3): (x, y^2, z) = (19/21, 81/101, -21/404) = point eps = 1/20 of curve A
+PASS  (X2): (x, y^2, z) = (4/5, 49/85, -2/17) = point eps = 1/9 of curve A
+PASS  (X1): (x, y^2, z) = (1/7, 16/19, 7/76), and (-x, y^2, -z) = point X = (2-sqrt3)/8 of curve B   [(-1/7, 16/19, -7/76)]
+PASS  curve A at eps = 1/n: x = (n-1)/(n+1), y^2 = (n-2)^2/(n^2+4), z = -(n+1)/(n^2+4)
+PASS  (X3): 16 F_1 + 3 F is a multiple of (theta H + lambda H), lambda = 1/3   [multiplier = 86*sqrt(101)/125]
+PASS  (X3): multiplier * rho/pi equals the right-hand side 43*sqrt(101)/(75*pi)  (difference of squares is 0, both positive)   [value = 1.83407886533560608035440754038]
+PASS  (X2): 585 F_1 + 136 F is a multiple of (theta H + lambda H), lambda = 2/5   [multiplier = 425*sqrt(85)/18]
+PASS  (X2): multiplier * rho/pi equals the right-hand side 85*sqrt(255)/(6*pi)  (difference of squares is 0, both positive)   [value = 72.0091845440280647259603099319]
+PASS  (X1): 24 F_1 + 5 F is a multiple of (theta H + lambda H), lambda = 1/2 - sqrt(3)/6   [multiplier = sqrt(-3 + 2*sqrt(3))*(5*sqrt(57) + 12*sqrt(19))/6]
+PASS  (X1): multiplier * rho/pi equals the right-hand side sqrt(4560 + 2774*sqrt(3))/(6*pi)  (difference of squares is 0, both positive)   [value = 5.13388361305619060790251856163]
+PASS  curve A on [0, 1/9]: x, Y, z, A2 have no poles   [common denominator (p + 1)*(4*p**2 + 1)]
+      1 - x^2 = 4*p/(p + 1)**2
+      1 - Y   = 4*p/(4*p**2 + 1)
+      1 + 4z  = -(4*p - 1)/(4*p**2 + 1)
+PASS  curve A on [0, 1/9]: -1 <= x <= 1
+PASS  curve A on [0, 1/9]: 0 <= Y <= 1
+PASS  curve A on [0, 1/9]: z <= 0 and 1 + 4z > 0, i.e. 4|z| < 1
+PASS  curve A on [0, 1/9]: the radicand A2 is positive
+PASS  curve A on [0, 249/1000]: x, Y, z, A2 have no poles   [common denominator (p + 1)*(4*p**2 + 1)]
+      1 - x^2 = 4*p/(p + 1)**2
+      1 - Y   = 4*p/(4*p**2 + 1)
+      1 + 4z  = -(4*p - 1)/(4*p**2 + 1)
+PASS  curve A on [0, 249/1000]: -1 <= x <= 1
+PASS  curve A on [0, 249/1000]: 0 <= Y <= 1
+PASS  curve A on [0, 249/1000]: z <= 0 and 1 + 4z > 0, i.e. 4|z| < 1
+PASS  curve A on [0, 249/1000]: the radicand A2 is positive
+PASS  curve B on [0, 17/500]: x, Y, z, A2 have no poles   [common denominator (4*p - 1)*(8*p**2 - 4*p + 1)*(64*p**3 + 32*p**2 - 12*p + 1)]
+      1 - x^2 = (4*p - 1)**2/(8*p**2 - 4*p + 1)**2
+      1 - Y   = 4*p*(4*p - 1)**2/(64*p**3 + 32*p**2 - 12*p + 1)
+      1 + 4z  = (4*p - 1)*(16*p - 1)/(64*p**3 + 32*p**2 - 12*p + 1)
+PASS  curve B on [0, 17/500]: -1 <= x <= 1
+PASS  curve B on [0, 17/500]: 0 <= Y <= 1
+PASS  curve B on [0, 17/500]: z <= 0 and 1 + 4z > 0, i.e. 4|z| < 1
+PASS  curve B on [0, 17/500]: the radicand A2 is positive
+PASS  curve B on [0, 31/500]: x, Y, z, A2 have no poles   [common denominator (4*p - 1)*(8*p**2 - 4*p + 1)*(64*p**3 + 32*p**2 - 12*p + 1)]
+      1 - x^2 = (4*p - 1)**2/(8*p**2 - 4*p + 1)**2
+      1 - Y   = 4*p*(4*p - 1)**2/(64*p**3 + 32*p**2 - 12*p + 1)
+      1 + 4z  = (4*p - 1)*(16*p - 1)/(64*p**3 + 32*p**2 - 12*p + 1)
+PASS  curve B on [0, 31/500]: -1 <= x <= 1
+PASS  curve B on [0, 31/500]: 0 <= Y <= 1
+PASS  curve B on [0, 31/500]: z <= 0 and 1 + 4z > 0, i.e. 4|z| < 1
+PASS  curve B on [0, 31/500]: the radicand A2 is positive
+PASS  (2-sqrt3)/8 < 17/500 < 1/16
+PASS  4|z| at the three points: 8/17 (X2), 21/101 (X3), 7/19 (X1)
+PASS  singular points of the operators: (1-16v)(1+4v) for A, (1-4v)(1-16v) for B (coefficient of theta^3)
+RESULT verify_assembly.py: all checks passed
+### wall time for verify_assembly.py: 1 s
+
+################################################################################
+### ../paper_check.py
+################################################################################
+paper_check.py: extracted 83 marked formulas from paper/sun_typeX.tex
+PASS  all 83 expected marked formulas are present, and no others   [[]]
+== Theorem 1.1 (statements)
+PASS  the three statements (X1)-(X3) are found in the source
+PASS  (X1) as typeset has Sun's parameters ((24, 5, 5776, 1, -12, 8, -3),)
+PASS  (X1): typeset right-hand side agrees numerically with the series (220 terms)   [2.49e-60]
+PASS  (X2) as typeset has Sun's parameters ((585, 136, -7225, 8, -9, 7, -9),)
+PASS  (X2): typeset right-hand side agrees numerically with the series (220 terms)   [6.97e-59]
+PASS  (X3) as typeset has Sun's parameters ((16, 3, -40804, 19, -20, 9, -5),)
+PASS  (X3): typeset right-hand side agrees numerically with the series (220 terms)   [3.11e-61]
+PASS  (2.1): the points (x, y^2, z) of the three series
+== Section 2 (operators, curves, closed forms)
+PASS  (2.2) L_A as typeset = operator used by the scripts
+PASS  (2.3) L_B as typeset = operator used by the scripts
+PASS  Lemma 2.1: recurrence for L_A as typeset follows from the typeset operator
+PASS  Lemma 2.1: typeset recurrence for L_A reproduces the coefficients of H_A (n < 40)
+PASS  Lemma 2.1: recurrence for L_B as typeset follows from the typeset operator
+PASS  Lemma 2.1: typeset recurrence for L_B reproduces the coefficients of H_B (n < 40)
+PASS  Lemma 2.1(ii): leading coefficients (1-16u)(1+4u) and (1-4u)(1-16u)
+PASS  (2.4) curve A: x, Y, z as typeset
+PASS  Theorem 2.3: c_0, c_1, c_2 for curve A as typeset
+PASS  (2.6) curve B: Q, x, Y, z as typeset
+PASS  Theorem 2.4: c_0, c_1, c_2 for curve B as typeset
+PASS  Theorems 2.3/2.4: radicands 1+4eps^2 and Q/(1-4X)
+PASS  (2.5): x_A, Y_A, z_A at eps = 1/n
+PASS  curve A at eps = 1/20 and 1/9 gives the points (X3), (X2); curve B at X_0 = (2-sqrt3)/8 gives (-1/7, 16/19, -7/76); 64 X_0^2 - 32 X_0 + 1 = 0
+PASS  Remark 2.5: both curves lie on y^2 = 1 + 2z(x+1)
+== Section 3 (telescoping)
+PASS  Lemma 3.1 (3.2): the three shift relations as typeset, against explicit Legendre polynomials, k=0..5
+PASS  Lemma 3.1 (3.3): the four derivative relations and alpha_k, beta_k as typeset, against explicit Legendre polynomials, k=0..5
+PASS  Lemma 3.1: entries of S_U, S_V, M_U, M_V as typeset
+PASS  ratio C(2k+2,k+1)/C(2k,k) = 2(2k+1)/(k+1)
+PASS  Proposition 3.3: b_0, b_1, b_2 for curve A as typeset = certificate file cert_A_G.txt
+PASS  Proposition 3.3: Q = 64p^3+32p^2-12p+1
+PASS  Proposition 3.3: b_0, b_1, b_2 for curve B as typeset = certificate file cert_B_G.txt
+PASS  local exponents (curve A): p^(3-j) b_j at 0 equal 0, 1, 3 and s(s-1)(s-2)+3s(s-1)+s = s^3
+PASS  local exponents (curve B): p^(3-j) b_j at 0 equal 0, 1, 3 and s(s-1)(s-2)+3s(s-1)+s = s^3
+PASS  Proposition 3.4: b_0, b_1 for curve A as typeset = certificate file cert_A_sat.txt; regular at p=0
+PASS  Proposition 3.4: curve B: denominators of b_0, b_1 divide the typeset polynomial; b_0(0) = -208, b_1(0) = 4
+PASS  proof of (S_A): the stated expansions, and f = O(p^2)
+PASS  proof of (S_B): the stated expansions, and f = O(p^2)
+PASS  t_1 = 2 z x (3Y-1)/2 is C(2,1) z P_1(x) P_2(y)
+PASS  (3.8): 1-x^2, 1-Y, 1+4z on curve A as typeset
+PASS  (3.9): 1-x^2, 1-Y, 1+4z on curve B as typeset
+PASS  Q - (1-12p+32p^2) = 64p^3 and 1-12p+32p^2 = (1-4p)(1-8p)
+== Section 4 (modular data)
+PASS  level 10: X, G, R, e_4, N_j, D_j, W as typeset = data used by the scripts
+PASS  level 10: W = G X'(t)/X as typeset
+PASS  level 6: X, G, R, e_4, N_j, D_j, W as typeset = data used by the scripts
+PASS  level 6: W = G X'(t)/X as typeset
+PASS  level 10: r_5, mu_5, Psi as typeset = data used by the scripts; Psi symmetric of degree 4 in each variable
+PASS  level 10: eta quotient t and Eisenstein series Z as typeset = data used by the scripts
+PASS  level 10: Lemma 4.1 numbers: sum delta r = 24, sum (N/delta) r = -24, product = 20^2
+PASS  level 6: eta quotient t and Eisenstein series Z as typeset = data used by the scripts
+PASS  level 6: Lemma 4.1 numbers: sum delta r = 24, sum (N/delta) r = -24, product = 72^2
+PASS  Proposition 4.3: the table of pole orders P and valence bounds as typeset = recomputed from the typeset rational functions   [N=10: P=[3, 4, 6, 18, 2] bounds=[6, 10, 12, 36, 5]; N=6: P=[2, 1, 4, 12] bounds=[4, 5, 8, 24]]
+PASS  Lemma 4.5: mu_5 = t(1/5)(t - t(1/2))/(t - t(1/5)) with t(1/5) = -1/4, t(1/2) = -1/5; involution; X o mu_5 = X; N_j nonzero at -1/4, -1/5
+== Section 5 (CM evaluations)
+PASS  (a),(b): factorisations of N_j - 1728 t D_j as typeset
+PASS  (a) level 10: t_0 as typeset is a root of 100*t**2 + 30*t + 1; X_0, W_0, R_0, lambda = -R_0/W_0, 1/(2 y_0 W_0) as typeset
+PASS  (b) level 6: t_0 as typeset is a root of 216*t**2 + 36*t + 1; X_0, W_0, R_0, lambda = -R_0/W_0, 1/(2 y_0 W_0) as typeset
+PASS  Theorem 5.1 (a),(b),(c) as typeset: lambda and right-hand sides
+PASS  (5.2): tau_1 = 1/2 + i sqrt15/30, W_5 tau_1 = tau_0, tau_1 = gamma(5 tau_0 - 2), (2(5 tau_0 - 2) - 1)^2 = -15
+PASS  (c) Step 1: numerator of Psi(mu_5(t), t) as typeset (up to a non-zero constant)
+PASS  (5.3): b is a root of 80t^2+20t+1 and a = mu_5(b)
+PASS  (5.4): X_0 = -1/9, W_0 = 5 sqrt5/9, R_0 = 2/9 - sqrt5/3 as typeset
+PASS  Step 3: Psi(a,b) = 0, Psi_a, da/db, d^2a/db^2 as typeset
+PASS  Step 3: G(a), G(b), R(a), r_5(b) as typeset
+PASS  Step 3: m = G(a)/(3 G(b) da/db) = 1/3 and d log m/db as typeset (from the typeset values)
+PASS  Step 3: kappa from (5.7) and the typeset values = (2 sqrt5 - 4)/3 as typeset
+PASS  Step 3: lambda = -(kappa/6 + R_0)/W_0 = 2/5 and 1/(2 y_0 W_0) = 3 sqrt3/5 as typeset
+PASS  quoted numerical values Z = 0.9316..., 1.1807..., 0.8976..., 2.6929...   [['0.93169162', '1.1807216', '0.89765058', '2.6929517']]
+PASS  Lemma 5.2: quoted enclosure bounds occur in the source
+== Section 6 (assembly)
+PASS  (X3): sqrt(1+4 eps^2), c_0, c_1, c_2, the coefficients 172/25 and 172/75 as typeset
+PASS  (X3): multiplier and final value as typeset
+PASS  (X2): sqrt(1+4 eps^2), c_0, c_1, c_2, the coefficients 425/2 and 85 as typeset
+PASS  (X2): multiplier and final value as typeset
+PASS  (X1): Q/(1-4X_0) as typeset; 24 F_1 + 5 F = sqrt(.)(5+4 sqrt3)(theta H + lambda H)
+PASS  (X1): final value: square equals 38(120+73 sqrt3)/(36 pi^2), positive
+PASS  (1.2), (1.3) as typeset: 5/(2 pi), lambda = (3-sqrt3)/6, argument (2-sqrt3)/8, value (3+sqrt3)/(3 pi)
+RESULT paper_check.py: all checks passed
+### wall time for ../paper_check.py: 5 s
+
+SUMMARY: all scripts passed
+PASS lines: 249    FAIL lines: 0

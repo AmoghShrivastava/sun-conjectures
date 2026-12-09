@@ -1,0 +1,1223 @@
+% Proof of Z.-W. Sun's type X series for 1/pi
+%
+% NOTE ON THE "%%CHECK name ... %%END" COMMENT LINES.
+% Every formula of this file that carries data used in the proofs is enclosed between such a pair of
+% comment lines.  The script ../paper_check.py extracts the TeX source between the markers, converts
+% it to a computer-algebra expression and re-verifies it, exactly as typeset here, against the
+% certificate files and the exact computations.  The markers are TeX comments and do not affect the output.
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\tq}{\theta_q}
+\newcommand{\sm}[4]{\bigl(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\bigr)}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+
+\begin{document}
+
+\title[Sun's type X series for $1/\pi$]{Proof of Z.-W. Sun's type X series for $1/\pi$}
+
+\author{Amogh Shrivastava}
+\address{Purdue University, West Lafayette, Indiana, USA}
+
+\date{8 December 2026}
+
+\subjclass[2020]{Primary 11Y60, 33C45; Secondary 11F03, 11F11, 33F10, 05A19}
+\keywords{Series for $1/\pi$, Legendre polynomials, central trinomial coefficients, creative telescoping, modular forms, complex multiplication}
+
+\begin{abstract}
+We prove the three ``type X'' series for $1/\pi$ conjectured by Zhi-Wei Sun in March 2026
+(Conjecture~2.1 of \emph{Various conjectural series identities}), for instance
+\[
+\sum_{k\ge0}\frac{16k+3}{(-202^2)^k}\binom{2k}{k}T_k(19,-20)T_{2k}(9,-5)=\frac{43\sqrt{101}}{75\pi},
+\]
+where $T_n(b,c)$ is the coefficient of $x^n$ in $(x^2+bx+c)^n$.
+In terms of Legendre polynomials the summands are $\binom{2k}{k}P_k(x)P_{2k}(y)z^k$.
+We exhibit two rational curves in the $(x,y^2,z)$-space on which the generating function of these
+products, and a companion series carrying the factor~$k$, reduce to a classical modular form of level $10$,
+respectively $6$, and to its derivative; these reductions are proved by creative telescoping with explicit
+certificates. Sun's three series then follow from three Ramanujan-type evaluations at CM points, one of which
+lies outside the disc of convergence of the classical series and is reached by analytic continuation.
+The proofs are computer-assisted; all certificates and verification scripts are provided.
+The proofs were found and checked by AI systems and have not yet been reviewed by a human expert; see
+Section~\ref{sec:ai}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For integers $b,c$ and $n\ge 0$ let $T_n(b,c)$ denote the coefficient of $x^n$ in $(x^2+bx+c)^n$
+(a generalised central trinomial coefficient). Since 2011 Z.-W.~Sun has discovered several families
+(``types'') of conjectural series for $1/\pi$ whose summands involve the numbers $T_n(b,c)$; see \cite{Sun14}.
+Many series of the earlier types were proved by means of generating functions of Legendre
+polynomials and modular forms, see Chan--Wan--Zudilin \cite{CWZ}, Wan--Zudilin \cite{WZ}, Zudilin \cite{Zud}
+and Wang--Yang \cite{WY}.
+In \cite[Conjecture~2.1]{Sun} Sun introduced a new type, which he calls \emph{type X}, consisting of
+three series whose summands contain the product $\binom{2k}{k}T_k(b,c)T_{2k}(b_*,c_*)$.
+According to \cite{Sun}, the first two were found on 18 March 2026 and the third on 20 March 2026;
+in the slides of a talk given in Graz in May 2026 Sun remarked that ``these conjectural identities look quite
+challenging''. The purpose of this paper is to prove them.
+
+\begin{theorem}[Sun's type X series]\label{thm:main}
+We have
+\begin{align}
+\sum_{k=0}^{\infty}\frac{24k+5}{(76^2)^k}\binom{2k}{k}T_k(1,-12)T_{2k}(8,-3)&=
+%%CHECK rhsX1
+\frac{\sqrt{38(120+73\sqrt{3})}}{6\pi}
+%%END
+,\tag{X1}\label{X1}\\
+\sum_{k=0}^{\infty}\frac{585k+136}{(-85^2)^k}\binom{2k}{k}T_k(8,-9)T_{2k}(7,-9)&=
+%%CHECK rhsX2
+\frac{85\sqrt{255}}{6\pi}
+%%END
+,\tag{X2}\label{X2}\\
+\sum_{k=0}^{\infty}\frac{16k+3}{(-202^2)^k}\binom{2k}{k}T_k(19,-20)T_{2k}(9,-5)&=
+%%CHECK rhsX3
+\frac{43\sqrt{101}}{75\pi}
+%%END
+.\tag{X3}\label{X3}
+\end{align}
+\end{theorem}
+
+\subsection*{Outline of the proof}
+Let $P_n$ denote the $n$-th Legendre polynomial. With $d=b^2-4c$ one has $T_n(b,c)=d^{n/2}P_n(b/\sqrt d)$,
+so the three series are special values of
+\begin{equation}\label{eq:FF1}
+F(x,y,z):=\sum_{k=0}^\infty\binom{2k}{k}P_k(x)P_{2k}(y)z^k,\qquad
+F_1(x,y,z):=\sum_{k=0}^\infty k\binom{2k}{k}P_k(x)P_{2k}(y)z^k,
+\end{equation}
+which depend on $y$ only through $Y:=y^2$. The proof has three parts.
+
+\smallskip\noindent
+\emph{(1) Reduction on two rational curves} (Sections~\ref{sec:reduction} and~\ref{sec:telescoping}).
+We give two rational curves $\varepsilon\mapsto(x,Y,z)$ (curve~$A$) and $X\mapsto(x,Y,z)$ (curve~$B$), such that
+on curve~$A$ the function $F$ equals $\sqrt{1+4\varepsilon^2}\,H_A(-\varepsilon)$, where $H_A$ is the holomorphic solution of the
+third-order differential equation attached to the numbers $\sum_j\binom nj^4$, and on curve~$B$ it
+equals an algebraic factor times $H_B(X)$, where $H_B$ is the holomorphic solution of the differential equation of
+the Domb numbers (Theorems~\ref{thm:A} and~\ref{thm:B}). On both curves $F_1$ is an explicit
+combination of $H$ and its derivative. The points \eqref{X3} and \eqref{X2} lie on curve $A$
+($\varepsilon=1/20$ and $\varepsilon=1/9$), the point \eqref{X1} lies on curve~$B$. These four identities are proved by
+creative telescoping in the parameter of the curve: we give explicit linear differential operators
+(telescopers) and explicit rational certificates, and all conditions needed to conclude (boundary terms, local exponents,
+initial values, convergence) are verified.
+
+\smallskip\noindent
+\emph{(2) Modular parametrisation} (Section~\ref{sec:modular}). $H_A$ and $H_B$ are parametrised by a
+Hauptmodul and a weight two Eisenstein series on $\Gamma_0(10)$ and $\Gamma_0(6)$. We give a self-contained proof with explicit valence bounds.
+
+\smallskip\noindent
+\emph{(3) CM evaluations} (Section~\ref{sec:cm}). We evaluate $\theta H+\lambda H$ at the three relevant
+arguments: at $\tau_0=(1+i)/2$ for both levels, and at $\tau_0=(5+i\sqrt{15})/10$ for level~$10$. The last one
+requires the modular equation of degree~$3$, the Atkin--Lehner involution $W_5$, and an analytic continuation
+of $H_A$ beyond its disc of convergence, which is controlled by certified interval arithmetic.
+
+\smallskip
+In terms of classical series, Theorems~\ref{thm:A} and~\ref{thm:B} show that \eqref{X3} is equivalent to the level $10$ series
+\begin{equation}\label{eq:cooper}
+\sum_{n=0}^\infty\Bigl(\sum_{j=0}^n\binom nj^4\Bigr)\frac{3n+1}{(-20)^n}=\frac{5}{2\pi}
+\end{equation}
+of Cooper \cite[Theorem~5.2]{Cooper}, and that \eqref{X1} is equivalent to the evaluation
+\begin{equation}\label{eq:dombseries}
+\sum_{n=0}^\infty D_n\Bigl(n+\frac{3-\sqrt3}{6}\Bigr)\Bigl(\frac{2-\sqrt3}{8}\Bigr)^n=\frac{3+\sqrt3}{3\pi},
+\qquad D_n=\sum_{j=0}^n\binom nj^2\binom{2j}{j}\binom{2n-2j}{n-j},
+\end{equation}
+for the Domb numbers $D_n$; series of this kind go back to Chan--Chan--Liu \cite{CCL}, but we found no reference
+for this particular one and prove it in full. The series \eqref{X2} corresponds to the argument $-1/9$ of the level $10$
+function, where the analogue of \eqref{eq:cooper} diverges. All three evaluations are proved here from scratch
+(Theorem~\ref{thm:cm}), so the paper does not depend on \cite{Cooper} or \cite{CCL}.
+
+\subsection*{Status}
+The proofs are computer-assisted: they rest on exact computations with rational functions, truncated power
+series and algebraic numbers (SymPy \cite{sympy}), and on a few decisions made with rigorous ball
+arithmetic (Arb \cite{arb} through python-flint). They were found by AI systems and checked by a separate AI
+system, and have \emph{not} yet been reviewed by a human expert. Section~\ref{sec:verification} describes the
+verification scripts and Section~\ref{sec:ai} the use of AI and the remaining caveats.
+As of 8 December 2026 we found no prior proof of \eqref{X1}--\eqref{X3}: Sun's paper \cite{Sun} is at version~3 and none of the papers
+citing it that we could locate addresses its Conjecture~2.1.
+
+\section{The two curves and the reduction theorems}\label{sec:reduction}
+
+\subsection{Legendre form of the three series}
+For $d:=b^2-4c>0$ one has $T_n(b,c)=d^{n/2}P_n(b/\sqrt d)$. Hence
+\[
+\frac{1}{m^k}\binom{2k}{k}T_k(b,c)T_{2k}(b_*,c_*)=\binom{2k}{k}P_k(x)P_{2k}(y)z^k,
+\qquad x=\frac{b}{\sqrt d},\quad y^2=\frac{b_*^2}{d_*},\quad z=\frac{\sqrt d\,d_*}{m},
+\]
+where $d_*=b_*^2-4c_*$. For Sun's three series this gives
+\begin{equation}\label{eq:points}
+\begin{aligned}
+\eqref{X1}:&\quad (x,y^2,z)=\Bigl(\tfrac{1}{7},\tfrac{16}{19},\tfrac{7}{76}\Bigr),&\qquad
+\eqref{X2}:&\quad (x,y^2,z)=\Bigl(\tfrac{4}{5},\tfrac{49}{85},-\tfrac{2}{17}\Bigr),\\
+\eqref{X3}:&\quad (x,y^2,z)=\Bigl(\tfrac{19}{21},\tfrac{81}{101},-\tfrac{21}{404}\Bigr).
+\end{aligned}
+\end{equation}
+Since $P_k(-x)(-z)^k=P_k(x)z^k$, the point for \eqref{X1} may be replaced by $(-\frac17,\frac{16}{19},-\frac{7}{76})$.
+With the notation \eqref{eq:FF1}, the left-hand sides of \eqref{X1}, \eqref{X2}, \eqref{X3} are
+$24F_1+5F$, $585F_1+136F$ and $16F_1+3F$ at these points.
+
+\subsection{Two differential operators}
+Write $\theta=u\,\frac{\dd}{\dd u}$ and consider the operators
+\begin{align}
+\cL_A&:=
+%%CHECK LA
+\theta^{3}-2u(2\theta+1)(3\theta^{2}+3\theta+1)-4u^{2}(\theta+1)(4\theta+3)(4\theta+5)
+%%END
+,\label{eq:LA}\\
+\cL_B&:=
+%%CHECK LB
+\theta^{3}-2u(2\theta+1)(5\theta^{2}+5\theta+2)+64u^{2}(\theta+1)^{3}
+%%END
+.\label{eq:LB}
+\end{align}
+
+\begin{lemma}\label{lem:H}
+Let $\cL\in\{\cL_A,\cL_B\}$.
+\begin{enumerate}
+\item[(i)] There is a unique power series $H=\sum_{n\ge0}a_nu^n$ with $a_0=1$ and $\cL H=0$; every formal
+Laurent series $f\in\C((u))$ with $\cL f=0$ is a constant multiple of $H$.
+The coefficients are the integers determined by $a_0=1$, $a_{-1}=0$ and, for $n\ge1$,
+\begin{align*}
+n^3a_n&=
+%%CHECK recA
+2(2n-1)(3n^{2}-3n+1)a_{n-1}+4(n-1)(4n-5)(4n-3)a_{n-2}
+%%END
+&&\text{for }\cL_A,\\
+n^3a_n&=
+%%CHECK recB
+2(2n-1)(5n^{2}-5n+2)a_{n-1}-64(n-1)^{3}a_{n-2}
+%%END
+&&\text{for }\cL_B.
+\end{align*}
+We write $H_A$ and $H_B$ for these two series.
+\item[(ii)] $H_A$ and $H_B$ converge for $|u|<\frac1{16}$. Moreover $H_A$ extends to a holomorphic function on the simply connected
+domain $\Omega_A:=\C\setminus\bigl((-\infty,-\frac14]\cup[\frac1{16},\infty)\bigr)$, and $\cL_AH_A=0$ there.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) For $f=\sum_{n\ge v}f_nu^n$ the coefficient of $u^n$ in $\cL f$ is $n^3f_n$ minus a combination of
+$f_{n-1},f_{n-2}$, namely the displayed recurrences. For $n=v$ this gives $v^3f_v=0$, so $v=0$, and then
+all $f_n$ are determined by $f_0$. Integrality of the $a_n$ is not needed in the sequel.
+
+(ii) Written in terms of $\dd/\dd u$, the leading coefficient of $\cL_A$ is $u^3(1-12u-64u^2)=u^3(1-16u)(1+4u)$ and that of
+$\cL_B$ is $u^3(1-20u+64u^2)=u^3(1-4u)(1-16u)$. Thus $u=0$ is a regular singular point, the other finite singular
+points are $\frac1{16},-\frac14$ for $\cL_A$ and $\frac1{16},\frac14$ for $\cL_B$, and by the theorem of Fuchs and Frobenius the formal solution $H$
+converges up to the nearest one. The domain $\Omega_A^-:=\C\setminus\bigl((-\infty,-\frac14]\cup[0,\infty)\bigr)$ is simply connected and contains
+no singular point of $\cL_A$, so the solution $H_A$, given on the connected set $\Omega_A^-\cap\{|u|<\frac1{16}\}$, extends uniquely to a holomorphic
+solution on $\Omega_A^-$; together with the series on the disc this defines $H_A$ on $\Omega_A=\Omega_A^-\cup\{|u|<\frac1{16}\}$.
+\end{proof}
+
+\begin{remark}\label{rem:classical}
+It is classical that $H_A(u)=\sum_n\bigl(\sum_j\binom nj^4\bigr)u^n$ and $H_B(u)=\sum_nD_nu^n$ with the Domb numbers $D_n$ of
+\eqref{eq:dombseries}; see \cite{Cooper} and \cite{CCL}. These descriptions of the coefficients (i.e.\ the recurrences for the two
+binomial sums) are \emph{not used} in this paper: everything below refers to $H_A$, $H_B$ as defined in Lemma~\ref{lem:H}.
+They are only needed to read \eqref{eq:cooper} and \eqref{eq:dombseries} as statements about binomial sums.
+\end{remark}
+
+\subsection{Curve A}
+For a parameter $\varepsilon$ put
+\begin{equation}\label{eq:curveA}
+x_A:=
+%%CHECK xA
+\frac{1-\varepsilon}{1+\varepsilon}
+%%END
+,\qquad Y_A:=
+%%CHECK YA
+\frac{(1-2\varepsilon)^{2}}{1+4\varepsilon^{2}}
+%%END
+,\qquad z_A:=
+%%CHECK zA
+-\frac{\varepsilon(1+\varepsilon)}{1+4\varepsilon^{2}}
+%%END
+.
+\end{equation}
+
+\begin{theorem}[Curve $A$]\label{thm:A}
+For every real $\varepsilon$ with $0\le\varepsilon<\frac14$ the two series \eqref{eq:FF1} converge absolutely at
+$(x,y^2,z)=(x_A,Y_A,z_A)$, and
+\begin{align}
+F&=\sqrt{1+4\varepsilon^2}\;H_A(-\varepsilon),\tag{$T_A$}\label{TA}\\
+F_1&=\sqrt{1+4\varepsilon^2}\;\frac{c_0\,H_A(-\varepsilon)+c_1\,(\theta H_A)(-\varepsilon)}{c_2},\tag{$S_A$}\label{SA}
+\end{align}
+where
+\[
+c_0:=
+%%CHECK c0A
+-2\varepsilon(6\varepsilon+5)
+%%END
+,\qquad c_1:=
+%%CHECK c1A
+5+4\varepsilon-16\varepsilon^{2}
+%%END
+,\qquad c_2:=
+%%CHECK c2A
+10(1+4\varepsilon)
+%%END
+.
+\]
+Here $H_A$ is the holomorphic function on $\Omega_A\supset(-\frac14,0]$ of Lemma~\ref{lem:H} and $\theta H_A=u\,H_A'(u)$.
+\end{theorem}
+
+For $\varepsilon=1/n$ with an integer $n\ge5$ and in Sun's notation, \eqref{TA} reads
+\begin{equation}\label{eq:TAsun}
+\sum_{k=0}^\infty\frac{\binom{2k}{k}T_k(n-1,-n)\,T_{2k}(n-2,-n)}{\bigl(-(n^2+4)^2\bigr)^k}=\frac{\sqrt{n^2+4}}{n}\,H_A\Bigl(-\frac1n\Bigr),
+\end{equation}
+because $x_A=\frac{n-1}{n+1}$, $Y_A=\frac{(n-2)^2}{n^2+4}$ and $z_A=-\frac{n+1}{n^2+4}$ at $\varepsilon=\frac1n$. The points \eqref{X3} and \eqref{X2} of
+\eqref{eq:points} are $\varepsilon=\frac1{20}$ and $\varepsilon=\frac19$ (note that $T_{2k}(18,-20)=4^kT_{2k}(9,-5)$). For $n>16$ the right-hand side
+of \eqref{eq:TAsun} is the convergent series $\frac{\sqrt{n^2+4}}{n}\sum_ja_j(-n)^{-j}$; for $5\le n\le16$, in particular for $n=9$, it involves the
+analytic continuation of $H_A$.
+
+\subsection{Curve B}
+For a parameter $X$ put
+\begin{equation}\label{eq:curveB}
+\begin{gathered}
+Q:=
+%%CHECK QB
+64X^{3}+32X^{2}-12X+1
+%%END
+,\\
+x_B:=
+%%CHECK xB
+\frac{4X(2X-1)}{8X^{2}-4X+1}
+%%END
+,\qquad Y_B:=
+%%CHECK YB
+\frac{(8X-1)^{2}}{Q}
+%%END
+,\qquad z_B:=
+%%CHECK zB
+-\frac{2X(8X^{2}-4X+1)}{Q}
+%%END
+.
+\end{gathered}
+\end{equation}
+
+\begin{theorem}[Curve $B$]\label{thm:B}
+For every real $X$ with $0\le X<\frac1{16}$ the two series \eqref{eq:FF1} converge absolutely at
+$(x,y^2,z)=(x_B,Y_B,z_B)$, and
+\begin{align}
+F&=\sqrt{\frac{Q}{1-4X}}\;H_B(X),\tag{$T_B$}\label{TB}\\
+F_1&=\sqrt{\frac{Q}{1-4X}}\;\frac{c_0\,H_B(X)+c_1\,(\theta H_B)(X)}{c_2},\tag{$S_B$}\label{SB}
+\end{align}
+where now
+\[
+c_0:=
+%%CHECK c0B
+8X(24X^{2}-3X-1)
+%%END
+,\qquad c_1:=
+%%CHECK c1B
+2(4X-1)(6X-1)
+%%END
+,\qquad c_2:=
+%%CHECK c2B
+3(1-4X)(64X^{2}+1)
+%%END
+.
+\]
+\end{theorem}
+
+At $X=X_0:=\frac{2-\sqrt3}{8}$, a root of $64X^2-32X+1$, one finds $(x_B,Y_B,z_B)=(-\frac17,\frac{16}{19},-\frac7{76})$,
+which is the point \eqref{X1}.
+
+\begin{remark}[How the curves were found]\label{rem:found}
+Both curves lie on the surface $y^2=1+2z(x+1)$, as one checks directly from \eqref{eq:curveA} and \eqref{eq:curveB}, and so do
+Sun's three points (after $(x,z)\mapsto(-x,-z)$ for \eqref{X1}). Numerical experiments suggest that for generic $(x,y)$ the function
+$F(x,y,\cdot)$ satisfies a differential equation of order $5$, that the order drops to $4$ on this surface, and to $3$ on the two
+curves. These observations guided the search but play no role in the proofs: Theorems~\ref{thm:A} and~\ref{thm:B} are
+proved directly on the parametrised curves.
+\end{remark}
+
+\section{Proof of the reduction theorems by creative telescoping}\label{sec:telescoping}
+
+Throughout this section $p$ denotes the parameter of the curve ($p=\varepsilon$ on curve $A$, $p=X$ on curve $B$),
+$(x,Y,z)\in\Q(p)^3$ is the parametrisation \eqref{eq:curveA} or \eqref{eq:curveB}, and ${}'=\dd/\dd p$. We put
+\[
+(A_2,u):=(1+4p^2,\,-p)\ \text{ on curve }A,\qquad (A_2,u):=\Bigl(\frac{Q}{1-4p},\,p\Bigr)\ \text{ on curve }B,
+\]
+so that the claims $(T)$ read $F=\sqrt{A_2}\,H(u)$. In both cases $x$, $Y$, $z$ are regular at $p=0$, $z(0)=0$, $A_2(0)=1$ and $u/u'=p$.
+
+\subsection{A holonomic basis}
+Recall the classical relations \cite[\S18.9]{DLMF}
+\begin{equation}\label{eq:legendre}
+\begin{aligned}
+(n+1)P_{n+1}(w)&=(2n+1)wP_n(w)-nP_{n-1}(w),\\
+(w^2-1)P_n'(w)&=(n+1)\bigl(P_{n+1}(w)-wP_n(w)\bigr)=n\bigl(wP_n(w)-P_{n-1}(w)\bigr).
+\end{aligned}
+\end{equation}
+For $k\ge0$ let
+\[
+U_k:=P_k(x),\qquad V_k:=P_{2k}(y),\qquad W_k:=yP_{2k+1}(y),
+\]
+which are polynomials in $x$, respectively in $Y=y^2$, hence elements of $\Q(p)$ regular at $p=0$, and let
+\[
+e_k:=\binom{2k}{k}z^k\,\bigl(U_kV_k,\;U_{k+1}V_k,\;U_kW_k,\;U_{k+1}W_k\bigr)^{\!\top}\in\Q(p)^4,\qquad t_k:=\binom{2k}{k}z^kU_kV_k .
+\]
+Thus $t_k$ is the first entry of $e_k$, $F=\sum_kt_k$, $F_1=\sum_kkt_k$, and $e_k=O(p^k)$ at $p=0$.
+
+\begin{lemma}\label{lem:SM}
+For all integers $k\ge0$,
+\begin{equation}\label{eq:shift}
+\begin{gathered}
+U_{k+2}=
+%%CHECK recU
+\frac{(2k+3)xU_{k+1}-(k+1)U_k}{k+2}
+%%END
+,\qquad
+V_{k+1}=
+%%CHECK recV
+\frac{(4k+3)W_k-(2k+1)V_k}{2k+2}
+%%END
+,\\
+W_{k+1}=
+%%CHECK recW
+\frac{(4k+5)YV_{k+1}-(2k+2)W_k}{2k+3}
+%%END
+,
+\end{gathered}
+\end{equation}
+and, with $\alpha_k:=\dfrac{(k+1)x'}{x^2-1}$ and $\beta_k:=\dfrac{(2k+1)Y'}{2Y(Y-1)}$,
+\begin{equation}\label{eq:deriv}
+\begin{aligned}
+U_k'&=\alpha_k(U_{k+1}-xU_k),&\qquad U_{k+1}'&=\alpha_k(xU_{k+1}-U_k),\\
+V_k'&=\beta_k(W_k-YV_k),&\qquad W_k'&=\frac{Y'}{2Y}W_k+\beta_kY(W_k-V_k).
+\end{aligned}
+\end{equation}
+Consequently there are explicit matrices $S(k,p),M(k,p)\in\Q(k,p)^{4\times4}$ with
+\begin{equation}\label{eq:SM}
+e_{k+1}=S(k,p)\,e_k,\qquad e_k'=M(k,p)\,e_k\qquad(k=0,1,2,\dots),
+\end{equation}
+namely, with respect to the ordering of the entries of $e_k$,
+\[
+S=\frac{2(2k+1)z}{k+1}\;S_V\otimes S_U,\qquad M=\frac{kz'}{z}\,I_4+I_2\otimes M_U+M_V\otimes I_2,
+\]
+\begin{gather*}
+S_U=\begin{pmatrix}0&1\\-\frac{k+1}{k+2}&\frac{(2k+3)x}{k+2}\end{pmatrix},\qquad
+S_V=\begin{pmatrix}-\frac{2k+1}{2k+2}&\frac{4k+3}{2k+2}\\[2pt]-\frac{(4k+5)(2k+1)Y}{(2k+2)(2k+3)}&\frac{(4k+5)(4k+3)Y-(2k+2)^2}{(2k+2)(2k+3)}\end{pmatrix},\\
+M_U=\alpha_k\begin{pmatrix}-x&1\\-1&x\end{pmatrix},\qquad
+M_V=\begin{pmatrix}-\beta_kY&\beta_k\\-\beta_kY&\frac{Y'}{2Y}+\beta_kY\end{pmatrix}.
+\end{gather*}
+The entries of $M$ are polynomials in $k$, and the denominator of $S$ is $(k+1)^2(k+2)(2k+3)$ times a polynomial in $p$;
+in particular $S$ and $M$ have no poles at integers $k\ge0$.
+\end{lemma}
+\begin{proof}
+The relations \eqref{eq:shift} are the three-term recurrence in \eqref{eq:legendre} for $n=k+1$ (argument $x$), $n=2k+1$ and $n=2k+2$ (argument $y$,
+the last one multiplied by $y$). The relations \eqref{eq:deriv} follow from the derivative formulas in \eqref{eq:legendre}, the chain rule and $y'=Y'/(2y)$:
+for $U_k$ and $V_k$ one uses the first form (with $n=k$, resp.\ $n=2k$), for $U_{k+1}$ and for $P_{2k+1}(y)$ the second form
+(with $n=k+1$, resp.\ $n=2k+1$). The matrices are a restatement, the scalar factors coming from $\binom{2k+2}{k+1}/\binom{2k}{k}=\frac{2(2k+1)}{k+1}$ and
+$(z^k)'=\frac{kz'}{z}z^k$.
+\end{proof}
+
+For a row vector $r=r(k,p)\in\Q(k,p)^4$ without poles at integers $k\ge 0$ put $\mathsf D r:=\partial_pr+rM$. By \eqref{eq:SM},
+\begin{equation}\label{eq:Dr}
+\bigl(r(k,p)\,e_k\bigr)'=(\mathsf Dr)(k,p)\,e_k\qquad(k=0,1,2,\dots).
+\end{equation}
+
+\subsection{The telescoping principle}
+\begin{lemma}\label{lem:principle}
+Let $\ell_0\in\Q(p)[k]^4$ be a row vector and $\ell_{j+1}:=\mathsf D\ell_j$. Suppose that
+$b_0,\dots,b_{r-1}\in\Q(p)$, $b_r:=1$, and a row vector $c\in\Q(p)[k]^4$ satisfy the identity of rational functions
+\begin{equation}\label{eq:cert}
+\sum_{j=0}^rb_j(p)\,\ell_j(k,p)=c(k+1,p)\,S(k,p)-c(k,p)\qquad\text{in }\Q(k,p)^4,
+\end{equation}
+and that $c(0,p)\,e_0=0$. Then the formal Laurent series $f:=\sum_{k\ge0}\ell_0(k,p)\,e_k\in\Q((p))$ satisfies
+\[
+f^{(r)}+b_{r-1}f^{(r-1)}+\dots+b_0f=0\qquad\text{in }\Q((p)).
+\]
+\end{lemma}
+\begin{proof}
+All objects are polynomial in $k$ except $S$, which has no pole at integers $k\ge0$; so we may specialise \eqref{eq:cert} to an integer $k\ge0$ and multiply by $e_k$
+from the right. By \eqref{eq:SM} and \eqref{eq:Dr} this gives $L(\ell_0(k)e_k)=c(k+1)e_{k+1}-c(k)e_k$ in $\Q(p)$, where $L:=\sum_jb_j\partial_p^j$.
+Summing over $0\le k<K$ and using $c(0)e_0=0$ gives $L\bigl(\sum_{k<K}\ell_0(k)e_k\bigr)=c(K)\,e_K$.
+Let $m$ be an integer such that $p^m\ell_0$, $p^mc$ and all $p^mb_j$ are regular at $p=0$ (as polynomials in $k$ with coefficients in $\Q(p)$).
+Since $e_k=O(p^k)$, the partial sum differs from $f$ by $O(p^{K-m})$, $L$ maps $O(p^{K-m})$ to $O(p^{K-2m-r})$, and $c(K)e_K=O(p^{K-m})$.
+Hence $Lf=O(p^{K-2m-r})$ for every $K$, i.e.\ $Lf=0$.
+\end{proof}
+
+\subsection{The identities $(T)$ as formal power series}
+\begin{proposition}\label{prop:T}
+For each of the two curves there are $b_0,b_1,b_2\in\Q(p)$ and $c\in\Q(p)[k]^4$ of degree $3$ in $k$ which satisfy \eqref{eq:cert} with $r=3$
+and $\ell_0=(1,0,0,0)$, such that $c(0,p)\,e_0=0$. For curve $A$,
+\begin{align*}
+b_0&=
+%%CHECK bAG0
+\frac{2(64p^{6}+2048p^{5}-704p^{4}-1376p^{3}+176p^{2}+38p-1)}{p^{2}(4p-1)(16p+1)(4p^{2}+1)^{3}}
+%%END
+,\\
+b_1&=
+%%CHECK bAG1
+\frac{960p^{6}-64p^{5}-304p^{4}+256p^{3}+472p^{2}-40p-1}{p^{2}(4p-1)(16p+1)(4p^{2}+1)^{2}}
+%%END
+,\\
+b_2&=
+%%CHECK bAG2
+\frac{3(256p^{4}-24p^{3}+128p^{2}-18p-1)}{p(4p-1)(16p+1)(4p^{2}+1)}
+%%END
+,
+\end{align*}
+and for curve $B$, with $Q=64p^3+32p^2-12p+1$,
+\begin{align*}
+b_0&=\frac{32\,n_0}{p(4p-1)^{2}(16p-1)Q^{3}},\qquad b_1=\frac{n_1}{p^{2}(4p-1)^{2}(16p-1)Q^{2}},\\
+n_0&:=
+%%CHECK nBG0
+917504p^{9}-2965504p^{8}+3169280p^{7}-1540096p^{6}+458304p^{5}\\
+&\qquad-101792p^{4}+15472p^{3}-1208p^{2}+24p+1
+%%END
+,\\
+n_1&:=
+%%CHECK nBG1
+1048576p^{9}+655360p^{8}+1220608p^{7}-1664000p^{6}+708096p^{5}\\
+&\qquad-151936p^{4}+19520p^{3}-1600p^{2}+72p-1
+%%END
+,\\
+b_2&=
+%%CHECK bBG2
+\frac{3(4096p^{5}+2944p^{4}-1952p^{3}+424p^{2}-38p+1)}{p(4p-1)(16p-1)Q}
+%%END
+.
+\end{align*}
+The certificates $c$ are given in the ancillary files \texttt{cert\_A\_G.txt} and \texttt{cert\_B\_G.txt}; in both cases $p^3c$ is regular at $p=0$.
+\end{proposition}
+\begin{proof}
+This is a finite computation with rational functions: one forms $\ell_1,\ell_2,\ell_3$ from the matrix $M$ of Lemma~\ref{lem:SM}, substitutes the
+data, and checks that the numerators of the four components of \eqref{eq:cert} are the zero polynomial in $\Z[k,p]$, and that $c(0,p)e_0=0$ with
+$e_0=(1,x,Y,xY)^\top$. See Section~\ref{sec:verification}.
+\end{proof}
+
+\begin{proof}[Proof of $(T_A)$ and $(T_B)$ as identities of formal power series]
+Let $L:=\partial_p^3+b_2\partial_p^2+b_1\partial_p+b_0$ with the $b_j$ of Proposition~\ref{prop:T}.
+By Lemma~\ref{lem:principle}, $LF=0$, where $F=\sum_kt_k\in\Q[[p]]$ and $F=1+O(p)$.
+
+\emph{Local exponents.} In both cases $p^{3-j}b_j$ is regular at $p=0$, with values $0,1,3$ for $j=0,1,2$. Hence $p^3L$ maps $p^s$ to
+$\bigl(s(s-1)(s-2)+3s(s-1)+s\bigr)p^s+O(p^{s+1})=s^3p^s+O(p^{s+1})$. Therefore a non-zero solution of $Lf=0$ in $\Q((p))$ has valuation $0$, and two
+solutions with the same constant term coincide (their difference would have positive valuation).
+
+\emph{The closed form is a solution.} Let $G:=\sqrt{A_2}\,H(u)\in\Q[[p]]$, where $H=H_A$ or $H_B$; then $G(0)=1$. Put $H_i:=(\theta^iH)(u(p))$, so that
+$H_i'=\frac{u'}{u}H_{i+1}$ and $(\sqrt{A_2})'=\frac{A_2'}{2A_2}\sqrt{A_2}$, and by $\cL H=0$,
+$H_3=\rho_0H_0+\rho_1H_1+\rho_2H_2$ with explicit $\rho_i\in\Q(p)$ (solve \eqref{eq:LA}, resp.\ \eqref{eq:LB}, for $\theta^3H$). With these rules
+$LG=\sqrt{A_2}\,(g_0H_0+g_1H_1+g_2H_2)$ for certain $g_i\in\Q(p)$, and a direct computation shows $g_0=g_1=g_2=0$. Hence $LG=0$.
+
+By uniqueness, $F=G$ in $\Q[[p]]$.
+\end{proof}
+
+\subsection{The identities $(S)$ as formal power series}
+Let $\omega:=A_2'/(2A_2)$ and let $c_0,c_1,c_2$ be as in Theorem~\ref{thm:A}, resp.\ \ref{thm:B} (with $\varepsilon$, resp.\ $X$, replaced by $p$). Define
+\begin{equation}\label{eq:f}
+f:=c_0F+c_1\,p\,(F'-\omega F)-c_2F_1\in\Q[[p]].
+\end{equation}
+Since $F=\sqrt{A_2}\,H(u)$ and $u/u'=p$, we have $p(F'-\omega F)=\sqrt{A_2}\,(\theta H)(u)$, so $(S_A)$, $(S_B)$ are equivalent to $f=0$.
+By \eqref{eq:Dr}, $f=\sum_k\ell^S(k,p)e_k$ with
+\[
+\ell^S:=(c_0-c_1p\,\omega-c_2k)\,(1,0,0,0)+c_1p\;\mathsf D(1,0,0,0)\in\Q(p)[k]^4 .
+\]
+
+\begin{proposition}\label{prop:S}
+For each of the two curves there are $b_0,b_1\in\Q(p)$, regular at $p=0$, and $c\in\Q(p)[k]^4$ of degree $3$ in $k$ which satisfy \eqref{eq:cert} with $r=2$ and
+$\ell_0=\ell^S$, such that $c(0,p)\,e_0=0$. For curve $A$,
+\begin{align*}
+b_0&=
+%%CHECK bAS0
+\frac{8(192p^{5}-48p^{4}-32p^{3}-46p^{2}+7p-4)}{(4p-1)(4p^{2}+1)^{2}(8p^{2}+6p-1)}
+%%END
+,&
+b_1&=
+%%CHECK bAS1
+-\frac{4p(80p^{3}+4p^{2}-16p-5)}{(4p-1)(4p^{2}+1)(8p^{2}+6p-1)}
+%%END
+.
+\end{align*}
+For curve $B$ the denominators of $b_0$ and $b_1$ divide
+$(4p-1)^2(16p-1)\,Q^2\,(12288p^5-3072p^4+832p^3+96p^2-20p+1)$, and $b_0(0)=-208$, $b_1(0)=4$.
+The remaining data ($b_0,b_1$ for curve $B$ and the certificates $c$) are given in the ancillary files \texttt{cert\_A\_sat.txt} and \texttt{cert\_B\_sat.txt}.
+\end{proposition}
+\begin{proof}
+As for Proposition~\ref{prop:T}, by a finite exact computation; see Section~\ref{sec:verification}.
+\end{proof}
+
+\begin{proof}[Proof of $(S_A)$ and $(S_B)$ as identities of formal power series]
+By Lemma~\ref{lem:principle} and Proposition~\ref{prop:S}, $f''+b_1f'+b_0f=0$ with $b_0,b_1\in\Q[[p]]$. Thus $p=0$ is an ordinary point, and comparing the
+coefficients of $p^n$ shows that $f$ is determined by $f(0)$ and $f'(0)$. It remains to check $f=O(p^2)$. Since $t_k=O(p^k)$, only $t_0=1$ and
+$t_1=2zx\cdot\frac12(3Y-1)$ matter. On curve $A$: $t_1=-2p+O(p^2)$, so $F=1-2p+O(p^2)$, $F_1=-2p+O(p^2)$, $\omega=O(p)$, $c_0=-10p+O(p^2)$,
+$c_1=5+O(p)$, $c_2=10+O(p)$ and $f=-10p+5p\cdot(-2)-10\cdot(-2p)+O(p^2)=O(p^2)$. On curve $B$: $x=O(p)$, so $t_1=O(p^2)$,
+$F=1+O(p^2)$, $F_1=O(p^2)$, $\omega=-4+O(p)$, $c_0=-8p+O(p^2)$, $c_1=2+O(p)$ and $f=-8p+2p\cdot4+O(p^2)=O(p^2)$. Hence $f=0$.
+\end{proof}
+
+\subsection{From formal power series to analytic functions}\label{sec:analytic}
+\begin{lemma}\label{lem:laplace}
+For $w\in\C$ let $\rho(w)$ be the larger of the absolute values of the two roots of $\zeta^2-2w\zeta+1$. Then $\rho$ is continuous on $\C$,
+$\rho(w)=1$ for $w\in[-1,1]$, and $|P_n(w)|\le\rho(w)^n$ for all $n\ge0$. Moreover, for $Y\in\C$ and $y^2=Y$ the number $\rho(y)^2=:\rho_2(Y)$ is the
+larger of the absolute values of the roots of $\eta^2-(4Y-2)\eta+1$; it is continuous in $Y$ and equal to $1$ for $Y\in[0,1]$.
+\end{lemma}
+\begin{proof}
+By Laplace's integral \cite[\S15.23]{WW}, $P_n(w)=\frac1\pi\int_0^\pi\bigl(w+\sqrt{w^2-1}\cos\varphi\bigr)^n\dd\varphi$. For fixed $w$ the function
+$c\mapsto|w+\sqrt{w^2-1}\,c|$ is convex on $[-1,1]$, so it is bounded by its values at $c=\pm1$, which are the absolute values of the roots
+$w\pm\sqrt{w^2-1}$ of $\zeta^2-2w\zeta+1$. Roots of a monic polynomial depend continuously on its coefficients, and for $w\in[-1,1]$ the two roots are
+complex conjugates with product $1$. The squares of the roots of $\zeta^2-2y\zeta+1$ are the roots of $\eta^2-(4y^2-2)\eta+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:A} and~\ref{thm:B}]
+Let $I=[0,\frac14)$ for curve $A$ and $I=[0,\frac1{16})$ for curve $B$. From \eqref{eq:curveA} and \eqref{eq:curveB},
+\begin{align}
+\text{curve }A:&\quad 1-x^2=\frac{4p}{(1+p)^2},&\ 1-Y&=\frac{4p}{1+4p^2},&\ 1+4z&=\frac{1-4p}{1+4p^2},\label{eq:segA}\\
+\text{curve }B:&\quad 1-x^2=\frac{(1-4p)^2}{(8p^2-4p+1)^2},&\ 1-Y&=\frac{4p(1-4p)^2}{Q},&\ 1+4z&=\frac{(1-4p)(1-16p)}{Q}.\label{eq:segB}
+\end{align}
+Here $8p^2-4p+1>0$ for real $p$, and $Q>1-12p+32p^2=(1-4p)(1-8p)>0$ for $0<p<\frac18$. It follows that for $p\in I$ the functions $x,Y,z,A_2$ have no poles,
+$x\in[-1,1]$, $Y\in[0,1]$, $z\le0$, $4|z|=-4z<1$, $A_2>0$ and $c_2\ne0$.
+
+Fix $p_*\in I$ and let $J=[0,p_*]$. By Lemma~\ref{lem:laplace} and $\binom{2k}{k}\le4^k$ we have $|t_k(p)|\le\Lambda(p)^k$ with
+$\Lambda:=4|z|\,\rho(x)\,\rho_2(Y)$, a continuous function on the complement in $\C$ of the poles of $x,Y,z$. On $J$, $\Lambda=4|z|<1$. By compactness there are
+$r<1$ and a connected open set $\mathcal U\supset J$ in $\C$, free of poles of $x,Y,z$, on which $\Lambda\le r$. By the Weierstrass $M$-test the series $\sum_kt_k$ and $\sum_kkt_k$
+converge absolutely and uniformly on $\mathcal U$; their sums $F$, $F_1$ are holomorphic on $\mathcal U$, and their Taylor coefficients at $p=0$ are the sums of the
+Taylor coefficients of the terms, i.e.\ the Taylor series of $F$ and $F_1$ at $0$ are the formal power series of the preceding subsections.
+
+After shrinking $\mathcal U$ we may assume that $A_2$ has no zeros or poles in $\mathcal U$ and takes no values in $(-\infty,0]$, that $c_2\ne0$ on $\mathcal U$, and that $u(\mathcal U)$ is contained in the
+domain of $H$ (which is $\Omega_A\supset(-\frac14,0]$ on curve $A$, where $u=-p$, and the disc $|u|<\frac1{16}$ on curve $B$). Then the right-hand sides of
+$(T)$ and $(S)$ are holomorphic on $\mathcal U$, with Taylor series at $0$ given by the corresponding formal power series. Since $(T)$ and $(S)$ hold in $\Q[[p]]$, they hold on
+$\mathcal U$ by the identity theorem, in particular at $p_*$.
+\end{proof}
+
+\section{Modular parametrisation of $H_A$ and $H_B$}\label{sec:modular}
+
+\subsection{Notation and classical facts}
+For $\tau\in\HH$ let $q=e^{2\pi i\tau}$, $\tq=q\frac{\dd}{\dd q}=\frac1{2\pi i}\frac{\dd}{\dd\tau}$, $\eta(\tau)=q^{1/24}\prod_{n\ge1}(1-q^n)$,
+\begin{gather*}
+E_2=1-24\sum_{n\ge1}\frac{nq^n}{1-q^n},\qquad E_4=1+240\sum_{n\ge1}\frac{n^3q^n}{1-q^n},\qquad E_6=1-504\sum_{n\ge1}\frac{n^5q^n}{1-q^n},\\
+\Delta=\eta^{24}=\frac{E_4^3-E_6^2}{1728},\qquad j=\frac{E_4^3}{\Delta}.
+\end{gather*}
+We use the following classical facts \cite{Zagier,DS}: Ramanujan's formula $\tq E_2=(E_2^2-E_4)/12$; for a modular form $g$ of weight $w$ on a congruence
+group the Serre derivative $\tq g-\frac{w}{12}E_2g$ is a modular form of weight $w+2$ on the same group; and the function
+\begin{equation}\label{eq:E2star}
+E_2^*(\tau):=E_2(\tau)-\frac{3}{\pi\im\tau}\qquad\text{satisfies}\qquad E_2^*\Bigl(\frac{a\tau+b}{c\tau+d}\Bigr)=(c\tau+d)^2E_2^*(\tau)\quad\text{for }\sm abcd\in\SL_2(\Z).
+\end{equation}
+For $N\in\{6,10\}$ the group $\Gamma_0(N)$ has index $\mu=12$, resp.\ $\mu=18$, in $\SL_2(\Z)$, and four cusps, represented by $1/d$ for the divisors $d$ of $N$;
+the cusp $1/d$ has width $N/d$, and $1/N\sim\infty$, $1/1\sim0$.
+
+\subsection{The data}
+For $N=10$ and $N=6$ we define an eta quotient $t$, an Eisenstein series $Z$ and a rational function $X$ of $t$ by
+\begin{align}
+N=10:\quad&t:=\frac{\eta(2\tau)\,\eta(10\tau)^3}{\eta(\tau)^3\,\eta(5\tau)},\qquad
+Z:=\frac{-E_2(\tau)-2E_2(2\tau)+5E_2(5\tau)+10E_2(10\tau)}{12},\notag\\
+&X:=
+%%CHECK X10
+\frac{t(1+4t)(1+5t)}{(1+8t+20t^{2})^{2}}
+%%END
+,\label{eq:data10}\\
+N=6:\quad&t:=\frac{\eta(2\tau)\,\eta(6\tau)^5}{\eta(\tau)^5\,\eta(3\tau)},\qquad
+Z:=\frac{E_2(\tau)-4E_2(2\tau)-3E_2(3\tau)+12E_2(6\tau)}{6},\notag\\
+&X:=
+%%CHECK X6
+-\frac{t(1+9t)}{1+8t}
+%%END
+,\label{eq:data6}
+\end{align}
+so that $t=q+O(q^2)$, $Z=1+O(q)$, and $X=q+O(q^2)$ for $N=10$, $X=-q+O(q^2)$ for $N=6$. We also define rational functions of $t$:
+for $N=10$,
+\begin{equation}\label{eq:rat10}
+\begin{aligned}
+G&:=
+%%CHECK G10
+\frac{t(4t+1)(5t+1)}{20t^{2}+8t+1}
+%%END
+,\qquad
+R:=
+%%CHECK R10
+\frac{4000t^{4}+2560t^{3}+492t^{2}+22t-1}{6(20t^{2}+8t+1)^{2}}
+%%END
+,\\
+e_4&:=
+%%CHECK e410
+\frac{800000t^{6}+800000t^{5}+320000t^{4}+64000t^{3}+6400t^{2}+260t+1}{(20t^{2}+8t+1)^{3}}
+%%END
+,\\
+N_j&:=
+%%CHECK Nj10
+(800000t^{6}+800000t^{5}+320000t^{4}+64000t^{3}+6400t^{2}+260t+1)^{3}
+%%END
+,\\
+D_j&:=
+%%CHECK Dj10
+(4t+1)^{2}(5t+1)^{5}
+%%END
+,\\
+W&:=
+%%CHECK W10
+-\frac{(20t^{2}-1)(20t^{2}+10t+1)}{(20t^{2}+8t+1)^{2}}
+%%END
+,\qquad r_5:=
+%%CHECK r5
+\frac{4(40t^{2}+12t+1)}{20t^{2}+8t+1}
+%%END
+,
+\end{aligned}
+\end{equation}
+and for $N=6$,
+\begin{equation}\label{eq:rat6}
+\begin{aligned}
+G&:=
+%%CHECK G6
+t(9t+1)
+%%END
+,\qquad
+R:=
+%%CHECK R6
+-\frac{12t+1}{6(8t+1)}
+%%END
+,\qquad
+e_4:=
+%%CHECK e46
+\frac{(12t+1)(15552t^{3}+3888t^{2}+252t+1)}{(8t+1)^{2}}
+%%END
+,\\
+N_j&:=
+%%CHECK Nj6
+(12t+1)^{3}(15552t^{3}+3888t^{2}+252t+1)^{3}
+%%END
+,\\
+D_j&:=
+%%CHECK Dj6
+(8t+1)^{2}(9t+1)^{3}
+%%END
+,\qquad
+W:=
+%%CHECK W6
+\frac{(6t+1)(12t+1)}{8t+1}
+%%END
+.
+\end{aligned}
+\end{equation}
+In both cases $W=G\cdot\frac{\dd X}{\dd t}\big/X$. Finally, for $N=10$ let
+\begin{equation}\label{eq:Psi}
+\Psi(a,b):=
+%%CHECK Psi
+-a^{4}+400a^{3}b^{3}+180a^{3}b^{2}+24a^{3}b+180a^{2}b^{3}+75a^{2}b^{2}+9a^{2}b+24ab^{3}+9ab^{2}+ab-b^{4}
+%%END
+,
+\end{equation}
+a symmetric polynomial of degree $4$ in each variable.
+
+\begin{lemma}\label{lem:haupt}
+Let $N\in\{6,10\}$. \textup{(i)} $t$ is a modular function on $\Gamma_0(N)$, holomorphic and non-vanishing on $\HH$, with a simple zero at the cusp $\infty$, a simple pole at the cusp $0$, and holomorphic and non-zero
+at the other two cusps. In particular $t$ is a Hauptmodul: it identifies $X_0(N)$ with $\mathbb P^1$.
+\textup{(ii)} $Z$ is a holomorphic modular form of weight $2$ on $\Gamma_0(N)$.
+\end{lemma}
+\begin{proof}
+(i) The exponents $r_\delta$ of $t=\prod_{\delta\mid N}\eta(\delta\tau)^{r_\delta}$ satisfy $\sum r_\delta=0$, $\sum\delta r_\delta=24$, $\sum(N/\delta)r_\delta\equiv0\pmod{24}$
+(the value is $-24$ in both cases), and $\prod\delta^{r_\delta}$ is a rational square ($2\cdot10^3/5=20^2$, resp.\ $2\cdot6^5/3=72^2$). By Newman's theorem \cite{Newman}, \cite[Theorem~1.64]{Ono},
+$t$ is a modular function on $\Gamma_0(N)$. By Ligozat's formula \cite{Ligozat}, \cite[Theorem~1.65]{Ono} its order at the cusp $1/d$ is
+$\frac{N}{24}\sum_\delta\frac{\gcd(d,\delta)^2r_\delta}{\gcd(d,N/d)\,d\,\delta}$, which equals $-1,0,0,1$ for $d=1,2,5,10$ when $N=10$ and for $d=1,2,3,6$ when $N=6$.
+(ii) For $d\ge1$, $E_2(\tau)-dE_2(d\tau)$ is a holomorphic modular form of weight $2$ on $\Gamma_0(d)$ \cite{DS}, and $\sum_{d\mid N}c_dE_2(d\tau)=-\sum_{d>1}\frac{c_d}{d}\bigl(E_2(\tau)-dE_2(d\tau)\bigr)$
+whenever $\sum_dc_d/d=0$, which holds for both $Z$.
+\end{proof}
+
+\subsection{Proving modular identities}
+\begin{lemma}[Valence criterion]\label{lem:valence}
+Let $N\in\{6,10\}$ and let $\Phi$ be a holomorphic function on $\HH$ which transforms like a modular form of even weight $w\ge0$ on $\Gamma_0(N)$, is meromorphic at the cusps,
+holomorphic at the cusps other than $0$, and has a pole of order at most $P$ at the cusp $0$ (orders at cusps being measured in the local uniformiser). If the $q$-expansion of
+$\Phi$ at $\infty$ vanishes to order greater than $\frac{w\mu}{12}+P$, then $\Phi=0$.
+\end{lemma}
+\begin{proof}
+If $\Phi\ne0$, the valence formula for $\Gamma_0(N)$ \cite[Chapter~3]{DS} states that the orders of $\Phi$ at the points of $X_0(N)$, counted with weight $\frac1{e}$ at elliptic points of order $e$,
+sum to $\frac{w\mu}{12}$. All orders are $\ge0$ except possibly at the cusp $0$, where it is $\ge-P$. Hence $\ord_\infty\Phi\le\frac{w\mu}{12}+P$.
+\end{proof}
+
+\begin{proposition}\label{prop:ids}
+For $N\in\{6,10\}$, with the data \eqref{eq:data10}--\eqref{eq:rat6},
+\begin{align}
+\tq t&=Z\,G(t),\label{eq:id1}\\
+\tq Z&=\tfrac16E_2Z+Z^2R(t),\label{eq:id2}\\
+E_4&=Z^2e_4(t),\label{eq:id3}\\
+j&=\frac{N_j(t)}{t\,D_j(t)}.\label{eq:id4}
+\end{align}
+Moreover, for $N=10$,
+\begin{align}
+5E_2(5\tau)-E_2(\tau)&=Z(\tau)\,r_5(t(\tau)),\label{eq:id5}\\
+\Psi\bigl(t(\tau),t(3\tau)\bigr)&=0.\label{eq:id6}
+\end{align}
+\end{proposition}
+\begin{proof}
+Each of \eqref{eq:id1}--\eqref{eq:id5} is equivalent, after clearing the denominators (polynomials in $t$), to $\Phi=0$ for a function $\Phi$ as in Lemma~\ref{lem:valence}:
+\begin{align*}
+\eqref{eq:id1}:&\quad \Phi=\tq t\cdot G_{\mathrm{den}}(t)-Z\,G_{\mathrm{num}}(t),&&w=2;\\
+\eqref{eq:id2}:&\quad \Phi=\bigl(\tq Z-\tfrac16E_2Z\bigr)R_{\mathrm{den}}(t)-Z^2R_{\mathrm{num}}(t),&&w=4;\\
+\eqref{eq:id3}:&\quad \Phi=E_4\,e_{4,\mathrm{den}}(t)-Z^2e_{4,\mathrm{num}}(t),&&w=4;\\
+\eqref{eq:id4}:&\quad \Phi=\Delta\,N_j(t)-E_4^3\,t\,D_j(t),&&w=12;\\
+\eqref{eq:id5}:&\quad \Phi=\bigl(5E_2(5\tau)-E_2(\tau)\bigr)r_{5,\mathrm{den}}(t)-Z\,r_{5,\mathrm{num}}(t),&&w=2,
+\end{align*}
+where the subscripts denote the numerator and the denominator of the rational functions in \eqref{eq:rat10}, \eqref{eq:rat6}.
+Indeed $\tq Z-\frac16E_2Z$ is the Serre derivative of $Z$, a holomorphic form of weight $4$; $E_4$, $\Delta$, $5E_2(5\tau)-E_2(\tau)$ are holomorphic forms; $\tq t$ transforms with weight $2$, is holomorphic at the cusps other than $0$ and has a pole of order
+$1$ at the cusp $0$ (since $(\tq t)|_2\gamma=\tq(t\circ\gamma)$ for $\gamma\in\SL_2(\Z)$); and a polynomial of degree $\delta$ in $t$ is holomorphic on $\HH$ and at the cusps other than $0$ and has a pole of order $\delta$ at the cusp $0$, by Lemma~\ref{lem:haupt}. Hence $P$ may be taken to be the largest degree in $t$ occurring, where $\tq t$ counts
+as degree $1$. The resulting bounds $\frac{w\mu}{12}+P$ are
+\begin{center}
+\begin{tabular}{c|ccccc}
+&\eqref{eq:id1}&\eqref{eq:id2}&\eqref{eq:id3}&\eqref{eq:id4}&\eqref{eq:id5}\\\hline
+$N=10$: $P$& $3$ & $4$ & $6$ & $18$ & $2$\\
+$N=10$: bound& $6$ & $10$ & $12$ & $36$ & $5$\\
+$N=6$: $P$& $2$ & $1$ & $4$ & $12$ & --\\
+$N=6$: bound& $4$ & $5$ & $8$ & $24$ & --
+\end{tabular}
+\end{center}
+In each case the $q$-expansion of $\Phi$, computed exactly, vanishes to order at least $150$ (Section~\ref{sec:verification}), so $\Phi=0$.
+
+For \eqref{eq:id6}, note that $t(\tau)$ and $t(3\tau)$ are modular functions on $\Gamma_0(30)$, holomorphic on $\HH$. As functions on the compact Riemann surface $X_0(30)$ each has degree
+$[\Gamma_0(10):\Gamma_0(30)]=4$, being the pull-back of the coordinate $t$ on $X_0(10)$ under the two degeneracy maps $X_0(30)\to X_0(10)$. Hence $\Psi(t(\tau),t(3\tau))$, of degree $4$ in each argument, has at most $4\cdot4+4\cdot4=32$ poles on $X_0(30)$,
+counted with multiplicity, and if non-zero at most $32$ zeros. The cusp $\infty$ of $\Gamma_0(30)$ has width $1$, and the $q$-expansion vanishes to order at least $150>32$. Hence \eqref{eq:id6}.
+\end{proof}
+
+\subsection{The parametrisation}
+\begin{proposition}\label{prop:param}
+Let $N\in\{6,10\}$ and let $H=H_A$ for $N=10$, $H=H_B$ for $N=6$.
+\begin{enumerate}
+\item[(i)] $\tq X=X\,Z\,W(t)$.
+\item[(ii)] For $\im\tau$ sufficiently large, $Z(\tau)=H(X(\tau))$.
+\item[(iii)] Let $\tau_0\in\HH$ and suppose that $Z(\tau)=\widetilde H(X(\tau))$ for $\tau$ near $\tau_0$, where $\widetilde H$ is holomorphic near $X_0:=X(\tau_0)$. Write $t_0=t(\tau_0)$, $Z_0=Z(\tau_0)$,
+$W_0=W(t_0)$, $R_0=R(t_0)$, $y_0=\im\tau_0$, and assume that $t_0$ is not a pole of $X$, $R$ or $W$ and that $Z_0W_0\ne0$. Put
+\begin{equation}\label{eq:lambda}
+\kappa:=\frac{E_2^*(\tau_0)}{Z_0},\qquad\lambda:=-\frac{\kappa/6+R_0}{W_0}.
+\end{equation}
+Then
+\begin{equation}\label{eq:star}
+(\theta\widetilde H)(X_0)+\lambda\,\widetilde H(X_0)=\frac{1}{2\pi y_0W_0}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) follows from \eqref{eq:id1} and $W=G\,X'(t)/X(t)$. (ii) Since $X=\pm q+O(q^2)$, $X$ is a local coordinate at $q=0$ and $Z=\widehat Z(X)$ for a unique power series $\widehat Z$ with $\widehat Z(0)=1$.
+By (i), $\theta_X:=X\frac{\dd}{\dd X}$ acts on functions of $q$ as $(ZW)^{-1}\tq$. On the ring $\Q(t)[Z,E_2]$ the derivation $\tq$ is given by \eqref{eq:id1}, \eqref{eq:id2}, Ramanujan's formula and \eqref{eq:id3}:
+\[
+\tq t=ZG,\qquad\tq Z=\tfrac16E_2Z+Z^2R,\qquad\tq E_2=\tfrac1{12}\bigl(E_2^2-Z^2e_4\bigr).
+\]
+Computing $\theta_X^iZ$ for $i\le3$ by these rules, one finds that $\cL_A\widehat Z=0$ for $N=10$, resp.\ $\cL_B\widehat Z=0$ for $N=6$ (with $u=X$), identically in $\Q(t)[Z,E_2]$. By Lemma~\ref{lem:H}(i), $\widehat Z=H$.
+
+(iii) Applying $\tq$ to $Z=\widetilde H(X)$ and using (i) and \eqref{eq:id2} gives $(\theta\widetilde H)(X)\,ZW=\frac16E_2Z+Z^2R$ near $\tau_0$. Dividing by $Z_0W_0$ and inserting $E_2(\tau_0)=E_2^*(\tau_0)+\frac{3}{\pi y_0}$ yields
+\[
+(\theta\widetilde H)(X_0)=\frac{1}{2\pi y_0W_0}+\frac{Z_0}{W_0}\Bigl(\frac\kappa6+R_0\Bigr)=\frac{1}{2\pi y_0W_0}-\lambda\,\widetilde H(X_0).\qedhere
+\]
+\end{proof}
+
+\subsection{The Atkin--Lehner involution $W_5$ at level $10$}
+\begin{lemma}\label{lem:W5}
+Let $N=10$ and $W_5:=\sm5{-3}{10}{-5}$. Then for all $\tau\in\HH$
+\begin{equation}\label{eq:mu5}
+t(W_5\tau)=\mu_5\bigl(t(\tau)\bigr),\qquad\mu_5(t):=
+%%CHECK mu5
+-\frac{5t+1}{5(4t+1)}
+%%END
+.
+\end{equation}
+The map $\mu_5$ is an involution and $X\circ\mu_5=X$.
+\end{lemma}
+\begin{proof}
+$W_5$ has determinant $5$ and is of the form $\sm{5a}{b}{10c}{5d}$ with $a,b,c,d\in\Z$, i.e.\ it is an Atkin--Lehner matrix; it normalises $\Gamma_0(10)$ \cite{AL}, and $W_5^2=-5I$ acts trivially on $\HH$. Thus $t\circ W_5$ is again a Hauptmodul for $\Gamma_0(10)$,
+i.e.\ a M\"obius transformation of $t$. We have $W_5(\infty)=\frac12$ and $W_5(0)=\frac35$, which is $\Gamma_0(10)$-equivalent to $\frac15$; since $W_5$ is an involution on $X_0(10)$,
+$t\circ W_5$ has its zero at the cusp $\frac12$, its pole at the cusp $\frac15$, and the value $t(\frac12)$ at the cusp $\infty$, where $t=0$. Therefore
+\[
+t\circ W_5=t(\tfrac15)\,\frac{t-t(\frac12)}{t-t(\frac15)}.
+\]
+To find the values of $t$ at the cusps we use \eqref{eq:id4}: $j$ has a pole of order equal to the width at each cusp, i.e.\ of orders $1,10,5,2$ at $\infty,0,\frac12,\frac15$,
+while $N_j(t)/(tD_j(t))$ has poles of orders $1,10,2,5$ at $t=0,\infty,-\frac14,-\frac15$ (note $\deg N_j=18$, $\deg(tD_j)=8$, and $N_j(-\frac14)\ne0\ne N_j(-\frac15)$). Hence $t(\frac15)=-\frac14$ and
+$t(\frac12)=-\frac15$, which gives \eqref{eq:mu5}. The last assertions are verified by direct substitution.
+\end{proof}
+
+\section{Three CM evaluations}\label{sec:cm}
+
+\begin{theorem}\label{thm:cm}
+\begin{enumerate}
+\item[(a)] $(\theta H_A)(-\tfrac1{20})+\tfrac13H_A(-\tfrac1{20})=\dfrac{5}{6\pi}$; equivalently, $\sum_{n\ge0}a_n(3n+1)(-20)^{-n}=\frac{5}{2\pi}$ for the coefficients $a_n$ of $H_A$.
+\item[(b)] With $X_0=\frac{2-\sqrt3}{8}$: $\ (\theta H_B)(X_0)+\dfrac{3-\sqrt3}{6}\,H_B(X_0)=\dfrac{3+\sqrt3}{3\pi}$.
+\item[(c)] For the holomorphic function $H_A$ on $\Omega_A$ of Lemma~\ref{lem:H}: $\ (\theta H_A)(-\tfrac19)+\tfrac25H_A(-\tfrac19)=\dfrac{3\sqrt3}{5\pi}$.
+\end{enumerate}
+\end{theorem}
+
+By Remark~\ref{rem:classical}, (a) is Cooper's series \eqref{eq:cooper} and (b) is \eqref{eq:dombseries}. Note that $-\frac1{20}$ and $X_0\approx0.0335$ lie in the disc $|u|<\frac1{16}$, whereas $-\frac19$ does not.
+
+\subsection{Continuation along vertical lines}
+On the line $\re\tau=\frac12$ we have $q=-e^{-2\pi\im\tau}\in(-1,0)$, so $t$, $X$, $Z$ and $E_2$ are real there.
+\begin{lemma}[certified by interval arithmetic]\label{lem:path}
+\begin{enumerate}
+\item[(i)] For $N=10$ and all $y\ge\frac{\sqrt{15}}{10}$: $\ -0.1113<X(\tfrac12+iy)<0.0001$; and for all $y\ge\frac12$: $\ -0.0501<X(\tfrac12+iy)<0.0001$.
+\item[(ii)] For $N=6$ and all $y\ge\frac12$: $\ -0.0001<X(\tfrac12+iy)<0.0336$.
+\end{enumerate}
+In particular $X(\frac12+iy)$ is finite and lies in $(-\frac14,\frac1{16})$ in case \textup{(i)} and in $(-\frac1{16},\frac1{16})$ in case \textup{(ii)} and in the second part of \textup{(i)}.
+\end{lemma}
+\begin{proof}
+Write $q=-s$ with $s=e^{-2\pi y}\in(0,s_0]$, where $s_0=e^{-\pi\sqrt{15}/5}<0.0878$, resp.\ $s_0=e^{-\pi}<0.0433$. The interval $[0,s_0]$ is divided into $4000$, resp.\ $2000$, subintervals, and on each of them $t$ and then $X$ are evaluated in ball arithmetic from the product formula
+for $\eta$, truncated after $60$ factors, with the rigorous tail bound $\bigl|\log\prod_{n>M}(1-q^n)\bigr|\le s^{M+1}/(1-s)^2$. The union of the resulting enclosures is contained in the stated intervals
+(Section~\ref{sec:verification}).
+\end{proof}
+
+\begin{corollary}\label{cor:path}
+Let $(N,\tau_0)$ be one of $(10,\frac{1+i}2)$, $(6,\frac{1+i}2)$, $(10,\frac{5+i\sqrt{15}}{10})$, and $H=H_A$ (on $\Omega_A$), resp.\ $H=H_B$ (on the disc). Then $Z(\tau)=H(X(\tau))$ for all $\tau$ in a neighbourhood of $\tau_0$ in $\HH$.
+\end{corollary}
+\begin{proof}
+Let $y_0=\im\tau_0$. By Lemma~\ref{lem:path}, $y\mapsto H(X(\frac12+iy))$ is a well defined real-analytic function on $[y_0,\infty)$, and so is $y\mapsto Z(\frac12+iy)$. They agree for large $y$ by Proposition~\ref{prop:param}(ii), hence for all $y\ge y_0$.
+Both $Z$ and $H\circ X$ are holomorphic in a neighbourhood of $\tau_0$ in $\HH$ and agree on a segment ending at $\tau_0$, hence on that neighbourhood.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:cm}\,(a) and (b)}
+Let $\tau_0=\frac{1+i}{2}$, so $y_0=\frac12$. The matrix $\gamma=\sm1{-1}2{-1}\in\SL_2(\Z)$ fixes $\tau_0$, and $(2\tau_0-1)^2=i^2=-1$. By \eqref{eq:E2star}, $E_2^*(\tau_0)=-E_2^*(\tau_0)$, hence
+\[
+E_2^*(\tau_0)=0,\qquad\kappa=0.
+\]
+Moreover $\tau_0=1-\frac{1}{1+i}$ is $\SL_2(\Z)$-equivalent to $i$, so $j(\tau_0)=j(i)=1728$ (as $E_6(i)=0$). By \eqref{eq:id4} in the form $\Delta N_j(t)=E_4^3\,tD_j(t)$, the real number $t_0=t(\tau_0)$ is a root of the polynomial
+$N_j(t)-1728\,tD_j(t)$, which factors over $\Q$ as
+\begin{align*}
+N=10:&\quad
+%%CHECK fac10
+(20t^{2}+8t+1)(40t^{2}+12t+1)^{2}(100t^{2}+30t+1)^{2}\\
+&\quad\cdot(40000t^{4}+28000t^{3}+6600t^{2}+520t-1)^{2}
+%%END
+,\\
+N=6:&\quad
+%%CHECK fac6
+(216t^{2}+36t+1)^{2}(373248t^{4}+124416t^{3}+13824t^{2}+504t-1)^{2}
+%%END
+.
+\end{align*}
+A ball-arithmetic evaluation of $t(\tau_0)$ at $q=-e^{-\pi}$ (radius $<10^{-80}$) shows that for $N=10$ only the factor $100t^2+30t+1$, and for $N=6$ only the factor $216t^2+36t+1$, can vanish at $t_0$, and that the ball contains exactly one root of that factor. Hence
+\begin{equation}\label{eq:t0ab}
+N=10:\quad t_0=
+%%CHECK t0a
+\frac{-3+\sqrt{5}}{20}
+%%END
+,\qquad\qquad N=6:\quad t_0=
+%%CHECK t0b
+\frac{-3+\sqrt{3}}{36}
+%%END
+.
+\end{equation}
+Substituting into \eqref{eq:data10}--\eqref{eq:rat6} gives the exact values
+\begin{align*}
+N=10:&\quad X_0=
+%%CHECK X0a
+-\frac{1}{20}
+%%END
+,\quad W_0=
+%%CHECK W0a
+\frac{6}{5}
+%%END
+,\quad R_0=
+%%CHECK R0a
+-\frac{2}{5}
+%%END
+,\quad\lambda=-\frac{R_0}{W_0}=
+%%CHECK lama
+\frac{1}{3}
+%%END
+,\quad\frac{1}{2y_0W_0}=
+%%CHECK rhoa
+\frac{5}{6}
+%%END
+,\\
+N=6:&\quad X_0=
+%%CHECK X0b
+\frac{2-\sqrt{3}}{8}
+%%END
+,\quad W_0=
+%%CHECK W0b
+\frac{3-\sqrt{3}}{2}
+%%END
+,\quad R_0=
+%%CHECK R0b
+\frac{\sqrt{3}-2}{2}
+%%END
+,\quad\lambda=
+%%CHECK lamb
+\frac{3-\sqrt{3}}{6}
+%%END
+,\quad\frac{1}{2y_0W_0}=
+%%CHECK rhob
+\frac{3+\sqrt{3}}{3}
+%%END
+.
+\end{align*}
+Further $Z(\tau_0)\ne0$ (ball arithmetic: $Z(\tau_0)=0.9316\ldots$ for $N=10$ and $1.1807\ldots$ for $N=6$). By Corollary~\ref{cor:path} the hypotheses of
+Proposition~\ref{prop:param}(iii) hold with $\widetilde H=H$, and \eqref{eq:star} gives (a) and (b). In (a), $|X_0|<\frac1{16}$, so $\theta H_A+\frac13H_A=\frac13\sum_na_n(3n+1)u^n$ may be evaluated termwise. \qed
+
+\subsection{Proof of Theorem~\ref{thm:cm}\,(c)}
+Let $N=10$,
+\[
+\tau_0:=\frac{5+i\sqrt{15}}{10},\qquad\tau_1:=\frac{\tau_0+1}{3}=\frac12+\frac{i\sqrt{15}}{30},\qquad y_0=\im\tau_0=\frac{\sqrt{15}}{10}.
+\]
+One checks directly that
+\begin{equation}\label{eq:cmfacts}
+W_5\tau_1=\tau_0,\qquad\tau_1=\gamma(5\tau_0-2)\ \text{ with }\gamma=\sm1{-1}2{-1},\qquad\bigl(2(5\tau_0-2)-1\bigr)^2=-15 .
+\end{equation}
+
+\emph{Step 1: the value $t(\tau_0)$.} Put $b:=t(\tau_0)=t(3\tau_1)$ and $a:=t(\tau_1)$; both are real. By Lemma~\ref{lem:W5} and \eqref{eq:cmfacts}, $b=\mu_5(a)$, hence $a=\mu_5(b)$, and by \eqref{eq:id6} at $\tau=\tau_1$, $\Psi(\mu_5(b),b)=0$. The numerator of $\Psi(\mu_5(t),t)$ is
+\[
+%%CHECK facPsi
+-(5t^{2}+5t+1)(80t^{2}+20t+1)(400t^{4}+300t^{3}+95t^{2}+15t+1)
+%%END
+,
+\]
+and a ball-arithmetic evaluation of $t(\tau_0)$ (radius $<10^{-60}$) shows that only the factor $80t^2+20t+1$ can vanish at $b$, and that the ball contains exactly one of its roots. Hence
+\begin{equation}\label{eq:ab}
+b=t(\tau_0)=
+%%CHECK bc
+\frac{-5+\sqrt{5}}{40}
+%%END
+,\qquad a=t(\tau_1)=\mu_5(b)=
+%%CHECK ac
+\frac{-5-\sqrt{5}}{40}
+%%END
+,
+\end{equation}
+and therefore
+\begin{equation}\label{eq:valc}
+X_0=X(\tau_0)=
+%%CHECK X0c
+-\frac{1}{9}
+%%END
+,\qquad W_0=
+%%CHECK W0c
+\frac{5\sqrt{5}}{9}
+%%END
+,\qquad R_0=
+%%CHECK R0c
+\frac{2}{9}-\frac{\sqrt{5}}{3}
+%%END
+.
+\end{equation}
+Ball arithmetic also gives $Z(\tau_0)=0.8976\ldots\ne0$ and $Z(\tau_1)=2.6929\ldots\ne0$.
+
+\emph{Step 2: a formula for $\kappa$.} For $\sigma$ near $\tau_1$ let $a(\sigma):=t(\sigma)$, $b(\sigma):=t(3\sigma)$ and $m(\sigma):=Z(3\sigma)/Z(\sigma)$. By \eqref{eq:id1},
+$\theta_\sigma a=Z(\sigma)G(a)$ and $\theta_\sigma b=3Z(3\sigma)G(b)$, where $\theta_\sigma=\frac{1}{2\pi i}\frac{\dd}{\dd\sigma}$. At $\sigma=\tau_1$ we have $Z(3\tau_1)=Z(\tau_0)\neq0$ and $G(b)\ne0$ (see below), so $b$ is a local coordinate near $\tau_1$, and we may regard $a$ and $m$ as holomorphic functions of $b$. Then
+\begin{equation}\label{eq:m}
+\frac{\dd a}{\dd b}=\frac{Z(\sigma)G(a)}{3Z(3\sigma)G(b)},\qquad\text{i.e.}\qquad m=\frac{G(a)}{3\,G(b)\,\frac{\dd a}{\dd b}} .
+\end{equation}
+Next, by \eqref{eq:id2},
+\[
+\theta_\sigma\log m=3\Bigl(\frac{\tq Z}{Z}\Bigr)(3\sigma)-\Bigl(\frac{\tq Z}{Z}\Bigr)(\sigma)=\frac{3E_2(3\sigma)-E_2(\sigma)}{6}+3Z(3\sigma)R(b)-Z(\sigma)R(a),
+\]
+while also $\theta_\sigma\log m=3Z(3\sigma)G(b)\,\frac{\dd\log m}{\dd b}$. Dividing by $Z(3\sigma)$ we get
+\begin{equation}\label{eq:E2diff}
+\frac{3E_2(3\sigma)-E_2(\sigma)}{6\,Z(3\sigma)}=3G(b)\frac{\dd\log m}{\dd b}-3R(b)+\frac{R(a)}{m}.
+\end{equation}
+Now specialise to $\sigma=\tau_1$. Since $\im(3\tau_1)=3\im\tau_1$, we have $3E_2(3\tau_1)-E_2(\tau_1)=3E_2^*(3\tau_1)-E_2^*(\tau_1)=3E_2^*(\tau_0)-E_2^*(\tau_1)$. By \eqref{eq:cmfacts} and \eqref{eq:E2star},
+$E_2^*(\tau_1)=-15E_2^*(5\tau_0-2)=-15E_2^*(5\tau_0)$, and by \eqref{eq:id5} at $\tau_0$ (where again the non-holomorphic terms cancel), $5E_2^*(5\tau_0)=E_2^*(\tau_0)+Z(\tau_0)r_5(b)$. Hence
+$3E_2^*(\tau_0)-E_2^*(\tau_1)=6E_2^*(\tau_0)+3Z(\tau_0)r_5(b)$, and \eqref{eq:E2diff} becomes
+\begin{equation}\label{eq:kappa}
+\kappa=\frac{E_2^*(\tau_0)}{Z(\tau_0)}=3G(b)\frac{\dd\log m}{\dd b}-3R(b)+\frac{R(a)}{m}-\frac{r_5(b)}{2}.
+\end{equation}
+
+\emph{Step 3: exact evaluation.} The functions $a(\sigma),b(\sigma)$ satisfy $\Psi(a,b)=0$ by \eqref{eq:id6}. At the point \eqref{eq:ab},
+\[
+\Psi_a=
+%%CHECK Psia
+\frac{3(1+\sqrt{5})}{640}
+%%END
+\ne0,\qquad
+\frac{\dd a}{\dd b}=-\frac{\Psi_b}{\Psi_a}=
+%%CHECK dadb
+\frac{3-\sqrt{5}}{2}
+%%END
+,\qquad
+\frac{\dd^2a}{\dd b^2}=
+%%CHECK d2adb2
+\frac{80\sqrt{5}-160}{3}
+%%END
+,
+\]
+where the second derivative is obtained by differentiating $-\Psi_b/\Psi_a$ along the curve. Further
+\[
+G(a)=
+%%CHECK Ga
+\frac{\sqrt{5}-5}{120}
+%%END
+,\quad G(b)=
+%%CHECK Gb
+-\frac{\sqrt{5}+5}{120}
+%%END
+,\quad R(a)=
+%%CHECK Ra
+\frac{2}{9}+\frac{\sqrt{5}}{3}
+%%END
+,\quad r_5(b)=
+%%CHECK r5b
+\frac{8}{3}
+%%END
+,
+\]
+so that by \eqref{eq:m} and $\frac{\dd\log m}{\dd b}=\frac{G'(a)}{G(a)}\frac{\dd a}{\dd b}-\frac{G'(b)}{G(b)}-\frac{\dd^2a/\dd b^2}{\dd a/\dd b}$,
+\[
+m=\frac{Z(\tau_0)}{Z(\tau_1)}=
+%%CHECK mc
+\frac{1}{3}
+%%END
+,\qquad\frac{\dd\log m}{\dd b}=
+%%CHECK dlogm
+\frac{40(\sqrt{5}-1)}{3}
+%%END
+,\qquad
+\kappa=
+%%CHECK kappa
+\frac{2\sqrt{5}-4}{3}
+%%END
+,
+\]
+the last by \eqref{eq:kappa} and \eqref{eq:valc}. Finally, by \eqref{eq:lambda} and \eqref{eq:valc},
+\[
+\lambda=-\frac{\kappa/6+R_0}{W_0}=
+%%CHECK lamc
+\frac{2}{5}
+%%END
+,\qquad\frac{1}{2y_0W_0}=
+%%CHECK rhoc
+\frac{3\sqrt{3}}{5}
+%%END
+.
+\]
+
+\emph{Step 4: conclusion.} By Corollary~\ref{cor:path}, $Z(\tau)=H_A(X(\tau))$ near $\tau_0$, where $H_A$ is the continuation to $\Omega_A$; note $X_0=-\frac19\in(-\frac14,\frac1{16})$. Since $Z(\tau_0)W_0\ne0$,
+Proposition~\ref{prop:param}(iii) applies and \eqref{eq:star} is the assertion (c). \qed
+
+\begin{remark}
+The values $\kappa$, $m$, and the left-hand sides of (a)--(c) were also confirmed directly from the $q$-expansions in ball arithmetic (to more than $60$ digits); this is a consistency check and not part of the proof.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:assembly}
+
+\emph{\eqref{X3}.} By \eqref{eq:points} the left-hand side is $16F_1+3F$ on curve $A$ at $\varepsilon=\frac1{20}$. There $\sqrt{1+4\varepsilon^2}=\frac{\sqrt{101}}{10}$,
+$c_0=-\frac{53}{100}$, $c_1=\frac{129}{25}$, $c_2=12$, and by \eqref{TA}, \eqref{SA} with $H=H_A(-\frac1{20})$, $\theta H=(\theta H_A)(-\frac1{20})$,
+\[
+16F_1+3F=\frac{\sqrt{101}}{10}\Bigl(\frac{172}{25}\,\theta H+\frac{172}{75}\,H\Bigr)=
+%%CHECK multX3
+\frac{86\sqrt{101}}{125}
+%%END
+\Bigl(\theta H+\frac13H\Bigr)=\frac{86\sqrt{101}}{125}\cdot\frac{5}{6\pi}=\frac{43\sqrt{101}}{75\pi}
+\]
+by Theorem~\ref{thm:cm}(a).
+
+\emph{\eqref{X2}.} The left-hand side is $585F_1+136F$ on curve $A$ at $\varepsilon=\frac19<\frac14$. There $\sqrt{1+4\varepsilon^2}=\frac{\sqrt{85}}{9}$,
+$c_0=-\frac{34}{27}$, $c_1=\frac{425}{81}$, $c_2=\frac{130}{9}$, and with $H=H_A(-\frac19)$, $\theta H=(\theta H_A)(-\frac19)$ (analytic continuation on $\Omega_A$),
+\[
+585F_1+136F=\frac{\sqrt{85}}{9}\Bigl(\frac{425}{2}\,\theta H+85\,H\Bigr)=
+%%CHECK multX2
+\frac{425\sqrt{85}}{18}
+%%END
+\Bigl(\theta H+\frac25H\Bigr)=\frac{425\sqrt{85}}{18}\cdot\frac{3\sqrt3}{5\pi}=\frac{85\sqrt{255}}{6\pi}
+\]
+by Theorem~\ref{thm:cm}(c).
+
+\emph{\eqref{X1}.} By the remark after \eqref{eq:points} the left-hand side is $24F_1+5F$ at $(-\frac17,\frac{16}{19},-\frac{7}{76})$, the point $X=X_0=\frac{2-\sqrt3}{8}<\frac1{16}$ of curve $B$. There
+\[
+\frac{Q}{1-4X_0}=
+%%CHECK A2X1
+\frac{19(2\sqrt{3}-3)}{12}
+%%END
+,
+\]
+and inserting \eqref{TB}, \eqref{SB} one finds, with $H=H_B(X_0)$ and $\theta H=(\theta H_B)(X_0)$,
+\[
+24F_1+5F=\sqrt{\frac{19(2\sqrt3-3)}{12}}\;(5+4\sqrt3)\Bigl(\theta H+\frac{3-\sqrt3}{6}H\Bigr)
+=\sqrt{\frac{19(2\sqrt3-3)}{12}}\;(5+4\sqrt3)\,\frac{3+\sqrt3}{3\pi}
+\]
+by Theorem~\ref{thm:cm}(b). Using $(5+4\sqrt3)^2=73+40\sqrt3$, $(3+\sqrt3)^2=6(2+\sqrt3)$ and $(2\sqrt3-3)(2+\sqrt3)=\sqrt3$, the square of the right-hand side is
+\[
+\frac{19(2\sqrt3-3)(73+40\sqrt3)(2+\sqrt3)}{18\pi^2}=\frac{19\sqrt3\,(73+40\sqrt3)}{18\pi^2}=\frac{38(120+73\sqrt3)}{36\pi^2},
+\]
+and the right-hand side is positive, so it equals $\sqrt{38(120+73\sqrt3)}/(6\pi)$. \qed
+
+\section{Verification}\label{sec:verification}
+
+The repository accompanying this paper contains the certificates (directory \texttt{certificates/}) and Python scripts (directory \texttt{verify/}) which carry out every computation referred to above. They use SymPy \cite{sympy}
+for exact polynomial and algebraic-number arithmetic and python-flint (FLINT/Arb \cite{arb}) for exact power series over $\Q$ and for ball arithmetic.
+\begin{itemize}
+\item \texttt{verify\_statements.py}: numerical sanity check of \eqref{X1}--\eqref{X3} (exact partial sums of $420$ terms; agreement to more than $60$ digits). Not part of the proof.
+\item \texttt{verify\_certificates.py}: Lemma~\ref{lem:SM} (the matrices $S$, $M$ are rebuilt from \eqref{eq:legendre} and compared with explicit Legendre polynomials for $k\le3$);
+Propositions~\ref{prop:T} and~\ref{prop:S}: the four identities \eqref{eq:cert} are verified \emph{symbolically}, i.e.\ the numerators are expanded to the zero polynomial in $\Z[k,p]$ (no sampling);
+the degree of $c$ in $k$, the pole orders at $p=0$, the boundary terms $c(0,p)e_0=0$, the local exponents, the vanishing of $g_0,g_1,g_2$, and $f=O(p^2)$. As an independent check it also confirms $(T)$ and $(S)$ as power series to $O(p^{60})$.
+\item \texttt{verify\_modular.py}: Lemma~\ref{lem:haupt}, the table of bounds and the $q$-expansions (to $O(q^{150})$, exact) in Proposition~\ref{prop:ids}, the symbolic computation in Proposition~\ref{prop:param}(ii), Lemma~\ref{lem:W5}.
+\item \texttt{verify\_cm.py}: the matrix identities \eqref{eq:cmfacts}, the certified root selections, all exact values of Section~\ref{sec:cm}, the non-vanishing statements, and the enclosures of Lemma~\ref{lem:path}.
+\item \texttt{verify\_assembly.py}: the points \eqref{eq:points}, the identities \eqref{eq:segA}, \eqref{eq:segB}, and Section~\ref{sec:assembly}.
+\item \texttt{paper\_check.py}: re-reads the formulas of this paper from its \LaTeX{} source and checks them against the above data, to guard against transcription errors.
+\end{itemize}
+What must be trusted is therefore: the correctness of SymPy's and FLINT's exact arithmetic for the specific operations used (polynomial arithmetic, factorisation over $\Q$, arithmetic in $\Q(\sqrt3)$ and $\Q(\sqrt5)$), the rigour of
+Arb's ball arithmetic, the cited classical theorems, and the logic of this paper.
+
+\section{Use of AI, status of the proof, and novelty}\label{sec:ai}
+
+\subsection*{Use of AI}
+The proofs in this paper were found by AI agents (Claude, developed by Anthropic) directed by the author; this includes the discovery of the two curves, of the closed forms, of the telescopers and certificates, and of the CM evaluations. The resulting argument was then independently refereed by a separate AI agent, which wrote its own code for every step
+(its own derivation of the matrices $S$ and $M$, its own symbolic verification of the certificates, its own $q$-series and ball-arithmetic computations). That audit identified five gaps in the first write-up---the passage from formal power series to analytic functions, imprecise valence bounds, the justification of the action of $W_5$, non-certified numerical
+root selection, and a non-certified check of the continuation path---all of which are closed in the present text (in Section~\ref{sec:analytic}, Proposition~\ref{prop:ids}, Lemma~\ref{lem:W5}, the certified root selections of Section~\ref{sec:cm}, and Lemma~\ref{lem:path}, respectively). The audit also observed that the recurrences of the binomial sums in Remark~\ref{rem:classical} are not needed. The text of this paper was also drafted with AI assistance.
+
+\subsection*{Status and caveats}
+\begin{itemize}
+\item The proof is computer-assisted (SymPy; python-flint/Arb), as described in Section~\ref{sec:verification}.
+\item It has \emph{not} yet been reviewed by a human expert.
+\item It has \emph{not} been formalised in a proof assistant.
+\item The computer algebra was \emph{not} cross-checked in a second, independent computer algebra system: both the original computations and the audit use SymPy and FLINT. The certificates are plain text files and can be checked in any system.
+\end{itemize}
+Readers should treat the results accordingly until they have been independently refereed.
+
+\subsection*{Novelty}
+We found no prior proof of \eqref{X1}--\eqref{X3} as of 8 December 2026: Sun's paper \cite{Sun} is at version~3, and none of the papers citing it that we could locate addresses its Conjecture~2.1.
+This search was carried out with AI assistance and may have missed something.
+The evaluation of Theorem~\ref{thm:cm}(a) is due to Cooper \cite{Cooper}; evaluations of the type of Theorem~\ref{thm:cm}(b) go back to \cite{CCL}, although we found no reference for this particular one; the parametrisations of Proposition~\ref{prop:param}(ii) are likewise classical \cite{Cooper,CCL}.
+To our knowledge Theorems~\ref{thm:A} and~\ref{thm:B} are new.
+
+\begin{thebibliography}{99}
+
+\bibitem{AL} A. O. L. Atkin and J. Lehner, \emph{Hecke operators on $\Gamma_0(m)$}, Math. Ann. \textbf{185} (1970), 134--160.
+
+\bibitem{CCL} H. H. Chan, S. H. Chan and Z. Liu, \emph{Domb's numbers and Ramanujan--Sato type series for $1/\pi$}, Adv. Math. \textbf{186} (2004), 396--410.
+
+\bibitem{CWZ} H. H. Chan, J. Wan and W. Zudilin, \emph{Legendre polynomials and Ramanujan-type series for $1/\pi$}, Israel J. Math. \textbf{194} (2013), 183--207.
+
+\bibitem{Cooper} S. Cooper, \emph{Level $10$ analogues of Ramanujan's series for $1/\pi$}, J. Ramanujan Math. Soc. \textbf{27} (2012), 59--76.
+
+\bibitem{DS} F. Diamond and J. Shurman, \emph{A First Course in Modular Forms}, Graduate Texts in Mathematics 228, Springer, 2005.
+
+\bibitem{DLMF} \emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov/}, Chapter 18.
+
+\bibitem{arb} F. Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
+
+\bibitem{Ligozat} G. Ligozat, \emph{Courbes modulaires de genre $1$}, Bull. Soc. Math. France, M\'em. \textbf{43} (1975).
+
+\bibitem{sympy} A. Meurer et al., \emph{SymPy: symbolic computing in Python}, PeerJ Comput. Sci. \textbf{3} (2017), e103.
+
+\bibitem{Newman} M. Newman, \emph{Construction and application of a class of modular functions II}, Proc. London Math. Soc. (3) \textbf{9} (1959), 373--387.
+
+\bibitem{Ono} K. Ono, \emph{The Web of Modularity: Arithmetic of the Coefficients of Modular Forms and $q$-series}, CBMS Regional Conference Series in Mathematics 102, Amer. Math. Soc., 2004.
+
+\bibitem{Sun14} Z.-W. Sun, \emph{On sums related to central binomial and trinomial coefficients}, in: Combinatorial and Additive Number Theory: CANT 2011 and 2012, Springer Proc. Math. Stat. 101, Springer, 2014, pp.~257--312.
+
+\bibitem{Sun} Z.-W. Sun, \emph{Various conjectural series identities}, preprint, arXiv:2603.29973v3, 2026.
+
+\bibitem{WZ} J. Wan and W. Zudilin, \emph{Generating functions of Legendre polynomials: a tribute to Fred Brafman}, J. Approx. Theory \textbf{164} (2012), 488--503.
+
+\bibitem{WY} L. Wang and Y. Yang, \emph{Ramanujan-type $1/\pi$-series from bimodular forms}, preprint, arXiv:2003.02572.
+
+\bibitem{WW} E. T. Whittaker and G. N. Watson, \emph{A Course of Modern Analysis}, 4th ed., Cambridge University Press, 1927.
+
+\bibitem{Zagier} D. Zagier, \emph{Elliptic modular forms and their applications}, in: The 1-2-3 of Modular Forms, Universitext, Springer, 2008, pp.~1--103.
+
+\bibitem{Zud} W. Zudilin, \emph{A generating function of the squares of Legendre polynomials}, preprint, arXiv:1210.2493.
+
+\end{thebibliography}
+
+\end{document}

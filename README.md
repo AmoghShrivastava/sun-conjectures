@@ -8,7 +8,7 @@ Write-ups, certificates and verification scripts for proofs of conjectural serie
 
 | [`conjectures-4.21-4.19-4.3/`](conjectures-4.21-4.19-4.3/) | Conjecture 4.21 (values `3 log^2 2`, `-pi^2/2`), Conjecture 4.19 (values in terms of `L(2, chi_{-3})`), Conjecture 4.3(i) eq. (4.8) (value `pi^2/6`); also a short second proof of the family `S(T) = 3 Li_2(1/T)` | [arXiv:2307.03086v10](https://arxiv.org/abs/2307.03086) |
 
-The three "type X" series for 1/pi of [arXiv:2603.29973](https://arxiv.org/abs/2603.29973) are being written up and will be added here.
+| [`typeX-series/`](typeX-series/) | The three "type X" Ramanujan-type series for `1/pi` involving `binom(2k,k) T_k(b,c) T_{2k}(b*,c*)` (computer-assisted; reduction to level-10 and level-6 modular evaluations) | Conjecture 2.1 of [arXiv:2603.29973v3](https://arxiv.org/abs/2603.29973) |
 
 ## Status and caveats (please read)
 
