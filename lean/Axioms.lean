@@ -8,3 +8,6 @@ import Sun423
 #print axioms Sun423.sun_conjecture_4_21
 #print axioms Sun423.eq423
 #print axioms Sun423.sun_conjecture_4_21_full
+#print axioms Sun423.piece419R
+#print axioms Sun423.piece419E1
+#print axioms Sun423.sun_conjecture_4_19_of
