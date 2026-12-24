@@ -10,7 +10,11 @@ Proof outline (four pieces):
   C. (complex dilogarithm)    ∫_{t>0} GA = −π² + 6 ∫_{t>0} KA
   D. (elementary integrals)   ∫_{t>0} KA = (π²/6 + 2 log² 2)/4 + π²/8,  KA integrable on (0,∞)
 -/
-import Sun423.Conj421
+module
+
+public import Sun423.Conj421
+
+@[expose] public section
 
 namespace Sun423
 open MeasureTheory Set Real

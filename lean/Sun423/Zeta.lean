@@ -2,9 +2,13 @@
 `∫₀¹ log t / (1 + t) dt = −π²/12`, via termwise integration of the geometric series
 and `∑ 1/n² = π²/6` (Mathlib's `hasSum_zeta_two`).
 -/
-import Sun423.Integrals
-import Mathlib.NumberTheory.ZetaValues
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import Sun423.Integrals
+public import Mathlib.NumberTheory.ZetaValues
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+@[expose] public section
 
 namespace Sun423
 open MeasureTheory Set Real

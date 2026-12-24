@@ -5,16 +5,20 @@ For every `N`,
   ∑_{k=1}^{N} sunTerm k = ∑_{k=1}^{N} b_k (R1(k) h_k + R0(k)) − Tail(N+1) − 10017/400,
 where `b_k = (−1/8)^k (k−1)!(3k)!/(4k)! = 1/(k (−8)^k C(4k,k))`, `h_k = H_{4k} − H_{k−1}`.
 -/
-import Sun423.Defs
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum.Basic
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Data.Nat.Choose.Cast
-import Mathlib.Tactic.Linarith
+module
+
+public import Sun423.Defs
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum.Basic
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Data.Nat.Choose.Cast
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace Sun423
 open Finset

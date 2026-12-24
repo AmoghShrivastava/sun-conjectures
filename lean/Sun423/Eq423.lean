@@ -1,7 +1,11 @@
-import Sun423.PieceA
-import Sun423.PieceB
-import Sun423.PieceC
-import Sun423.PieceD
+module
+
+public import Sun423.PieceA
+public import Sun423.PieceB
+public import Sun423.PieceC
+public import Sun423.PieceD
+
+@[expose] public section
 
 namespace Sun423
 open MeasureTheory Set Real

@@ -1,0 +1,244 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Six series identities conjectured by Zhi-Wei Sun (Conjectures 4.23, 4.21, 4.19, 4.3(i) of arXiv:2307.03086)"
+  description: >-
+    A Lean 4 + Mathlib proof of six infinite-series identities conjectured by Zhi-Wei Sun in
+    "New series involving binomial coefficients (II)" (arXiv:2307.03086v10). Each series has
+    summands built from the central-type binomial coefficient C(4k,k), harmonic numbers
+    H_{k-1}, H_{2k-1}, H_{4k-1} (or second-order harmonic numbers) and rational functions of k.
+    The formalised identities are: Conjecture 4.23, eq. (4.25), with value -pi^2/4;
+    Conjecture 4.21, eqs. (4.23) and (4.24), with values 3 log^2 2 and -pi^2/2;
+    Conjecture 4.19, eqs. (4.21) and (4.22), with values 27K/4 and 4 pi log 3/sqrt 3 - 93K/4,
+    where K = L(2, (./3)) is the Dirichlet L-value of the non-principal character mod 3; and
+    Conjecture 4.3(i), eq. (4.8), with value pi^2/6. Every identity is stated as convergence of
+    the explicit real series to the explicit constant (Mathlib HasSum), unconditionally. The
+    proofs go through log-Beta integrals, a dominated-convergence interchange of sum and
+    integral, the real and complex dilogarithm (Bloch-Wigner function, Rogers' five-term
+    relation, Euler reflection, Landen's formula) and Fuss-Catalan generating functions. The
+    mathematical proofs and the Lean code were produced by AI agents (Claude) directed by the
+    author; no human expert has yet reviewed the mathematics.
+  authors:
+    - "Amogh Shrivastava"
+  license: "MIT"
+  responsible_maintainers:
+    - "Amogh Shrivastava"
+
+classification:
+  arxiv: ["math.NT", "math.CA"]
+  msc2020: ["11B65", "05A19", "33B30", "11M35"]
+
+sources:
+  - title: "New series involving binomial coefficients (II)"
+    authors:
+      - "Zhi-Wei Sun"
+    id: "arXiv:2307.03086v10"
+    type: "paper"
+    location: "https://arxiv.org/abs/2307.03086v10"
+    relationship: "formalizes"
+    note: >-
+      Source of all six statements: Conjecture 4.23 (eq. (4.25)), Conjecture 4.21 (eqs. (4.23),
+      (4.24)), Conjecture 4.19 (eqs. (4.21), (4.22)) and Conjecture 4.3(i) (eq. (4.8)), with
+      equation numbering of version 10. Sun states these identities as conjectures and gives no
+      proofs; the formalization proves exactly the stated identities. The proofs themselves come
+      from the two preprints listed below.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A proof of a conjecture of Z.-W. Sun on a series involving binom(4k,k) and harmonic numbers"
+    authors:
+      - "Amogh Shrivastava"
+    id: "aiXiv:2612.09708"
+    type: "paper"
+    location: "https://aixiv.online/abs/2612.09708 (source also in this repository: conjecture-4.23/paper/)"
+    relationship: "formalizes"
+    note: >-
+      Human-readable proof of Conjecture 4.23 (and of the family S(T) = 3 Li_2(1/T), which is not
+      formalized here). The Lean proof of (4.25) follows this paper's route (log-Beta integrals,
+      geometric series, dominated convergence, zeta(2)). The paper was written by AI agents
+      directed by the author and has not been peer reviewed.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Proofs of three conjectures of Z.-W. Sun on series involving binom(4k,k) and harmonic numbers"
+    authors:
+      - "Amogh Shrivastava"
+    id: "aiXiv:2612.09709"
+    type: "paper"
+    location: "https://aixiv.online/abs/2612.09709 (source also in this repository: conjectures-4.21-4.19-4.3/paper/)"
+    relationship: "formalizes"
+    note: >-
+      Human-readable proofs of Conjectures 4.21, 4.19 and 4.3(i). The Lean proofs follow its
+      sections (series-to-integral reductions, complex and real dilogarithm arguments, Rogers'
+      five-term relation for (4.8)). Written by AI agents directed by the author; not peer
+      reviewed.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Evaluations of series using the Beta function"
+    authors:
+      - "R. Le Lan"
+    id: "arXiv:2609.22304"
+    type: "paper"
+    location: "https://arxiv.org/abs/2609.22304"
+    relationship: "background"
+    note: >-
+      Related work on series of this kind evaluated with the Beta function; it lists Sun's
+      Conjecture 4.23 as open. Context only; nothing is taken from it in the Lean proof.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "The dilogarithm in algebraic fields"
+    authors:
+      - "L. Lewin"
+    id: "J. Austral. Math. Soc. Ser. A 33 (1982), 302-330"
+    type: "paper"
+    location: "Journal of the Australian Mathematical Society (Series A) 33 (1982), 302-330"
+    relationship: "background"
+    note: >-
+      Lewin's dilogarithm relations (Section 5.9.1, eqs. (100b), (100c)) for the real root nu of
+      nu^3 + nu^2 + nu = 1 give one derivation of the identity Q(nu) = -pi^2/6 used for (4.8) in
+      aiXiv:2612.09709. The Lean proof does not formalize Lewin's results; it proves Q(nu) = -pi^2/6
+      directly from Rogers' five-term relation, Euler reflection and Landen's formula.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized, unconditionally and with no sorry: the six identities (4.25), (4.23), (4.24),
+    (4.21), (4.22) and (4.8) of arXiv:2307.03086v10, each as a Mathlib HasSum statement
+    (convergence of the explicit real series to the explicit constant), in Challenge.lean.
+    Sun's sums over k >= 1 are written over a Lean index k >= 0 standing for Sun's k + 1 (no
+    natural-number subtraction); the constant K = L(2, (./3)) is defined in Challenge.lean as the
+    absolutely convergent series sum_{n>=1} chi_{-3}(n)/n^2 with an explicit character chi3;
+    second-order harmonic numbers are written as explicit finite sums. Not formalized: the general
+    one-parameter family S(T) = 3 Li_2(1/T) for arbitrary T from aiXiv:2612.09708 (only the cases
+    T = -1 and T = 2 are proved, internally, as steps); the "type X" series for 1/pi of
+    arXiv:2603.29973 (Sun's Conjecture 2.1 there), whose computer-assisted proofs are elsewhere in
+    this repository; and every other conjecture of arXiv:2307.03086. The file
+    Sun423/Certificates.lean (rational-function certificates of an older route to (4.25)) is
+    compiled separately but not imported by the proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - declaration: "SunConjectures.conjecture_4_23"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SunConjectures.conjecture_4_21_eq_4_23"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SunConjectures.conjecture_4_21_eq_4_24"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SunConjectures.conjecture_4_19_eq_4_21"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SunConjectures.conjecture_4_19_eq_4_22"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "SunConjectures.conjecture_4_3_i_eq_4_8"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Fable 5.2", "Claude Opus 5.5"]
+      framework: "Claude (claude.ai) and Claude Code"
+      tool_setup: >-
+        AI agents (Anthropic Claude) directed by the author produced the mathematical proofs and
+        all of the Lean code: a proving agent wrote each proof, separate AI referee agents audited
+        them with their own computer-algebra and high-precision numerical checks, and Claude Code
+        agents wrote the Lean 4 + Mathlib formalisation, iterating against the Lean compiler.
+        Lean 4 (v4.36.0), Mathlib, lake comparator; sympy and mpmath for numerical and exact checks.
+      cost:
+        wall_time: >-
+          Not tracked precisely. The Lean commits in git history span 2026-12-08 (about 21:20 to
+          23:40, UTC-5), preceded by untracked agent work; port to the Lean module system and
+          Palomar packaging on 2026-12-24.
+        spend_usd: "not tracked"
+        hardware: "cloud Linux containers (Claude Code); no local GPU"
+      prompting_notes: >-
+        The author directed the agents at Sun's open conjectures and asked for complete Lean
+        proofs with no sorry and only the standard axioms; agents decomposed each proof into
+        named pieces (e.g. Piece419E1-E3, Piece48A-C) proved one at a time.
+  spend_usd: "not tracked"
+  notes: >-
+    The proofs and the Lean code were produced by AI agents (Claude Fable 5.2, Claude Opus 5.5)
+    directed by the author, who chose the targets, ran the agents and checks, and takes
+    responsibility for the submission. No human mathematician has reviewed the proofs or the
+    Lean code. Because the Lean kernel and Comparator check the proofs, what a reader must
+    still check by eye is that the statements in Challenge.lean match Sun's paper. A fuller
+    process account is in arxiv/process.md of this repository.
+
+fidelity:
+  divergences: >-
+    None known in mathematical content. Presentation differences: Sun's sums from k = 1 are
+    indexed in Lean by k = 0, 1, 2, ... with Sun's k replaced by k + 1 (so H_{4k-1}, H_{2k-1},
+    H_{k-1}, 9^{k-1} appear as harmonic (4k+3), harmonic (2k+1), harmonic k, 9^k); Sun's
+    "sum = value" is formalized as Mathlib HasSum, which also asserts (absolute) convergence;
+    K = L(2, (./3)) is defined by its Dirichlet series with an explicit character chi3 rather
+    than through Mathlib's Dirichlet L-function API; H^{(2)}_n is the explicit finite sum
+    sum_{j=1}^n 1/j^2.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Separate Claude referee agents (mathematical proofs only)"
+  notes: >-
+    The mathematical proofs were audited by separate AI referee agents instructed to assume the
+    proof wrong and to write their own verification code; Conjecture 4.23 also received a blind
+    independent AI re-derivation. The Lean proofs are checked by the Lean kernel, and lake
+    comparator (Lean kernel, NanoDa, con-ron) accepts Solution against Challenge locally. The
+    Challenge statements were compared with arXiv:2307.03086v10 by AI agents. No human expert
+    review of the proofs or of the statement alignment has taken place.
+
+alignment:
+  namespace: "SunConjectures"
+  statements:
+    - source: "arXiv:2307.03086v10, Conjecture 4.23, eq. (4.25)"
+      lean: "SunConjectures.conjecture_4_23"
+      module: "Challenge"
+      status: "proved"
+      note: "Value -pi^2/4. Index shift k -> k+1 as described in fidelity.divergences."
+    - source: "arXiv:2307.03086v10, Conjecture 4.21, eq. (4.23)"
+      lean: "SunConjectures.conjecture_4_21_eq_4_23"
+      module: "Challenge"
+      status: "proved"
+      note: "Value 3 log^2 2."
+    - source: "arXiv:2307.03086v10, Conjecture 4.21, eq. (4.24)"
+      lean: "SunConjectures.conjecture_4_21_eq_4_24"
+      module: "Challenge"
+      status: "proved"
+      note: "Value -pi^2/2."
+    - source: "arXiv:2307.03086v10, Conjecture 4.19, eq. (4.21)"
+      lean: "SunConjectures.conjecture_4_19_eq_4_21"
+      module: "Challenge"
+      status: "proved"
+      note: "Value 27K/4 with K = SunConjectures.K = L(2, (./3))."
+    - source: "arXiv:2307.03086v10, Conjecture 4.19, eq. (4.22)"
+      lean: "SunConjectures.conjecture_4_19_eq_4_22"
+      module: "Challenge"
+      status: "proved"
+      note: "Value 4 pi log 3 / sqrt 3 - 93K/4 with K = SunConjectures.K."
+    - source: "arXiv:2307.03086v10, Conjecture 4.3(i), eq. (4.8)"
+      lean: "SunConjectures.conjecture_4_3_i_eq_4_8"
+      module: "Challenge"
+      status: "proved"
+      note: "Value pi^2/6; the sum starts at k = 0 as in Sun's statement."
+
+acknowledgements: >-
+  Mathlib and the Lean FRO (Lean 4, lake comparator); Zhi-Wei Sun for the conjectures; the
+  PalomarTemplate starter repository, whose check scripts are reused in scripts/.

@@ -1,13 +1,17 @@
-import Sun423.Eq419Defs
-import Sun423.Piece419E1
-import Mathlib.Analysis.SpecialFunctions.Integrals.Log
-import Mathlib.Analysis.SpecialFunctions.Integrability.Log
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.SumOverResidueClass
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Sun423.Eq419Defs
+public import Sun423.Piece419E1
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Log
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Log
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.Analysis.SumOverResidueClass
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 namespace Sun423
 

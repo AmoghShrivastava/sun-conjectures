@@ -1,5 +1,9 @@
-import Sun423.Eq423Defs
-import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
+module
+
+public import Sun423.Eq423Defs
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
+
+@[expose] public section
 
 namespace Sun423
 open MeasureTheory Set Real

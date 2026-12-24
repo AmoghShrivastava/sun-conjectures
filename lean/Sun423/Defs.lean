@@ -6,9 +6,13 @@ Sun's Conjecture 4.23 (Z.-W. Sun, arXiv:2307.03086, eq. (4.25)):
 
 This file contains only the definitions needed to state the result.
 -/
-import Mathlib.NumberTheory.Harmonic.Defs
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Basic.Real.Basic
+module
+
+public import Mathlib.NumberTheory.Harmonic.Defs
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 namespace Sun423
 

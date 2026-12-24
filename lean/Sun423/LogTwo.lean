@@ -2,8 +2,12 @@
 `∫₀¹ log t / (2 − t) dt = (log 2)²/2 − π²/12`  (i.e. `−Li₂(1/2)`), by the substitution
 `t = 2s/(1+s)`, which turns the integrand into `(log 2 + log s − log(1+s))/(1+s)`.
 -/
-import Sun423.Zeta
-import Mathlib.MeasureTheory.Function.Jacobian
+module
+
+public import Sun423.Zeta
+public import Mathlib.MeasureTheory.Function.Jacobian
+
+@[expose] public section
 
 namespace Sun423
 open MeasureTheory Set Real

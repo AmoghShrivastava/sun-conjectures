@@ -1,7 +1,13 @@
-import Sun423.Eq419Defs
-import Mathlib.Analysis.SpecialFunctions.Integrals.Log
-import Mathlib.Analysis.SpecialFunctions.Integrability.Log
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.PSeries
+public import Sun423.Eq419Defs
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Log
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Log
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+
+@[expose] public section
 
 namespace Sun423
 open MeasureTheory Set Real

@@ -1,8 +1,13 @@
-import Sun423.Eq423Defs
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.NumberTheory.ZetaValues
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+module
+
+public import Mathlib.Analysis.PSeries
+public import Sun423.Eq423Defs
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.NumberTheory.ZetaValues
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+
+@[expose] public section
 
 namespace Sun423
 open MeasureTheory Set Real Filter Topology

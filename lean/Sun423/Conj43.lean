@@ -1,9 +1,13 @@
 /-
 Sun's Conjecture 4.3(i), eq. (4.8), assembled from the pieces.
 -/
-import Sun423.Piece48A
-import Sun423.Piece48B
-import Sun423.Piece48C
+module
+
+public import Sun423.Piece48A
+public import Sun423.Piece48B
+public import Sun423.Piece48C
+
+@[expose] public section
 
 namespace Sun423
 open Real

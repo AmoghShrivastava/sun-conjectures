@@ -8,7 +8,11 @@ where H^{(2)}_n = ∑_{j=1}^n 1/j².  Proof (paper `sun_harmonic.tex`, §6):
   48B: the series equals −Q, Q = 10Li₂(ν) + 14Li₂(−ν) + 6Li₂(−ν²) − 4Li₂(−ν⁴), ν³ + ν² + ν = 1;
   48C: Q = −π²/6 (Rogers' five-term relation).
 -/
-import Sun423.Eq423Defs
+module
+
+public import Sun423.Eq423Defs
+
+@[expose] public section
 
 namespace Sun423
 open MeasureTheory Set Real

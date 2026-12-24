@@ -1,5 +1,9 @@
-import Sun423.Eq423Defs
-import Mathlib.MeasureTheory.Function.JacobianOneDim
+module
+
+public import Sun423.Eq423Defs
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+
+@[expose] public section
 
 namespace Sun423
 open MeasureTheory Set Real

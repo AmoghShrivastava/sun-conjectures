@@ -7,8 +7,12 @@ The family `S(T) = 3 Li₂(1/T)` at `T = 2` (`c = T(1−T)³ = −2`):
 Same proof as Conjecture 4.23 (`Main.lean`) with weight
 `a(t) = α₂(1−t) = −6 + 6(1−t) − 6(1−t)² + 3(1−t)³` and pointwise sum `3 log t / (2 − t)`.
 -/
-import Sun423.Main
-import Sun423.LogTwo
+module
+
+public import Sun423.Main
+public import Sun423.LogTwo
+
+@[expose] public section
 
 namespace Sun423
 open MeasureTheory Set Real

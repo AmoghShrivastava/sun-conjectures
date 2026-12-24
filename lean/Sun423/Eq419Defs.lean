@@ -14,7 +14,11 @@ Proof (paper `sun_harmonic.tex`, §5) in real form: with Φ(m) = m² + pm + q (c
   E2: IA9 = 2 IX0 − IM9 − 2π log 3/(3√3) − 5K/2 + 2 IJ9       (paper (B-ImY), (B-J));
   E3: 3 IX0 + IM9 = 8π log 3/(3√3) − 2K                       (paper Lemma B-dilog).
 -/
-import Sun423.Eq423Defs
+module
+
+public import Sun423.Eq423Defs
+
+@[expose] public section
 
 namespace Sun423
 open MeasureTheory Set Real

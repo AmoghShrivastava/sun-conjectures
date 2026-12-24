@@ -2,10 +2,6 @@ MIT License
 
 Copyright (c) 2026 Amogh Shrivastava
 
-This license applies to the source code in this repository (the Python scripts
-in verify/, paper_check.py, and any code in lean/). The paper in paper/ is
-licensed separately; see paper/LICENSE.
-
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

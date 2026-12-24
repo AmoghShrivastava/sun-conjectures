@@ -10,7 +10,11 @@ The summands satisfy `term424 = −2·termA − term423` identically, so by `fam
 (the case `T = 2` of the family `S(T) = 3 Li₂(1/T)`), (4.24) follows from (4.23).
 Index `n` stands for `k = n + 1` throughout.
 -/
-import Sun423.FamilyTwo
+module
+
+public import Sun423.FamilyTwo
+
+@[expose] public section
 
 namespace Sun423
 open Real

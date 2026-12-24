@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SunConjectures.conjecture_4_23",
+    "SunConjectures.conjecture_4_21_eq_4_23",
+    "SunConjectures.conjecture_4_21_eq_4_24",
+    "SunConjectures.conjecture_4_19_eq_4_21",
+    "SunConjectures.conjecture_4_19_eq_4_22",
+    "SunConjectures.conjecture_4_3_i_eq_4_8"
+  ],
+  "definition_names": [
+    "SunConjectures.chi3",
+    "SunConjectures.K"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

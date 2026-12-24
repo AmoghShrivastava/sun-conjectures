@@ -1,10 +1,14 @@
 /-
 Sun's Conjecture 4.19 (eqs. (4.21), (4.22)), assembled from the pieces.
 -/
-import Sun423.Piece419R
-import Sun423.Piece419E1
-import Sun423.Piece419E2
-import Sun423.Piece419E3
+module
+
+public import Sun423.Piece419R
+public import Sun423.Piece419E1
+public import Sun423.Piece419E2
+public import Sun423.Piece419E3
+
+@[expose] public section
 
 namespace Sun423
 open Real

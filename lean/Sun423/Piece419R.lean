@@ -1,4 +1,8 @@
-import Sun423.Eq419Defs
+module
+
+public import Sun423.Eq419Defs
+
+@[expose] public section
 
 namespace Sun423
 open MeasureTheory Set Real

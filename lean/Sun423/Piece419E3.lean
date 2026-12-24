@@ -1,9 +1,14 @@
-import Sun423.Eq419Defs
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.Integrals.Log
-import Mathlib.Analysis.SpecialFunctions.Integrability.Log
-import Mathlib.Analysis.Calculus.Deriv.Star
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+module
+
+public import Mathlib.Analysis.PSeries
+public import Sun423.Eq419Defs
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Log
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Log
+public import Mathlib.Analysis.Calculus.Deriv.Star
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+
+@[expose] public section
 
 namespace Sun423
 open MeasureTheory Set Real Filter Topology

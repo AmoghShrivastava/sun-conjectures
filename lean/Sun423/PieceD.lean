@@ -1,7 +1,11 @@
-import Sun423.Eq423Defs
-import Sun423.LogTwo
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+module
+
+public import Sun423.Eq423Defs
+public import Sun423.LogTwo
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+
+@[expose] public section
 
 namespace Sun423
 open MeasureTheory Set Real Filter Topology

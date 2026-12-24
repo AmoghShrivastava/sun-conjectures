@@ -12,9 +12,13 @@ Proof.  For `k = n + 1` put
 * sum and integral may be interchanged (dominated convergence, majorant `24·8^{-k}·|log t|`);
 * `∫₀¹ log t/(1+t) dt = −π²/12`.
 -/
-import Sun423.Finite
-import Sun423.Integrals
-import Sun423.Zeta
+module
+
+public import Sun423.Finite
+public import Sun423.Integrals
+public import Sun423.Zeta
+
+@[expose] public section
 
 namespace Sun423
 open MeasureTheory Set Real

@@ -1,8 +1,16 @@
-STATUS of the Lean 4 formalisation (updated 2026-12-09)
+STATUS of the Lean 4 formalisation (updated 2026-12-24)
 
 SUMMARY: all four targets are FULLY PROVED: no sorry, no extra axioms, no hypotheses.
 `#print axioms` (run `lake env lean Axioms.lean`) gives [propext, Classical.choice, Quot.sound]
 for every main theorem below.
+
+PALOMAR STATEMENT SURFACE (added 2026-12-24)
+  Challenge.lean states the six identities as SunConjectures.conjecture_4_23,
+  conjecture_4_21_eq_4_23, conjecture_4_21_eq_4_24, conjecture_4_19_eq_4_21,
+  conjecture_4_19_eq_4_22, conjecture_4_3_i_eq_4_8 (summands written out explicitly; K defined as
+  sum chi3(n)/n^2 with the explicit character chi3). Solution.lean proves them from the theorems
+  below. `lake comparator` (comparator.json) accepts Solution against Challenge. All .lean files
+  use the Lean module system (`module`, `public import`, `@[expose] public section`).
 
 In all statements the summation index n : ℕ stands for Sun's k = n + 1 when Sun's sum starts at
 k = 1 (so H_{4k-1} = harmonic (4n+3), H_{2k-1} = harmonic (2n+1), H_{k-1} = harmonic n,
@@ -51,7 +59,7 @@ C(4k,k) = Nat.choose (4(n+1)) (n+1)); Sun's 4.3(i) sum starts at k = 0 and is in
 
 NOT PART OF THE BUILD
   Sun423/Certificates.lean (Hermite-reduction certificates of the older, longer route to 4.23) is not
-  imported by Sun423.lean and is not checked.
+  imported by Sun423.lean; it compiles on its own (`lake env lean Sun423/Certificates.lean`).
 
 TOOLCHAIN
   leanprover/lean4:v4.36.0, Mathlib tag v4.36.0 (rev fc4f59e5, see lake-manifest.json).
@@ -64,5 +72,6 @@ MATHLIB BUILD CACHE (temporary)
 REPRODUCE
   cd lean
   lake exe cache get
-  lake build
+  lake build                 # Sun423, Challenge, Solution
   lake env lean Axioms.lean
+  ./scripts/verify-comparator.sh   # needs bwrap

@@ -2,10 +2,14 @@
 Beta-type integrals on `[0,1]` (with and without a `log t` factor) and a
 sum/integral interchange lemma for series of sign-definite functions.
 -/
-import Mathlib.NumberTheory.Harmonic.Defs
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Mathlib.NumberTheory.Harmonic.Defs
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
 
 namespace Sun423
 open MeasureTheory Set Real
