@@ -10,6 +10,14 @@ Write-ups, certificates and verification scripts for proofs of conjectural serie
 
 | [`typeX-series/`](typeX-series/) | The three "type X" Ramanujan-type series for `1/pi` involving `binom(2k,k) T_k(b,c) T_{2k}(b*,c*)` (computer-assisted; reduction to level-10 and level-6 modular evaluations) | Conjecture 2.1 of [arXiv:2603.29973v3](https://arxiv.org/abs/2603.29973) |
 
+## Papers
+
+| Paper | aiXiv |
+| --- | --- |
+| Conjecture 4.23 and the family S(T) = 3 Li_2(1/T) | [aiXiv:2612.09708](https://aixiv.online/abs/2612.09708) |
+| Conjectures 4.21, 4.19, 4.3(i) | [aiXiv:2612.09709](https://aixiv.online/abs/2612.09709) |
+| Type X series for 1/pi (Conjecture 2.1) | [aiXiv:2612.10105](https://aixiv.online/abs/2612.10105) |
+
 ## Status and caveats (please read)
 
 * The proofs were **found by AI** (Claude, Anthropic) agents directed by the author and **checked by separate AI agents** and computer algebra.
