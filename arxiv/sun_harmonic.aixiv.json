@@ -1,0 +1,11 @@
+{
+  "primary_category": "math.NT",
+  "categories": [
+    "math.CA"
+  ],
+  "ai_contribution": "ai-authored",
+  "ai_models": "Claude Fable 5.2, Claude Opus 5.5 (Anthropic)",
+  "repo_url": "https://github.com/AmoghShrivastava/sun-conjectures",
+  "license": "CC-BY-4.0",
+  "verification_notes": "All five identities formalised in Lean 4 in lean/ (no sorry, standard axioms only); certificates verified exactly in sympy."
+}

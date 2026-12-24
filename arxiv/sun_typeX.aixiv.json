@@ -1,0 +1,9 @@
+{
+  "primary_category": "math.NT",
+  "categories": [],
+  "ai_contribution": "ai-authored",
+  "ai_models": "Claude Fable 5.2, Claude Opus 5.5 (Anthropic)",
+  "repo_url": "https://github.com/AmoghShrivastava/sun-conjectures",
+  "license": "CC-BY-4.0",
+  "verification_notes": "Computer-assisted: telescoping certificates verified symbolically over Q(k,p); modular identities checked beyond valence bounds; CM values and continuation paths certified with Arb ball arithmetic. Not formalised in Lean."
+}
